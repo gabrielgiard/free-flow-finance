@@ -1,0 +1,27 @@
+FreeFlow update: the FreeFlow Terminal (1 December 2026)
+
+What's new
+  The FreeFlow Terminal at your-site/#/terminal: a black trading-floor screen with
+  up to six panels, each with its own command line and numbered menu, over all 500
+  companies plus world indices, currencies, the Treasury curve, commodities and the
+  Fed calendar. Find it under More, in the footer, on every company page (Terminal
+  button) and in a preview card on the homepage. Type HELP inside it for every command.
+
+  The market screens (WORLD, FX, COMM, CURVE) fill in after the first daily update,
+  because fetch_history.py now also downloads those markets. Until then they say
+  "Market prices arrive with the daily update".
+
+How to upload (about 5 minutes)
+  1. Unzip this file. You get a folder called "freeflow-update".
+  2. Open your FreeFlow Finance repository on github.com.
+  3. Click "Add file", then "Upload files".
+  4. Open the "freeflow-update" folder on your computer, select EVERYTHING inside it
+     (not the folder itself) and drag it onto the GitHub page.
+     GitHub keeps the folders (docs, companies, .github...) and replaces the old files.
+     If the .github folder doesn't drag across (it's hidden on Mac), skip it: it
+     hasn't changed since the last update.
+  5. Scroll down, write "Add the FreeFlow Terminal" in the box, click "Commit changes".
+  6. Wait about 2 minutes for Cloudflare to rebuild, then open your site and add
+     #/terminal to the end of the address.
+
+You don't need to upload HOW-TO-UPLOAD.txt (it does no harm if you do).

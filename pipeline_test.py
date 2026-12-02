@@ -554,7 +554,11 @@ import re as _re  # noqa: E402
 import fetch_history as _fh  # noqa: E402
 _js_mk = _re.findall(r"\{ k: '([^']+)'", open(os.path.join(_repo, "docs/views.js")).read())
 check("homepage market strip and the history fetch list the same series", _js_mk == _fh.MARKET, (_js_mk, _fh.MARKET))
-check("indices and futures skip Twelve Data (no free coverage)", all(x in _fh.YAHOO_ONLY for x in _fh.MARKET))
+check("indices and futures skip Twelve Data (no free coverage)", all(x in _fh.YAHOO_ONLY for x in _fh.MARKET + _fh.WORLD))
+_tsrc = open(os.path.join(_repo, "docs/terminal.js")).read()
+_tm = _re.findall(r"\{ k: '([^']+)', n:", _tsrc[_tsrc.index("const TMKT"):_tsrc.index("/* TMKT end */")])
+check("every terminal market series is fetched, and nothing fetched is unused", set(_tm) == set(_fh.MARKET + _fh.WORLD) - {"^VIX"} or set(_tm) == set(_fh.MARKET + _fh.WORLD), sorted(set(_tm) ^ set(_fh.MARKET + _fh.WORLD)))
+check("no series is fetched twice", len(set(_fh.MARKET + _fh.WORLD)) == len(_fh.MARKET + _fh.WORLD))
 check("the page reads the model from data.js", "c.mx" in open("docs/views.js").read())
 
 
@@ -695,6 +699,10 @@ check("earnings.js loads after account.js and before app.js",
       _idx.index('src="account.js"') < _idx.index('src="earnings.js"') < _idx.index('src="app.js"')
       and _msf.SCRIPTS.index("earnings.js") < _msf.SCRIPTS.index("app.js"))
 _wf = open(os.path.join(_repo, ".github/workflows/update-prices.yml")).read()
+check("terminal.js loads after earnings.js and before app.js, in the page and the single file",
+      _idx.index('src="earnings.js"') < _idx.index('src="terminal.js"') < _idx.index('src="app.js"')
+      and _msf.SCRIPTS.index("earnings.js") < _msf.SCRIPTS.index("terminal.js") < _msf.SCRIPTS.index("app.js"))
+check("the terminal has a route and is mounted", "route === 'terminal'" in open(os.path.join(_repo, "docs", "app.js")).read() and "mountTerminal(APP)" in open(os.path.join(_repo, "docs", "app.js")).read())
 check("the daily workflow fetches and commits the earnings calendar", "python fetch_earnings.py" in _wf and "earnings.json" in _wf)
 check("the setup guide's copy of the workflow matches", "python fetch_earnings.py" in open(os.path.join(_repo, "SETUP-auto-price-updates.txt")).read())
 

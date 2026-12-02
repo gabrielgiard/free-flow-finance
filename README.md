@@ -270,6 +270,22 @@ faster, who is more profitable, what each costs), both share prices from a commo
 of 100, and the inputs side by side. One ticker in the address picks its closest peer.
 Every company page has a Compare button. `node compare_test.js`.
 
+**FreeFlow Terminal** (`#/terminal`, `docs/terminal.js`) — a full-screen, black,
+keyboard-first trading-floor screen over the whole library: up to six panels
+(`LAYOUT 1/2/3/4/6`, drag the lines between them to resize), each with its own command
+line and a numbered menu. Type a ticker or company name, a function, a market code, or a
+menu number (`NVDA DCF`, `coca cola`, `AAPL MSFT`, `SPX`, `3`) and press Enter; Tab on an
+empty line moves to the next panel, Alt+← goes back. Company functions: OV, CH (with 50/200-day
+averages and RSI), DCF, FIN, COMP, BET, FVH, NEWS, THES, EARN. Market functions: MKT monitor,
+WORLD indices, FX, COMM commodities, CURVE (Treasury yield curve), MACRO (Fed, CPI and jobs
+dates from the Fed and BLS calendars, NYSE holidays, big earnings), MCH (chart any market),
+MOV, HEAT, SCR screener with CSV download, REL, CAL, WIRE, WL, PORT, HELP. Panels sharing a
+link letter follow the same company. Market prices come from `WORLD` in `fetch_history.py`
+(one close a day from Yahoo, like the company charts); `TMKT` in `terminal.js` must list the
+same symbols (pipeline_test checks). The economic calendar (`TECO`) and the NYSE holidays in
+`marketStatus` need a yearly update. The workspace is saved in the browser
+(`freeflow.term.v2`); `#/terminal/NVDA/DCF` links straight to a panel. `node terminal_test.js`.
+
 **Glossary** (`#/learn`, `docs/glossary.js`) — the first time a term of art (WACC, free
 cash flow, EV / Sales...) appears in a section it gets a faint dotted underline; hover,
 focus or tap for a two-sentence card. Never inside links, buttons, headings, charts or

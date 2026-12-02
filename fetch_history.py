@@ -72,9 +72,21 @@ PRICES_PATH = os.path.join(HERE, "prices.json")
 # recalibrate itself when rates move. Keep this list in step with MARKETS in
 # docs/views.js.
 MARKET = ["^GSPC", "^IXIC", "^DJI", "^VIX", "^TNX", "BZ=F", "GC=F", "BTC-USD"]
+# The terminal's market screens (WORLD, FX, COMM, CURVE): world indices,
+# currencies, commodities, the Treasury curve and crypto. Fetched exactly like
+# the rest, one close a day. Keep in step with TMKT in docs/terminal.js.
+WORLD = [
+    "^RUT", "^GSPTSE", "^BVSP", "^MXX",
+    "^STOXX50E", "^FTSE", "^GDAXI", "^FCHI", "^IBEX", "FTSEMIB.MI", "^SSMI", "^AEX",
+    "^N225", "^HSI", "000001.SS", "^KS11", "^TWII", "^BSESN", "^AXJO", "^STI",
+    "DX-Y.NYB", "EURUSD=X", "GBPUSD=X", "JPY=X", "CHF=X", "CAD=X", "AUDUSD=X", "CNY=X", "MXN=X", "INR=X",
+    "^IRX", "^FVX", "^TYX",
+    "CL=F", "NG=F", "RB=F", "SI=F", "HG=F", "PL=F", "ZC=F", "ZW=F", "ZS=F", "KC=F", "CC=F", "SB=F",
+    "ETH-USD", "SOL-USD",
+]
 # Twelve Data's free tier has no indices or futures; asking only burns the
 # 8-second pause, so these go to Yahoo alone.
-YAHOO_ONLY = tuple(s for s in MARKET if s.startswith("^") or "=" in s or "-" in s)
+YAHOO_ONLY = tuple(s for s in MARKET if s.startswith("^") or "=" in s or "-" in s) + tuple(WORLD)
 
 # Foreign primaries Finnhub's free tier does not cover. Yahoo does, using
 # exchange suffixes. Each entry is (Yahoo symbol, rough FX rate to USD):
@@ -349,7 +361,7 @@ def main():
     failures, targets = [], []
     if "--no-backfill" not in args:
         from build import load_companies
-        targets = [c["t"] for c in load_companies()] + MARKET
+        targets = [c["t"] for c in load_companies()] + MARKET + WORLD
         targets = list(dict.fromkeys(targets))          # de-duplicate, keep order
         if limit:
             targets = targets[:limit]

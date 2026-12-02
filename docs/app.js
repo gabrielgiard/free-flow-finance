@@ -30,6 +30,7 @@ function renderRoute(opts) {
   else if (route === 'track-record') { html = viewTrackRecord(); navKey = 'track-record'; }
   else if (route === 'privacy' && typeof viewPrivacy === 'function') { html = viewPrivacy(); navKey = 'privacy'; }
   else if (route === 'earnings' && typeof viewEarnings === 'function') { html = viewEarnings(); navKey = 'earnings'; }
+  else if (route === 'terminal' && typeof viewTerminal === 'function') { html = viewTerminal(); navKey = 'terminal'; }
   else { html = view404(); }
 
   APP.innerHTML = html;
@@ -57,6 +58,7 @@ function renderRoute(opts) {
   if (typeof mountMap === 'function') mountMap(APP);
   if (typeof mountPlay === 'function') mountPlay(APP);
   if (typeof mountCompare === 'function') mountCompare(APP);
+  if (typeof mountTerminal === 'function') mountTerminal(APP);
   if (typeof mountLearn === 'function') mountLearn(APP);
   if (typeof glossAnnotate === 'function') glossAnnotate(APP);   // last: after every panel has drawn its text
   updateCanonical(navKey, arg);

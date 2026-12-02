@@ -542,6 +542,9 @@ def current_risk_free():
     return None
 
 
+RF_USED = None   # the 10-year yield this build used, shown in the terminal
+
+
 def recalibrate_model(companies):
     """Update the inputs that drive fair value, from real data.
 
@@ -563,7 +566,9 @@ def recalibrate_model(companies):
     measurements. No feed can produce them and they should change when the
     analyst revisits a company, not when a number moves.
     """
+    global RF_USED
     rf_now = current_risk_free()
+    RF_USED = rf_now
     wacc_moved = margin_moved = 0
     rejected = []
 
@@ -1140,6 +1145,7 @@ def main():
 
     meta.update(coverage_stats(out, sectors))
     apply_earnings(out, meta)
+    meta["rf"] = round(RF_USED if RF_USED is not None else BASE_RISK_FREE, 4)
     data = {"sectors": sectors, "companies": out, "meta": meta}
 
     docs = os.path.join(HERE, "docs")

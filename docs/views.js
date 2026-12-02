@@ -334,6 +334,8 @@ function viewHome() {
     </div>
   </section>
 
+  ${typeof homeTermHTML === 'function' ? homeTermHTML() : ''}
+
   <section class="home-band">
     <div class="wrap">
       <div class="hb-head">
@@ -636,6 +638,10 @@ function viewCompany(ticker) {
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h8l4 4v10H4zM12 3v4h4M7 10l4 5M11 10l-4 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
             <span>Excel model</span>
           </button>` : ''}
+          ${typeof viewTerminal === 'function' ? `<a class="co-share" href="#/terminal/${encodeURIComponent(c.t)}" aria-label="Open ${escapeHtml(c.n)} in the FreeFlow Terminal">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 8l2.5 2L6 12M10.5 12.5h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Terminal</span>
+          </a>` : ''}
           <button type="button" class="co-share" data-share="${c.t}" aria-label="Share ${c.n}">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4M4 11v5h12v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>Share</span>
