@@ -1527,6 +1527,20 @@ const PF_EXAMPLE = [
   { t: 'JPM',  sh: 10, cost: 210 },
 ];
 
+/* Add by number of shares or by dollar amount: with an amount, the shares
+   (fractional, like most brokers allow) are the amount divided by the price
+   paid, or by today's price when none is given. */
+const PF_MODE_KEY = 'freeflow.pf.mode';
+function pfMode() {
+  if (!PF.mode) { try { PF.mode = localStorage.getItem(PF_MODE_KEY) === 'sh' ? 'sh' : 'cash'; } catch (e) { PF.mode = 'cash'; } }
+  return PF.mode;
+}
+function pfSetMode(m) {
+  PF.mode = m === 'sh' ? 'sh' : 'cash';
+  try { localStorage.setItem(PF_MODE_KEY, PF.mode); } catch (e) { /* this visit only */ }
+}
+const pfShares = v => (+v.toFixed(6)).toLocaleString('en-US', { maximumFractionDigits: v >= 100 ? 2 : v >= 1 ? 4 : 6 });
+
 function pfLoad() {
   if (PF.loaded) return;
   PF.loaded = true;
@@ -1650,12 +1664,13 @@ function pfRowHTML(p, total) {
   const id = 'pf-' + c.t.replace(/[^a-z0-9]/gi, '');
   const second = editing ? `
       <div class="pf-edit">
-        <label>Shares <input id="${id}-sh" type="number" min="0" step="any" value="${+p.sh.toFixed(6)}"></label>
-        <label>Avg. price paid <input id="${id}-cost" type="number" min="0" step="any" value="${+p.cost.toFixed(4)}"></label>
+        <label>Amount invested ($) <input id="${id}-amt" type="number" min="0" step="any" value="${+(p.sh * p.cost).toFixed(2)}" data-pf-sync="amt"></label>
+        <label>Shares <input id="${id}-sh" type="number" min="0" step="any" value="${+p.sh.toFixed(6)}" data-pf-sync="sh"></label>
+        <label>Avg. price paid <input id="${id}-cost" type="number" min="0" step="any" value="${+p.cost.toFixed(4)}" data-pf-sync="cost"></label>
         <button type="button" class="pf-btn primary" data-pf-save="${c.t}">Save</button>
         <button type="button" class="pf-btn" data-pf-cancel>Cancel</button>
       </div>` : `
-      <div class="pf-sub">${FMT.num(p.sh, 4)} share${p.sh === 1 ? '' : 's'} · avg. ${FMT.usd(p.cost)} · now ${FMT.usd(c.price)}</div>`;
+      <div class="pf-sub">${pfShares(p.sh)} share${p.sh === 1 ? '' : 's'} · avg. ${FMT.usd(p.cost)} · now ${FMT.usd(c.price)}</div>`;
   return `
   <li class="pf-row${editing ? ' editing' : ''}" style="--w:${(w * 100).toFixed(2)}%">
     <a class="pf-id" href="#/company/${encodeURIComponent(c.t)}">
@@ -1686,9 +1701,15 @@ function pfAddFormHTML() {
       <input id="pf-q" type="text" placeholder="Search a ticker or name, e.g. NVDA" aria-autocomplete="list" aria-controls="pf-suggest">
       <ul class="pf-suggest" id="pf-suggest" role="listbox" hidden></ul>
     </div>
-    <div class="pf-field">
-      <label for="pf-sh">Shares</label>
-      <input id="pf-sh" type="number" min="0" step="any" placeholder="10">
+    <div class="pf-field pf-qty">
+      <div class="pf-qtyhead">
+        <label for="pf-sh" id="pf-sh-lab">${pfMode() === 'cash' ? 'Amount ($)' : 'Shares'}</label>
+        <span class="pf-mode" role="group" aria-label="Enter a dollar amount or a number of shares">
+          <button type="button" data-pf-mode="cash" aria-pressed="${pfMode() === 'cash'}">$</button><button type="button" data-pf-mode="sh" aria-pressed="${pfMode() === 'sh'}">Shares</button>
+        </span>
+      </div>
+      <input id="pf-sh" type="number" min="0" step="any" placeholder="${pfMode() === 'cash' ? '1000' : '10'}" inputmode="decimal">
+      <small class="pf-hint" id="pf-hint" aria-live="polite"></small>
     </div>
     <div class="pf-field">
       <label for="pf-cost">Price paid <small>optional</small></label>
@@ -1822,11 +1843,35 @@ function mountPortfolio(root) {
   const shIn = el.querySelector('#pf-sh'), costIn = el.querySelector('#pf-cost');
   let picked = null, hits = [], active = -1;
 
+  const hint = el.querySelector('#pf-hint'), shLab = el.querySelector('#pf-sh-lab');
+  const current = () => picked || (hits.length === 1 ? hits[0] : byT(q.value.trim().toUpperCase()));
+  const priceFor = c => { const raw = costIn.value.trim(); return raw === '' ? (c ? c.price : NaN) : parseFloat(raw); };
+  // what the number typed comes to: shares for an amount, an amount for shares
+  const updHint = () => {
+    const c = current(), v = parseFloat(shIn.value), px = priceFor(c);
+    if (!c || !(v > 0) || !(px > 0)) { hint.textContent = ''; return; }
+    hint.textContent = pfMode() === 'cash'
+      ? `≈ ${pfShares(v / px)} ${c.t} share${v / px === 1 ? '' : 's'} at ${FMT.usd(px)}`
+      : `= ${FMT.usd(v * px, 2)} at ${FMT.usd(px)}`;
+  };
+  const setMode = m => {
+    pfSetMode(m);
+    el.querySelectorAll('[data-pf-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pfMode === pfMode())));
+    shLab.textContent = pfMode() === 'cash' ? 'Amount ($)' : 'Shares';
+    shIn.placeholder = pfMode() === 'cash' ? '1000' : '10';
+    updHint();
+    shIn.focus();
+  };
+  el.querySelectorAll('[data-pf-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.pfMode)));
+  shIn.addEventListener('input', updHint);
+  costIn.addEventListener('input', updHint);
+
   const pick = c => {
     picked = c;
     q.value = `${c.t} · ${c.n}`;
     costIn.placeholder = `today ${FMT.usd(c.price)}`;
     list.hidden = true;
+    updHint();
     shIn.focus();
   };
   const draw = () => {
@@ -1840,6 +1885,7 @@ function mountPortfolio(root) {
     picked = null;
     costIn.placeholder = "today's price";
     hits = pfMatches(q.value); active = hits.length ? 0 : -1; draw();
+    updHint();
   });
   q.addEventListener('keydown', e => {
     if (list.hidden) return;
@@ -1856,19 +1902,21 @@ function mountPortfolio(root) {
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const c = picked || (hits.length === 1 ? hits[0] : byT(q.value.trim().toUpperCase()));
-    const sh = parseFloat(shIn.value);
-    const costRaw = costIn.value.trim();
-    const cost = costRaw === '' ? (c ? c.price : NaN) : parseFloat(costRaw);
+    const c = current();
+    const qty = parseFloat(shIn.value);
+    const cost = priceFor(c);
+    const cash = pfMode() === 'cash';
     if (!c) { pfMsg('Pick a company from the list.', false); q.focus(); return; }
-    if (!(sh > 0)) { pfMsg('Enter how many shares you own.', false); shIn.focus(); return; }
-    if (!(cost >= 0)) { pfMsg('Enter the price you paid per share, or leave it blank.', false); costIn.focus(); return; }
-    if (sh > 1e9 || cost > 1e7) { pfMsg('That looks like a typo. Check the numbers.', false); return; }
+    if (!(qty > 0)) { pfMsg(cash ? 'Enter how much you put in, in dollars.' : 'Enter how many shares you own.', false); shIn.focus(); return; }
+    if (!(cost >= 0) || (cash && !(cost > 0))) { pfMsg('Enter the price you paid per share, or leave it blank.', false); costIn.focus(); return; }
+    const sh = cash ? qty / cost : qty;
+    if (sh > 1e9 || cost > 1e7 || (cash && qty > 1e10)) { pfMsg('That looks like a typo. Check the numbers.', false); return; }
     if (PF.example) { PF.positions = []; PF.example = false; }
     const had = PF.positions.some(p => p.t === c.t);
     pfAdd(c.t, sh, cost);
     pfRefresh(true);
-    pfMsg(had ? `Added to your ${c.t} position. Average price updated.` : `${c.t} added.`, true);
+    const what = cash ? ` (${pfShares(sh)} share${sh === 1 ? '' : 's'})` : '';
+    pfMsg(had ? `Added to your ${c.t} position${what}. Average price updated.` : `${c.t} added${what}.`, true);
   });
 
   el.addEventListener('click', e => {
@@ -1893,6 +1941,17 @@ function mountPortfolio(root) {
       PF.example = true; pfSave(); pfRefresh();
     }
     else if ('pfClear' in t.dataset) { PF.positions = []; PF.example = false; pfSave(); pfRefresh(true); }
+  });
+
+  // in the edit row, amount = shares × average price: change one, the other follows
+  el.addEventListener('input', e => {
+    const f = e.target.dataset && e.target.dataset.pfSync;
+    if (!f) return;
+    const box = e.target.closest('.pf-edit');
+    const get = k => box.querySelector(`[data-pf-sync="${k}"]`);
+    const amt = parseFloat(get('amt').value), sh = parseFloat(get('sh').value), cost = parseFloat(get('cost').value);
+    if (f === 'amt' && amt >= 0 && cost > 0) get('sh').value = +(amt / cost).toFixed(6);
+    else if ((f === 'sh' || f === 'cost') && sh >= 0 && cost >= 0) get('amt').value = +(sh * cost).toFixed(2);
   });
 
   el.addEventListener('keydown', e => {

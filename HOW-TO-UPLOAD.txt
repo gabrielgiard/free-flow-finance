@@ -1,15 +1,13 @@
 FreeFlow update: the FreeFlow Terminal (1 December 2026)
 
 What's new
-  The FreeFlow Terminal at your-site/#/terminal: a black trading-floor screen with
-  up to six panels, each with its own command line and numbered menu, over all 500
-  companies plus world indices, currencies, the Treasury curve, commodities and the
-  Fed calendar. Find it under More, in the footer, on every company page (Terminal
-  button) and in a preview card on the homepage. Type HELP inside it for every command.
-
-  The market screens (WORLD, FX, COMM, CURVE) fill in after the first daily update,
-  because fetch_history.py now also downloads those markets. Until then they say
-  "Market prices arrive with the daily update".
+  Portfolio: you can now add a holding by the amount of money you put in. Choose "$"
+  next to the box, type e.g. 1000, and the site works out the fractional shares from
+  the price you paid (or today's price if you leave that blank). "Shares" still works,
+  decimals included, and the edit button has an amount box too.
+  The "More" menu no longer has text running out of its box.
+  (Also includes the FreeFlow Terminal from the last update, in case you haven't
+  uploaded that yet.)
 
 How to upload (about 5 minutes)
   1. Unzip this file. You get a folder called "freeflow-update".
