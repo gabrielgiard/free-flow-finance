@@ -1958,6 +1958,14 @@
     "rev": 22.92,
     "shares": 0.2042
   },
+  "LOGI": {
+    "growth_long": -0.0162,
+    "growth_ttm": 0.0574,
+    "mcap": 11.53,
+    "netdebt": 0.48,
+    "rev": 5.38,
+    "shares": 0.1562
+  },
   "LOW": {
     "fcf": 9.09,
     "growth_long": -0.0075,
@@ -3739,5 +3747,5 @@
     "rev": 9.54,
     "shares": 0.4132
   },
-  "_fetched_at": "2026-12-06T01:17:19Z"
+  "_fetched_at": "2026-12-06T18:27:36Z"
 }
