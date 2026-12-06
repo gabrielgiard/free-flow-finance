@@ -140,9 +140,10 @@ def load_companies():
     from companies.expansion5 import EXPANSION5
     from companies.expansion6 import EXPANSION6
     from companies.expansion7 import EXPANSION7
+    from companies.expansion8 import EXPANSION8
     companies = (SEMIS + SOFTWARE + HEALTH + FINANCIALS + CONSUMER
                  + ENERGY + INDUSTRIALS + AUTOS + GLOBAL + FRONTIER + EXPANSION + EXPANSION2 + EXPANSION3
-                 + EXPANSION4 + EXPANSION5 + EXPANSION6 + EXPANSION7)
+                 + EXPANSION4 + EXPANSION5 + EXPANSION6 + EXPANSION7 + EXPANSION8)
     # Recent developments (dated, sourced headlines) for the Thesis tab.
     try:
         from companies.news import NEWS

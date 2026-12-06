@@ -54,13 +54,48 @@ FOREIGN_LISTINGS = {
     "GLEN": ("GLEN.L", "GBp"),
     # telecom
     "DTE": ("DTE.DE", "EUR"), "BHARTIARTL": ("BHARTIARTL.NS", "INR"), "0941": ("0941.HK", "HKD"),
+    # Europe's main stocks, added December 2026 (expansion8.py)
+    "ISP": ("ISP.MI", "EUR"), "NDA": ("NDA-FI.HE", "EUR"), "GLE": ("GLE.PA", "EUR"),
+    "ACA": ("ACA.PA", "EUR"), "CBK": ("CBK.DE", "EUR"), "CABK": ("CABK.MC", "EUR"),
+    "KBC": ("KBC.BR", "EUR"), "DNB": ("DNB.OL", "NOK"), "STAN": ("STAN.L", "GBp"),
+    "SEB-A": ("SEB-A.ST", "SEK"), "EBS": ("EBS.VI", "EUR"), "G.MI": ("G.MI", "EUR"),
+    "SREN": ("SREN.SW", "CHF"), "HNR1": ("HNR1.DE", "EUR"), "SAMPO": ("SAMPO.HE", "EUR"),
+    "LGEN": ("LGEN.L", "GBp"), "AV.L": ("AV.L", "GBp"), "DB1": ("DB1.DE", "EUR"),
+    "ENX": ("ENX.PA", "EUR"), "PGHN": ("PGHN.SW", "CHF"), "EQT": ("EQT.ST", "SEK"),
+    "MRK.DE": ("MRK.DE", "EUR"), "BAYN": ("BAYN.DE", "EUR"), "SHL": ("SHL.DE", "EUR"),
+    "SDZ": ("SDZ.SW", "CHF"), "COLO-B": ("COLO-B.CO", "DKK"), "FRE": ("FRE.DE", "EUR"),
+    "STMN": ("STMN.SW", "CHF"), "UCB": ("UCB.BR", "EUR"), "SN.L": ("SN.L", "GBp"),
+    "GMAB": ("GMAB.CO", "DKK"), "GALD": ("GALD.SW", "CHF"), "HO.PA": ("HO.PA", "EUR"),
+    "LDO": ("LDO.MI", "EUR"), "SGO": ("SGO.PA", "EUR"), "LR": ("LR.PA", "EUR"),
+    "VOLV-B": ("VOLV-B.ST", "SEK"), "DTG": ("DTG.DE", "EUR"), "KNEBV": ("KNEBV.HE", "EUR"),
+    "ASSA-B": ("ASSA-B.ST", "SEK"), "SAND": ("SAND.ST", "SEK"), "DHL": ("DHL.DE", "EUR"),
+    "MAERSK-B": ("MAERSK-B.CO", "DKK"), "VWS": ("VWS.CO", "DKK"), "FER": ("FER.MC", "EUR"),
+    "MTX": ("MTX.DE", "EUR"), "SAAB-B": ("SAAB-B.ST", "SEK"), "PRY": ("PRY.MI", "EUR"),
+    "EPI-A": ("EPI-A.ST", "SEK"), "SCHP": ("SCHP.SW", "CHF"), "GEBN": ("GEBN.SW", "CHF"),
+    "KOG": ("KOG.OL", "NOK"), "AENA": ("AENA.MC", "EUR"), "AI.PA": ("AI.PA", "EUR"),
+    "BAS": ("BAS.DE", "EUR"), "HOLN": ("HOLN.SW", "CHF"), "SIKA": ("SIKA.SW", "CHF"),
+    "HEI.DE": ("HEI.DE", "EUR"), "GIVN": ("GIVN.SW", "CHF"), "NSIS-B": ("NSIS-B.CO", "DKK"),
+    "AAL.L": ("AAL.L", "GBp"), "ENGI": ("ENGI.PA", "EUR"), "EOAN": ("EOAN.DE", "EUR"),
+    "RWE": ("RWE.DE", "EUR"), "SSE": ("SSE.L", "GBp"), "ORSTED": ("ORSTED.CO", "DKK"),
+    "REP": ("REP.MC", "EUR"), "KER": ("KER.PA", "EUR"), "RI.PA": ("RI.PA", "EUR"),
+    "BN.PA": ("BN.PA", "EUR"), "RKT": ("RKT.L", "GBp"), "TSCO.L": ("TSCO.L", "GBp"),
+    "AD.AS": ("AD.AS", "EUR"), "MONC": ("MONC.MI", "EUR"), "HEN3": ("HEN3.DE", "EUR"),
+    "BEI": ("BEI.DE", "EUR"), "HM-B": ("HM-B.ST", "SEK"), "IMB": ("IMB.L", "GBp"),
+    "CPG": ("CPG.L", "GBp"), "CARL-B": ("CARL-B.CO", "DKK"), "NXT.L": ("NXT.L", "GBp"),
+    "LISP": ("LISP.SW", "CHF"), "CAP": ("CAP.PA", "EUR"), "WKL": ("WKL.AS", "EUR"),
+    "EXPN": ("EXPN.L", "GBp"), "AMS": ("AMS.MC", "EUR"), "SGE": ("SGE.L", "GBp"),
+    "NEM.DE": ("NEM.DE", "EUR"), "ASM": ("ASM.AS", "EUR"), "BESI": ("BESI.AS", "EUR"),
+    "ORA": ("ORA.PA", "EUR"), "TEF": ("TEF.MC", "EUR"), "SCMN": ("SCMN.SW", "CHF"),
+    "BT-A": ("BT-A.L", "GBp"), "CLNX": ("CLNX.MC", "EUR"), "UMG": ("UMG.AS", "EUR"),
+    "RNO": ("RNO.PA", "EUR"), "P911": ("P911.DE", "EUR"), "ML": ("ML.PA", "EUR"),
 }
 
-# US dollars per one unit of each currency (approximate, November 2026)
+# US dollars per one unit of each currency (approximate, December 2026)
 FALLBACK_USD = {
     "USD": 1.0, "EUR": 1.16, "GBP": 1.33, "CHF": 1.25, "JPY": 0.0066, "HKD": 0.1285,
     "CNY": 0.140, "KRW": 0.00070, "TWD": 0.031, "INR": 0.0113, "SGD": 0.77,
     "AUD": 0.65, "CAD": 0.72, "SEK": 0.105, "DKK": 0.155, "SAR": 0.2667,
+    "NOK": 0.093,
 }
 
 

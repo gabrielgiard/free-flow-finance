@@ -46,7 +46,7 @@ const FF_TERM_CORE = (function () {
     REL:  { sec: false, name: 'Relative value',    help: 'Growth against upside for a sector, as a scatter' },
     CMP:  { sec: false, name: 'Compare',           help: 'Two companies side by side: CMP AAPL MSFT' },
     CAL:  { sec: false, name: 'Earnings calendar', help: 'Who reports in the next weeks' },
-    WIRE: { sec: false, name: 'News wire',         help: 'The latest news across all 500 companies' },
+    WIRE: { sec: false, name: 'News wire',         help: 'The latest news across all 600 companies' },
     WL:   { sec: false, name: 'Watchlist',         help: 'Your starred companies' },
     PORT: { sec: false, name: 'Portfolio',         help: 'Your holdings against fair value' },
     HELP: { sec: false, name: 'Help',              help: 'Every function and shortcut' },
@@ -371,7 +371,7 @@ const FF_TERM_CORE = (function () {
   }
 
   /* A cap-weighted index of the whole library from the price histories,
-     rebased to 100 a year ago: "the FreeFlow 500". Each company's weight is
+     rebased to 100 a year ago: "the FreeFlow 600". Each company's weight is
      its market cap; days where a company has no close carry its last one. */
   function composite(companies, hist) {
     const series = [];
@@ -1251,7 +1251,7 @@ function termQuotes() {
   let html = '';
   if (comp && comp.v.length > 1) {
     const v = comp.v, ch = v[v.length - 1] / v[v.length - 2] - 1;
-    html += `<button type="button" class="tq" data-run="MKT" title="The FreeFlow 500: every company in the library as one index"><b>FF500</b><span>${v[v.length - 1].toFixed(2)}</span><i class="${tCls(ch)}">${tPct(ch, 2)}</i></button>`;
+    html += `<button type="button" class="tq" data-run="MKT" title="The FreeFlow 600: every company in the library as one index"><b>FF600</b><span>${v[v.length - 1].toFixed(2)}</span><i class="${tCls(ch)}">${tPct(ch, 2)}</i></button>`;
   }
   for (const k of keys) {
     const s = tMk(k);
@@ -2277,7 +2277,7 @@ function homeTermHTML() {
         <div class="htm-screen" aria-hidden="true">
           <div class="htm-bar"><b>FF</b><span class="htm-in">&gt; NVDA DCF<i></i></span><em>${FF_DATA.companies.length} cos</em></div>
           <div class="htm-grid">
-            <div><h6>MKT <span>FreeFlow 500</span></h6>${ff ? tSpark(ff, '#b9a3f5') : ''}<p><b>${ff ? ff[ff.length - 1].toFixed(2) : '—'}</b> <span class="${tCls(ffCh)}">${tPct(ffCh, 2)}</span></p></div>
+            <div><h6>MKT <span>FreeFlow 600</span></h6>${ff ? tSpark(ff, '#b9a3f5') : ''}<p><b>${ff ? ff[ff.length - 1].toFixed(2) : '—'}</b> <span class="${tCls(ffCh)}">${tPct(ffCh, 2)}</span></p></div>
             <div><h6>OV <span>${tEsc(nv.t)}</span></h6><p class="htm-px">${tPx(nv.price)}</p><p>Fair value <b class="gold">${fvStr(d.fv)}</b></p><p><span class="${tCls(d.upside)}">${tPct(d.upside, 1)}</span> ${tRate(d.rating)}</p></div>
             <div><h6>MOV <span>1 day</span></h6>${movers.map(r => `<p class="htm-row"><b>${tEsc(r.c.t)}</b><span class="${tCls(r.v)}">${tPct(r.v, 1)}</span></p>`).join('')}</div>
             <div><h6>HEAT <span>largest</span></h6><div class="htm-heat">${tiles}</div></div>
@@ -2556,7 +2556,7 @@ TFN.MKT = {
       ${anyMk ? tMon('Equities <span>1 day</span>', tMonRows(['^GSPC', '^IXIC', '^DJI', '^RUT', '^STOXX50E', '^FTSE', '^GDAXI', '^N225', '^HSI', '^VIX'])) : ''}
       ${anyMk ? tMon('Rates · FX <span>1 day</span>', tMonRows(['^IRX', '^FVX', '^TNX', '^TYX', 'DX-Y.NYB', 'EURUSD=X', 'JPY=X', 'GBPUSD=X', 'BTC-USD'])) : ''}
       ${anyMk ? tMon('Commodities <span>1 day</span>', tMonRows(['CL=F', 'BZ=F', 'NG=F', 'GC=F', 'SI=F', 'HG=F', 'ZW=F', 'KC=F'])) : ''}
-      ${tMon(`FreeFlow 500 <span>all ${cs.length} companies, cap-weighted</span>`, `<div class="tbar">${tSeg('r', r, TRANGES, 'Range')}</div><div class="tc-fig xs" data-chart></div>
+      ${tMon(`FreeFlow 600 <span>all ${cs.length} companies, cap-weighted</span>`, `<div class="tbar">${tSeg('r', r, TRANGES, 'Range')}</div><div class="tc-fig xs" data-chart></div>
         ${tKV([['Library value', FMT.usdB((m.total_mcap || 0) * 1000)], ['Median upside', `<span class="${tCls(m.median_upside)}">${tPct(m.median_upside, 1)}</span>`],
           ['Below fair value', `${below}/${cs.length}`], up + dn ? ['Breadth', `<span class="up">${up}▲</span> <span class="dn">${dn}▼</span>`] : null,
           ['Buy or better', `<span class="up">${m.n_buy != null ? m.n_buy : '—'}</span>`], ['Sell or Reduce', `<span class="dn">${m.n_sell != null ? m.n_sell : '—'}</span>`]])}`, 'wide')}
@@ -2573,7 +2573,7 @@ TFN.MKT = {
     if (!comp) { fig.innerHTML = tEmpty('The index fills in once price history is available.'); return; }
     const sl = tSlice({ x: comp.t, v: comp.v }, (p.opt || {}).r || '12');
     const base = sl.v[0];
-    tChart(fig, { x: sl.x, series: [{ v: sl.v.map(v => v / base * 100), color: TCOL.line, name: 'FF500', area: true }], fmt: v => v.toFixed(2), label: 'FreeFlow 500 index' });
+    tChart(fig, { x: sl.x, series: [{ v: sl.v.map(v => v / base * 100), color: TCOL.line, name: 'FF600', area: true }], fmt: v => v.toFixed(2), label: 'FreeFlow 600 index' });
   },
 };
 

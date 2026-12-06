@@ -1,13 +1,18 @@
-FreeFlow update: the FreeFlow Terminal (1 December 2026)
+FreeFlow update: 100 European companies (5 December 2026)
 
 What's new
-  Portfolio: you can now add a holding by the amount of money you put in. Choose "$"
-  next to the box, type e.g. 1000, and the site works out the fractional shares from
-  the price you paid (or today's price if you leave that blank). "Shares" still works,
-  decimals included, and the edit button has an amount box too.
-  The "More" menu no longer has text running out of its box.
-  (Also includes the FreeFlow Terminal from the last update, in case you haven't
-  uploaded that yet.)
+  The library grows from 500 to 600 companies. The new 100 are Europe's main stocks
+  that weren't covered yet: banks and insurers (Intesa Sanpaolo, Nordea, Société
+  Générale, Generali, Swiss Re...), health (Merck KGaA, Bayer, Siemens Healthineers,
+  UCB...), defence and industry (Thales, Leonardo, Saab, Kongsberg, Prysmian...),
+  materials and utilities (Air Liquide, BASF, Givaudan, Engie, E.ON, RWE...),
+  consumer (Kering, Danone, Pernod Ricard, Moncler, Lindt, Tesco...), software and
+  chips (Capgemini, Wolters Kluwer, Experian, ASM International, Besi...), telecoms
+  and Renault and Porsche. Each has a full page, valuation, rating and live price
+  from its home stock exchange, converted to dollars.
+  Danone is listed as BN.PA and Nemetschek as NEM.DE, because BN and NEM were taken.
+  (Also includes the fractional-shares portfolio and the Terminal from earlier
+  updates, in case you haven't uploaded those yet.)
 
 How to upload (about 5 minutes)
   1. Unzip this file. You get a folder called "freeflow-update".
@@ -17,9 +22,12 @@ How to upload (about 5 minutes)
      (not the folder itself) and drag it onto the GitHub page.
      GitHub keeps the folders (docs, companies, .github...) and replaces the old files.
      If the .github folder doesn't drag across (it's hidden on Mac), skip it: it
-     hasn't changed since the last update.
-  5. Scroll down, write "Add the FreeFlow Terminal" in the box, click "Commit changes".
-  6. Wait about 2 minutes for Cloudflare to rebuild, then open your site and add
-     #/terminal to the end of the address.
+     hasn't changed.
+  5. Scroll down, write "Add 100 European companies" in the box, click "Commit changes".
+  6. The new companies appear after the site's nightly update rebuilds it. To see them
+     now: on github.com click the "Actions" tab, click "Update prices and rebuild
+     site" on the left, then the "Run workflow" button on the right, then the green
+     "Run workflow". It takes a few minutes; when it shows a green tick, open your site.
+     (If you skip this, the next weekday evening run does it automatically.)
 
 You don't need to upload HOW-TO-UPLOAD.txt (it does no harm if you do).

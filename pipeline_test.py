@@ -669,7 +669,7 @@ _cos = _b.load_companies()
 _ri = [c for c in _cos if c.get("ri")]
 check("banks and insurers carry excess-return inputs", len(_ri) >= 55, len(_ri))
 check("every bank input passes validation", not [e for e in _b.validate(_cos) if "bank input" in e or "book value" in e])
-check("the library has 500 companies with unique tickers", len(_cos) == 500 and len({c["t"] for c in _cos}) == 500, len(_cos))
+check("the library has 600 companies with unique tickers", len(_cos) == 600 and len({c["t"] for c in _cos}) == 600, len(_cos))
 from foreign_listings import FOREIGN_LISTINGS as _FL, to_usd as _usd, FALLBACK_USD as _FB  # noqa: E402
 check("every home-exchange listing is a company in the library", set(_FL) <= {c["t"] for c in _cos}, set(_FL) - {c["t"] for c in _cos})
 check("London prices in pence are divided by 100", abs(_usd("RR") - _FB["GBP"] / 100) < 1e-12)
