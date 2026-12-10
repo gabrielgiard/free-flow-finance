@@ -547,9 +547,9 @@ function viewTerminal() {
       <a class="tm-exit" href="#/" title="Leave the terminal">Exit</a>
     </header>
     <div class="tm-msg" role="status" aria-live="polite"></div>
-    <main class="tm-grid"></main>
+    <div class="tm-grid" role="region" aria-label="Terminal panels"></div>
     <div class="tm-crawl"><span class="tm-crawl-k">Headlines</span><div class="tm-crawl-v"><div class="tm-crawl-in"></div></div></div>
-    <div class="tm-status" role="contentinfo"></div>
+    <div class="tm-status"></div>
     <div class="tm-park" hidden>
       <div class="tm-cmd" id="tm-cmdbox">
         <span class="tm-prompt" aria-hidden="true">▸</span>
@@ -2256,13 +2256,17 @@ function homeTermHTML() {
   try {
     if (!TERM.ix) TERM.ix = FF_TERM_CORE.index(FF_DATA.companies);
     const cs = FF_DATA.companies;
-    const comp = termComposite();
+    // Until every company's history has loaded (it only does on the pages
+    // that need it), use the index and the daily moves build.py worked out.
+    const full = typeof FFD === 'undefined' || FFD.ready('all');
+    const comp = full ? termComposite() : (FF_DATA.ffi ? { v: FF_DATA.ffi } : null);
+    const chg1 = c => full ? tChg(c, 1) : (c.mv && c.mv.c1 != null ? c.mv.c1 : null);
     const ff = comp && comp.v.length > 1 ? comp.v.slice(-120) : null;
     const ffCh = ff ? ff[ff.length - 1] / ff[ff.length - 2] - 1 : null;
     const nv = tCo('NVDA') || cs[0], d = dcfOf(nv);
-    const movers = cs.map(c => ({ c, v: tChg(c, 1) })).filter(r => r.v != null).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 4);
+    const movers = cs.map(c => ({ c, v: chg1(c) })).filter(r => r.v != null).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 4);
     const big = cs.slice().sort((a, b) => b.mcap - a.mcap).slice(0, 16);
-    const tiles = big.map(c => { const v = tChg(c, 1), f = typeof FF_MAP !== 'undefined' ? FF_MAP.fill(v, 0.03) : null; return `<i style="background:${f ? f.css : 'rgba(255,255,255,.06)'};flex-grow:${Math.max(1, Math.round(Math.sqrt(c.mcap)))}" title="${tEsc(c.t)}">${tEsc(c.t)}</i>`; }).join('');
+    const tiles = big.map(c => { const v = chg1(c), f = typeof FF_MAP !== 'undefined' ? FF_MAP.fill(v, 0.03) : null; return `<i style="background:${f ? f.css : 'rgba(255,255,255,.06)'};flex-grow:${Math.max(1, Math.round(Math.sqrt(c.mcap)))}" title="${tEsc(c.t)}">${tEsc(c.t)}</i>`; }).join('');
     return `
   <section class="home-band">
     <div class="wrap">

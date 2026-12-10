@@ -28,7 +28,14 @@ def check(name, condition, detail=""):
 
 def load_built():
     txt = open("docs/data.js").read()
-    return json.loads(txt[len("const FF_DATA = "):].rstrip().rstrip(";"))
+    data = json.loads(txt[len("const FF_DATA = "):].rstrip().rstrip(";"))
+    p = os.path.join("docs", "company", "_data", "all.js")
+    if os.path.exists(p):   # each company's detail is published separately
+        a = open(p).read()
+        det = json.loads(a[a.index("(") + 1:a.rindex(")")])
+        for c in data["companies"]:
+            c.update(det.get(c["t"], {}))
+    return data
 
 
 def write_fixtures(fund=None, tnx=None):

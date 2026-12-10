@@ -51,13 +51,16 @@ function upClass(v) { return v >= 0 ? 'upside-pos' : 'upside-neg'; }
 function fvStr(v) { return (v != null && v > 0) ? FMT.usd(v) : 'N/M'; }
 
 const SEG_COLORS = ['#6d3fc0', '#b9a3f5', '#c9a227', '#4fb787', '#8a63d6', '#e4c97a', '#52349a', '#dd6b7f'];
+const SEG_LIGHT = new Set(['#b9a3f5', '#c9a227', '#4fb787', '#e4c97a', '#dd6b7f']);
 
 /* Revenue-mix composition bar + legend --------------------------------- */
 function segBarHTML(segs) {
   const total = segs.reduce((a, s) => a + s[1], 0) || 1;
   const bars = segs.map((s, i) => {
     const w = (s[1] / total * 100).toFixed(1);
-    return `<div style="width:${w}%;background:${SEG_COLORS[i % SEG_COLORS.length]}">${w > 7 ? s[1] + '%' : ''}</div>`;
+    const col = SEG_COLORS[i % SEG_COLORS.length];
+    // Light segments get dark figures; white on lilac or gold is hard to read.
+    return `<div style="width:${w}%;background:${col}${SEG_LIGHT.has(col) ? ';color:#140d2a' : ''}">${w > 7 ? s[1] + '%' : ''}</div>`;
   }).join('');
   const legend = segs.map((s, i) =>
     `<div class="li"><span class="sw" style="background:${SEG_COLORS[i % SEG_COLORS.length]}"></span>${s[0]} — ${s[1]}%</div>`
@@ -202,7 +205,7 @@ function sensitivityGridHTML(grid, price, axes) {
 }
 
 /* DCF build-up waterfall (PV explicit + PV terminal = EV, - debt = equity) */
-function dcfWaterfallHTML(dcf, shares) {
+function dcfWaterfallHTML(dcf, shares, fv) {
   const items = [
     { label: 'PV of Stage 1–2 Free Cash Flow (Yrs 1–10)', val: dcf.pv_explicit, color: 'var(--violet-500)' },
     { label: 'PV of Terminal Value', val: dcf.pv_tv, color: 'var(--lilac)' },
@@ -236,7 +239,7 @@ function dcfWaterfallHTML(dcf, shares) {
     </div>
     <div style="display:flex;justify-content:space-between;padding:14px 0 0;margin-top:6px;border-top:2px solid var(--gold);font-size:15px">
       <span style="color:var(--gold-soft)">Fair Value per Share</span>
-      <span class="mono" style="color:var(--gold-soft);font-weight:600">${fvStr(dcf.equity / shares)}</span>
+      <span class="mono" style="color:var(--gold-soft);font-weight:600">${fvStr(fv != null ? fv : dcf.equity / shares)}</span>
     </div>
     ${dcf.equity <= 0
       ? `<p style="font-size:11.5px;color:var(--red);margin-top:14px">Equity value comes out negative: the enterprise value here (${FMT.usdB(dcf.ev)}) is smaller than net debt (${FMT.usdB(Math.abs(dcf.netdebt))}). That's a real DCF result, not an error — it means the modeled operating business alone doesn't cover what's owed, so a per-share "fair value" isn't a meaningful number to quote. We show it as N/M rather than a negative price target.</p>`

@@ -236,7 +236,7 @@ function sectorTileHTML(s) {
   }).join('');
   const w = med == null ? 0 : Math.min(1, Math.abs(med) / 0.4) * 50;
   return `
-    <div class="st-tile" data-route="sector" data-key="${s.k}" tabindex="0" role="link" aria-label="${escapeHtml(s.n)}: ${s.count} companies">
+    <div class="st-tile" data-route="sector" data-key="${s.k}" tabindex="0" role="link">
       <div class="st-top"><span class="st-ico">${SECTOR_ICONS[s.k] || ''}</span><span class="st-n">${s.count}</span></div>
       <h3>${s.n}</h3>
       <div class="st-mix" aria-hidden="true">${mix}</div>
@@ -326,7 +326,7 @@ function viewHome() {
         </div>
         <div class="table-wrap">
           <table class="ff-table ideas-table">
-            <thead><tr><th class="hide-sm"></th><th>Ticker</th><th>Company</th><th class="num hide-sm">Price</th><th class="num hide-sm">Fair value</th><th class="num">Upside</th><th class="hide-sm">Rating</th></tr></thead>
+            <thead><tr><th class="hide-sm"><span class="sr-only">Rank</span></th><th>Ticker</th><th>Company</th><th class="num hide-sm">Price</th><th class="num hide-sm">Fair value</th><th class="num">Upside</th><th class="hide-sm">Rating</th></tr></thead>
             <tbody>${ideaRows(tab)}</tbody>
           </table>
         </div>
@@ -391,7 +391,7 @@ function heroFindHTML() {
       <input id="hfind-q" type="text" autocomplete="off" spellcheck="false" placeholder="Ticker or name, e.g. Apple" aria-describedby="hfind-cap">
     </div>
     <div class="hfind-head"><span id="hfind-cap">Largest companies</span><span>upside · rating</span></div>
-    <div class="hfind-list" role="list">${heroFindDefault().map(heroFindRow).join('')}</div>
+    <div class="hfind-list">${heroFindDefault().map(heroFindRow).join('')}</div>
   </div>`;
 }
 function mountHeroFind(root) {
@@ -475,7 +475,7 @@ function upCellHTML(c) {
   if (!(c.fv > 0)) return `<td class="num up-cell"><span class="ub nm"></span><span class="upside-neg">N/M</span></td>`;
   const w = Math.min(1, Math.abs(c.upside) / 0.6) * 50;
   const side = c.upside >= 0 ? `left:50%;width:${w.toFixed(1)}%` : `right:50%;width:${w.toFixed(1)}%`;
-  return `<td class="num up-cell"><span class="ub" aria-hidden="true"><i class="${c.upside >= 0 ? 'pos' : 'neg'}" data-tw="ub-${c.t}" style="${side}"></i></span><span class="${upClass(c.upside)}" data-num="up-${c.t}" data-val="${c.upside}" data-fmt="pct">${FMT.pct(c.upside)}</span></td>`;
+  return `<td class="num up-cell"><span class="ub" aria-hidden="true"><i class="${c.upside >= 0 ? 'pos' : 'neg'}" data-tw="ub-${c.t}" style="${side}"></i></span><span class="${c.fv > 0 ? upClass(c.upside) : ''}" data-num="up-${c.t}" data-val="${c.upside}" data-fmt="pct">${c.fv > 0 ? FMT.pct(c.upside) : 'N/M'}</span></td>`;
 }
 
 /* The bear / base / bull range with today's price on it, for the company header. */
@@ -486,8 +486,8 @@ function valuationStripHTML(c) {
   const P = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
   const priceInside = c.price >= c.fv_bear && c.price <= c.fv_bull;
   return `
-  <div class="vstrip" role="img" aria-label="Fair value range: bear ${FMT.usd(c.fv_bear)}, base ${FMT.usd(c.fv)}, bull ${FMT.usd(c.fv_bull)}; price ${FMT.usd(c.price)}">
-    <div class="vs-track">
+  <div class="vstrip">
+    <div class="vs-track" role="img" aria-label="Fair value range: bear ${FMT.usd(c.fv_bear)}, base ${FMT.usd(c.fv)}, bull ${FMT.usd(c.fv_bull)}; price ${FMT.usd(c.price)}">
       <span class="vs-band" data-tw="vs-band" style="left:${P(c.fv_bear)};width:calc(${P(c.fv_bull)} - ${P(c.fv_bear)})"></span>
       <span class="vs-base" data-tw="vs-base" style="left:${P(c.fv)}"></span>
       <span class="vs-price" data-tw="vs-price" style="left:${P(c.price)}"></span>
@@ -589,7 +589,7 @@ function viewCompany(ticker) {
   const MX_LABEL = { model: 'Peer Set', dcf: 'Multiples & Valuation' };
   if (!mx && c.erm) MX_LABEL.dcf = c.ri && c.ri.kind === 'insurer' ? 'Insurer Valuation' : 'Bank Valuation';
   const tabsHTML = TABS.map(([id, label0]) => [id, (mx || (id === 'dcf' && c.erm)) && MX_LABEL[id] ? MX_LABEL[id] : label0]).map(([id, label]) =>
-    `<div class="co-tab ${active === id ? 'active' : ''}" data-tab="${id}" data-ticker="${ticker}">${label}</div>`
+    `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${active === id}" tabindex="${active === id ? 0 : -1}" class="co-tab ${active === id ? 'active' : ''}" data-tab="${id}" data-ticker="${ticker}">${label}</button>`
   ).join('');
 
   const panels = {
@@ -602,7 +602,7 @@ function viewCompany(ticker) {
     case: mx ? panelMxCase(c) : panelCase(c),
   };
   const panelsHTML = TABS.map(([id]) =>
-    `<div class="co-panel ${active === id ? 'active' : ''}" data-panel="${id}">${panels[id]}</div>`
+    `<div class="co-panel ${active === id ? 'active' : ''}" data-panel="${id}" id="panel-${id}" role="tabpanel" aria-labelledby="tab-${id}">${panels[id]}</div>`
   ).join('');
 
   return `
@@ -624,7 +624,7 @@ function viewCompany(ticker) {
           <div class="co-fv-row">
             <span class="rating-pill ${ratingClass(c.rating)}" data-swap="co-rating">${c.rating}</span>
             <span class="co-fv"><small>${MODEL.cur === 'mx' ? 'Multiples' : intrinsicName(c)}</small> <span data-num="co-fv" data-val="${c.fv}" data-fmt="usd">${fvStr(c.fv)}</span></span>
-            <span class="co-up ${upClass(c.upside)}" data-num="co-up" data-val="${c.upside}" data-fmt="pct">${FMT.pct(c.upside)}</span>
+            <span class="co-up ${c.fv > 0 ? upClass(c.upside) : ''}" data-num="co-up" data-val="${c.upside}" data-fmt="pct">${c.fv > 0 ? FMT.pct(c.upside) : '—'}</span>
           </div>
           ${valuationStripHTML(c)}
           ${typeof earnChipHTML === 'function' ? earnChipHTML(c) : ''}
@@ -634,11 +634,11 @@ function viewCompany(ticker) {
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M6 4L3 7M6 4l3 3M14 16V4M14 16l-3-3M14 16l3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>Compare</span>
           </a>` : ''}
-          ${typeof FF_XLSX !== 'undefined' ? `<button type="button" class="co-share" data-xlsx="${c.t}" aria-label="Download the ${escapeHtml(c.n)} model as an Excel workbook">
+          ${typeof FF_XLSX !== 'undefined' ? `<button type="button" class="co-share" data-xlsx="${c.t}" aria-label="Excel model: download ${escapeHtml(c.n)} as a workbook">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h8l4 4v10H4zM12 3v4h4M7 10l4 5M11 10l-4 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
             <span>Excel model</span>
           </button>` : ''}
-          ${typeof viewTerminal === 'function' ? `<a class="co-share" href="#/terminal/${encodeURIComponent(c.t)}" aria-label="Open ${escapeHtml(c.n)} in the FreeFlow Terminal">
+          ${typeof viewTerminal === 'function' ? `<a class="co-share" href="#/terminal/${encodeURIComponent(c.t)}" aria-label="Terminal: open ${escapeHtml(c.n)} in the FreeFlow Terminal">
             <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 8l2.5 2L6 12M10.5 12.5h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>Terminal</span>
           </a>` : ''}
@@ -651,7 +651,7 @@ function viewCompany(ticker) {
         </div>
       </div>
       ${c.mx ? modelBarHTML(c) : ''}
-      <div class="co-tabs">${tabsHTML}</div>
+      <div class="co-tabs" role="tablist" aria-label="Sections of the ${escapeHtml(c.n)} report">${tabsHTML}</div>
     </div>
   </section>
   <section style="padding-top:34px;">
@@ -754,7 +754,7 @@ function panelDCF(c) {
   <div class="two-col">
     <div>
       <h4 style="font-family:var(--font-display);font-size:19px;font-weight:400;color:var(--text);letter-spacing:-.01em;margin-bottom:16px;">Discounted Cash Flow Build-Up</h4>
-      <div class="card">${dcfWaterfallHTML(c.dcf, c.shares)}</div>
+      <div class="card">${dcfWaterfallHTML(c.dcf, c.shares, dcfOf(c).fv)}</div>
       <h4 style="font-family:var(--font-display);font-size:19px;font-weight:400;color:var(--text);letter-spacing:-.01em;margin:28px 0 14px;">Sensitivity: Fair Value by WACC &amp; Terminal Growth</h4>
       <div class="table-wrap" style="padding:18px;">${sensitivityGridHTML(c.grid, c.price)}</div>
       <p style="font-size:11.5px;color:var(--text-dim);margin-top:12px;">Green cells sit above the current share price of ${FMT.usd(c.price)}; red cells sit below it. Small changes to either input move the fair value a lot — that sensitivity is the honest reason no DCF should be read as a precise number.</p>
@@ -764,7 +764,7 @@ function panelDCF(c) {
       <div class="card" style="margin-bottom:16px;">
         <div class="label" style="font-size:12px;color:var(--text-muted);letter-spacing:.01em;margin-bottom:16px;">Target Price</div>
         <div style="font-family:var(--font-mono);font-size:38px;color:var(--gold-soft);line-height:1;" data-num="dcf-fv" data-val="${c.fv}" data-fmt="usd">${fvStr(c.fv)}</div>
-        <div style="margin-top:10px;"><span class="rating-pill ${ratingClass(c.rating)}">${c.rating}</span> <span class="mono ${upClass(c.upside)}" style="margin-left:10px;font-size:13px;">${FMT.pct(c.upside)} vs current price</span></div>
+        <div style="margin-top:10px;"><span class="rating-pill ${ratingClass(c.rating)}">${c.rating}</span> <span class="mono ${c.fv > 0 ? upClass(c.upside) : ''}" style="margin-left:10px;font-size:13px;">${c.fv > 0 ? FMT.pct(c.upside) : '—'} vs current price</span></div>
       </div>
       <h4 style="font-family:var(--font-display);font-size:19px;font-weight:400;color:var(--text);letter-spacing:-.01em;margin-bottom:14px;">Bear / Base / Bull Range</h4>
       <div class="card">
@@ -875,7 +875,7 @@ function panelExcessReturn(c) {
       <div class="card" style="margin-bottom:16px;">
         <div class="label" style="font-size:12px;color:var(--text-muted);letter-spacing:.01em;margin-bottom:16px;">Target Price · excess-return model</div>
         <div style="font-family:var(--font-mono);font-size:38px;color:var(--gold-soft);line-height:1;" data-num="dcf-fv" data-val="${c.fv}" data-fmt="usd">${fvStr(c.fv)}</div>
-        <div style="margin-top:10px;"><span class="rating-pill ${ratingClass(c.rating)}">${c.rating}</span> <span class="mono ${upClass(c.upside)}" style="margin-left:10px;font-size:13px;">${FMT.pct(c.upside)} vs current price</span></div>
+        <div style="margin-top:10px;"><span class="rating-pill ${ratingClass(c.rating)}">${c.rating}</span> <span class="mono ${c.fv > 0 ? upClass(c.upside) : ''}" style="margin-left:10px;font-size:13px;">${c.fv > 0 ? FMT.pct(c.upside) : '—'} vs current price</span></div>
       </div>
       <h4 style="${H4}margin-bottom:14px;">Bear / Base / Bull Range</h4>
       <div class="card">
@@ -900,7 +900,7 @@ function panelExcessReturn(c) {
       <details class="card erm-cross">
         <summary><span>Cash-flow DCF cross-check</span><b class="mono">${fvStr(cf.fv)}</b></summary>
         <p>The standard ten-year DCF run on net revenue and distributable income gives ${fvStr(cf.fv)} (${escapeHtml(cf.rating || '')}). It ignores that a growing ${kind} has to keep part of its profit to grow its balance sheet, which is why it usually comes out higher. It is shown only as a cross-check; the rating uses the excess-return model.</p>
-        ${dcfWaterfallHTML(c.dcf, c.shares)}
+        ${dcfWaterfallHTML(c.dcf, c.shares, dcfOf(c).fv)}
       </details>
       ${xlsxCardHTML(c)}
     </div>
@@ -1140,7 +1140,7 @@ function panelThesis(c) {
         <div class="label" style="font-size:12px;color:var(--text-muted);letter-spacing:.01em;margin-bottom:12px;">Rating &amp; Target</div>
         <span class="rating-pill ${ratingClass(c.rating)}" style="font-size:14px;padding:8px 16px;">${c.rating}</span>
         <div style="margin-top:14px;font-family:var(--font-mono);font-size:26px;color:var(--gold-soft)" data-num="th-fv" data-val="${c.fv}" data-fmt="usd">${fvStr(c.fv)}</div>
-        <div style="font-size:12px;color:var(--text-dim);margin-top:2px;">${MODEL.cur === 'mx' ? 'Value at peer multiples' : '12-month DCF fair value'} · ${FMT.pct(c.upside)} vs. ${FMT.usd(c.price)} current</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:2px;">${MODEL.cur === 'mx' ? 'Value at peer multiples' : '12-month DCF fair value'} · ${c.fv > 0 ? FMT.pct(c.upside) : '—'} vs. ${FMT.usd(c.price)} current</div>
       </div>
       <p style="font-size:11px;color:var(--text-dim);margin-top:16px;">This page is educational research produced for FreeFlow Finance and is not investment advice. Ratings are generated mechanically from the upside under the model you have selected (${modelName()}), not analyst discretion — see the Methodology page for the exact thresholds.</p>
     </div>
@@ -1798,7 +1798,15 @@ function viewPortfolio() {
 
 /* ------------------------------------------------------------ behaviour --- */
 
-function pfRefresh(focusSearch) {
+function pfRefresh(focusSearch, loaded) {
+  // A newly added holding's price history arrives with its detail file
+  // (detail.js); the simulation needs it, so fetch it first.
+  const need = PF.positions.map(p => p.t);
+  if (!loaded && typeof FFD !== 'undefined' && !FFD.ready(need)) {
+    const go = () => pfRefresh(focusSearch, true);
+    FFD.load(need).then(go, go);
+    return;
+  }
   // Re-render the page in place, without the router's jump to the top.
   const y = window.scrollY;
   APP.innerHTML = viewPortfolio();
@@ -2415,7 +2423,7 @@ function panelFinancials(c) {
       <h4 style="font-family:var(--font-display);font-size:19px;font-weight:400;color:var(--text);letter-spacing:-.01em;margin-bottom:16px;">Revenue Composition</h4>
       <div class="table-wrap" style="margin-bottom:20px;">
         <table class="ff-table" style="font-size:13px;">
-          <thead><tr><th>Segment</th><th class="num">Revenue</th><th class="num">Share</th><th></th></tr></thead>
+          <thead><tr><th>Segment</th><th class="num">Revenue</th><th class="num">Share</th><th><span class="sr-only">Share bar</span></th></tr></thead>
           <tbody>${segRows}</tbody>
           <tfoot><tr style="border-top:1px solid var(--line)">
             <td style="padding:12px 16px;color:var(--text)">Total</td>

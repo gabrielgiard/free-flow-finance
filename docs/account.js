@@ -912,7 +912,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') (function 
   function watchBtnHTML(c) {
     const e = loadMap(KEYS.watch)[c.t], on = !!(e && e.on);
     return `<button type="button" class="co-share co-watch" data-watch="${escapeHtml(c.t)}" aria-pressed="${on}"
-      aria-label="${on ? 'Remove ' : 'Add '}${escapeHtml(c.n)} ${on ? 'from' : 'to'} your watchlist">${ICN_STAR}<span>${on ? 'Watching' : 'Watch'}</span></button>`;
+      aria-label="${on ? 'Watching ' + escapeHtml(c.n) + ': tap to remove from your watchlist' : 'Watch ' + escapeHtml(c.n) + ': add to your watchlist'}">${ICN_STAR}<span>${on ? 'Watching' : 'Watch'}</span></button>`;
   }
   function sidebarInner() {
     const list = watched();
@@ -946,7 +946,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') (function 
       if (!c) return;
       const on = isWatched(c.t);
       b.setAttribute('aria-pressed', String(on));
-      b.setAttribute('aria-label', `${on ? 'Remove ' : 'Add '}${c.n} ${on ? 'from' : 'to'} your watchlist`);
+      b.setAttribute('aria-label', on ? `Watching ${c.n}: tap to remove from your watchlist` : `Watch ${c.n}: add to your watchlist`);
       const s = b.querySelector('span');
       if (s) s.textContent = on ? 'Watching' : 'Watch';
     });

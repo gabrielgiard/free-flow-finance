@@ -670,8 +670,8 @@ EXPANSION2 = [
       (5, 4, 2, 5)),
 
     C("FDX", "FedEx Corporation", "industrials", "Memphis, Tennessee, USA", 1971,
-      "Rajesh Subramaniam", "NYSE", 255.00, 0.24, 20.0, 88.0,
-      [0.02, 0.03, 0.04, 0.04, 0.03], 0.07, 0.10, 0.085, 0.024,
+      "Rajesh Subramaniam", "NYSE", 255.00, 0.24, 20.0, 80.0,
+      [0.02, 0.03, 0.04, 0.04, 0.03], 0.065, 0.09, 0.085, 0.024,
       "Founded in 1971 by Fred Smith, who described the hub-and-spoke overnight delivery concept in a Yale term paper. Rajesh Subramaniam became CEO in 2022. FedEx operates express air freight and ground delivery networks worldwide. Its DRIVE programme is a large cost reduction effort, and in June 2026 it completed the spin-off of its less-than-truckload business, FedEx Freight, as a separate company, keeping a stake of up to 19.9% that it must generally dispose of within 24 months.",
       [("FedEx Express", 51), ("FedEx Ground", 43), ("Services & Other", 6)],
       ["Global express air network is enormously expensive to replicate and few competitors have one.",

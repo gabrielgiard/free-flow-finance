@@ -32,7 +32,7 @@
         <path d="M5 20c4-6 8 6 12 0s7-6 10 0" stroke="#b9a3f5" stroke-width="2" fill="none" stroke-linecap="round"/>
         <path d="M5 24c4-5 8 5 12 0s7-5 10 0" stroke="#c9a227" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>
       </svg>
-      <span>FreeFlow Finance<small>Equity Research Library</small></span>
+      <span>FreeFlow<span class="brand-fin"> Finance</span><small>Equity Research Library</small></span>
     </a>
 
     <nav class="main-nav" id="main-nav">
@@ -89,7 +89,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h5>FreeFlow Finance</h5>
+        <h2>FreeFlow Finance</h2>
         <p style="font-size:13px;color:var(--text-muted);max-width:280px;line-height:1.65;"><span id="footer-count">An independent, educational equity research library — one consistent DCF model, built and maintained by a high school student.</span></p>
         <div class="social-row" style="margin-top:16px;">
           <a class="social-btn" href="https://www.linkedin.com/in/gabriel-giard-95694a406" target="_blank" rel="noopener" style="padding:8px 14px;font-size:12px;">
@@ -103,7 +103,7 @@
         </div>
       </div>
       <div>
-        <h5>Sectors</h5>
+        <h2>Sectors</h2>
         <a href="#/sector/semis">Semiconductors &amp; AI Hardware</a>
         <a href="#/sector/software">Software &amp; Internet</a>
         <a href="#/sector/health">Healthcare &amp; Pharma</a>
@@ -111,7 +111,7 @@
         <a href="#/sector/consumer">Consumer, Retail &amp; Luxury</a>
       </div>
       <div>
-        <h5>More Sectors</h5>
+        <h2>More Sectors</h2>
         <a href="#/sector/energy">Energy &amp; Materials</a>
         <a href="#/sector/industrials">Industrials &amp; Defence</a>
         <a href="#/sector/autos">Autos &amp; Mobility</a>
@@ -119,7 +119,7 @@
         <a href="#/sector/frontier">Frontier &amp; High-Momentum</a>
       </div>
       <div>
-        <h5>Site</h5>
+        <h2>Site</h2>
         <a href="#/map">Market Map</a>
         <a href="#/screener">Stock Screener</a>
         <a href="#/compare">Compare Two Companies</a>
@@ -138,17 +138,23 @@
       <b>Not investment advice.</b> FreeFlow Finance is an independent educational research project created by a high school student. All company overviews, financial models, discounted cash flow valuations, comparable-company analyses, investment theses, risk assessments and target prices on this site are for educational purposes only, are generated using publicly available information and a single self-built model, and do not constitute investment, financial, tax, or legal advice from a licensed professional. Figures are approximate as of the date noted on the homepage and will drift from live market prices. "Street View" summaries reflect publicly reported analyst commentary and are paraphrased, not quoted verbatim, and are not attributed to any individual bank as investment research. Past performance and projected performance are not indicative of future results. Always do your own research and consult a licensed financial advisor before making investment decisions.
     </div>
   </div>
+  <button type="button" class="back-top" id="back-top" aria-label="Back to top" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M12 19V6M6 11l6-6 6 6"/></svg>
+  </button>
 </footer>
 
-<div class="back-top" id="back-top" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M12 19V6M6 11l6-6 6 6"/></svg>
-</div>
 
 <script src="data.js"></script>
-<!-- history.js is optional: the site works without it, charts just show an
-     empty state until fetch_history.py has run at least once. -->
-<script>var FF_HISTORY = {};</script>
-<script src="history.js" onerror="console.info('history.js not found — charts will show empty state')"></script>
+<script src="detail.js"></script>
+<!-- Price history is optional: without it the site works and the charts
+     show an empty state until fetch_history.py has run at least once. -->
+<script>var FF_HISTORY = window.FF_HISTORY || {};
+// Market charts come from company/_data/markets.js once the site has been
+// rebuilt with split data; a data.js from before that still uses history.js.
+document.write(FF_DATA.meta && FF_DATA.meta.split
+  ? '<script src="company/_data/markets.js" onerror="console.info(\'market history not found\')"><\/script>'
+  : '<script src="history.js" onerror="console.info(\'history.js not found\')"><\/script>');
+</script>
 <script>var FF_TRACK_RECORD = [];</script>
 <script src="track-record.js" onerror="console.info('no track record yet — page will show its empty state')"></script>
 <script src="charts.js"></script>

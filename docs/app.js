@@ -16,6 +16,28 @@ function renderRoute(opts) {
   const [route, arg] = hash.split('/');
   let html, navKey = 'home';
 
+  // A company's full write-up and model arrive in a small file of their own
+  // (detail.js). Wait for it, keeping the current page up for a moment so a
+  // quick fetch shows no flash; a slow one gets a loading line.
+  const need = routeNeeds(route, arg);
+  if (need && !FFD.ready(need)) {
+    const h = location.hash, seq = (renderRoute._seq = (renderRoute._seq || 0) + 1);
+    clearTimeout(renderRoute._slow);
+    renderRoute._slow = setTimeout(() => {
+      if (renderRoute._seq === seq) { APP.innerHTML = viewLoading(route, arg); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    }, 180);
+    FFD.load(need).then(() => {
+      clearTimeout(renderRoute._slow);
+      if (renderRoute._seq === seq && location.hash === h) renderRoute(opts);
+    }, () => {
+      clearTimeout(renderRoute._slow);
+      if (renderRoute._seq === seq && location.hash === h) APP.innerHTML = viewLoadFailed();
+    });
+    return;
+  }
+  renderRoute._seq = (renderRoute._seq || 0) + 1;
+  clearTimeout(renderRoute._slow);
+
   if (!route || route === '') { html = viewHome(); navKey = 'home'; }
   else if (route === 'sector' && arg) { html = viewSector(arg); navKey = 'sector'; }
   else if (route === 'company' && arg) { html = viewCompany(decodeURIComponent(arg)); navKey = 'company'; }
@@ -45,6 +67,7 @@ function renderRoute(opts) {
   updateNavActive(navKey, arg);
   updateSidebarActive(navKey, arg ? decodeURIComponent(arg) : null);
   markDecorativeSvgs();
+  markScrollRegions();
   mountPriceCharts(APP);
   mountCasePanels(APP);
   mountPortfolio(APP);
@@ -64,6 +87,46 @@ function renderRoute(opts) {
   updateCanonical(navKey, arg);
   closeSectorMenu(); closeSearch(); closeMobileNav(); closeSidebar();
 }
+
+/* A table wider than the screen scrolls sideways; keyboard users need to be
+   able to focus it to scroll it, and screen readers to know what it is. */
+function markScrollRegions() {
+  requestAnimationFrame(() => APP.querySelectorAll('.table-wrap').forEach(w => {
+    if (w.scrollWidth > w.clientWidth + 1 && !w.hasAttribute('tabindex')) {
+      w.tabIndex = 0;
+      w.setAttribute('role', 'region');
+      const cap = w.closest('.card, section')?.querySelector('h2, h3, h4');
+      w.setAttribute('aria-label', (cap ? cap.textContent.trim() + ': ' : '') + 'table, scrolls sideways');
+    }
+  }));
+}
+
+/* Which company detail a page needs before it can draw (see detail.js). The
+   lists, map, screener and charts work from data.js alone. */
+function routeNeeds(route, arg) {
+  if (route === 'company' && arg) return [decodeURIComponent(arg)];
+  if (route === 'terminal' || route === 'play' || route === 'compare') return 'all';
+  // The portfolio simulation reads each holding's price history.
+  if (route === 'portfolio' && typeof pfLoad === 'function') { pfLoad(); return PF.positions.map(p => p.t); }
+  return null;
+}
+function viewLoading(route, arg) {
+  const c = route === 'company' && arg ? byT(decodeURIComponent(arg)) : null;
+  return `<div class="route-loading" role="status" aria-live="polite"><span class="rl-dot"></span>Loading ${c ? c.n : 'the full library'}…</div>`;
+}
+function viewLoadFailed() {
+  return `<div class="empty-state route-failed" role="alert"><p><b>This page couldn't load.</b> Check your connection, then try again.</p>
+    <button class="btn" type="button" onclick="renderRoute()">Try again</button></div>`;
+}
+
+/* Fetch a company's detail as soon as a pointer or finger rests on a link to
+   it, so the page is usually ready before the click lands. */
+['pointerover', 'touchstart', 'focusin'].forEach(ev => document.addEventListener(ev, e => {
+  const a = e.target.closest && e.target.closest('a[href*="#/company/"], [data-route="company"][data-ticker]');
+  if (!a) return;
+  const t = a.dataset.ticker || decodeURIComponent((a.getAttribute('href') || '').split('#/company/')[1] || '').split('?')[0];
+  if (t) FFD.load([t]).catch(() => {});
+}, { passive: true }));
 
 /* Nearly every SVG here is a decorative icon sitting next to its own text
    label, so a screen reader announcing it adds noise rather than meaning.
@@ -339,7 +402,12 @@ document.addEventListener('click', (e) => {
   if (tabEl) {
     const ticker = tabEl.dataset.ticker, tab = tabEl.dataset.tab;
     STATE.activeTab[ticker] = tab;
-    document.querySelectorAll('.co-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    document.querySelectorAll('.co-tab').forEach(t => {
+      const on = t.dataset.tab === tab;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
     document.querySelectorAll('.co-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === tab));
     moveTabInk(tabEl.closest('.co-tabs'));
     return;
@@ -438,7 +506,9 @@ document.addEventListener('keydown', e => {
 /* ---------------------------------- back-to-top ----------------------------- */
 const backTop = document.getElementById('back-top');
 window.addEventListener('scroll', () => {
-  backTop?.classList.toggle('show', window.scrollY > 900);
+  const on = window.scrollY > 900;
+  backTop?.classList.toggle('show', on);
+  if (backTop) backTop.tabIndex = on ? 0 : -1;   // reachable by keyboard only while visible
 });
 backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
@@ -447,7 +517,10 @@ backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'sm
 (function labelCounts() {
   const n = FF_DATA.companies.length;
   const search = document.getElementById('search-input');
-  if (search) search.placeholder = `Search ${n} companies…`;
+  // On a phone the full prompt gets cut off mid-word; keep it short there.
+  const setPh = () => { if (search) search.placeholder = matchMedia('(max-width: 480px)').matches ? 'Search…' : `Search ${n} companies…`; };
+  setPh();
+  matchMedia('(max-width: 480px)').addEventListener?.('change', setPh);
   const foot = document.getElementById('footer-count');
   if (foot) foot.textContent =
     `An independent, educational equity research library covering ${n} global ` +
@@ -522,6 +595,7 @@ document.addEventListener('click', async e => {
   btn.disabled = true; btn.setAttribute('aria-busy', 'true');
   say('Building…');
   try {
+    await FFD.load([c.t, ...(c.peers || [])]);
     const peers = (c.peers || []).map(byT).filter(Boolean);
     const s = sectorMeta(c.sec);
     await FF_XLSX.download(c, peers, { sectorName: s ? s.n : c.sec, source: 'FreeFlow Finance data file', date: new Date() });
@@ -590,3 +664,16 @@ function mountTabInk(root) {
   });
 }
 window.addEventListener('resize', () => document.querySelectorAll('.co-tabs').forEach(moveTabInk));
+
+/* Company tabs follow the standard tab pattern: arrow keys move between
+   them, Home and End jump to the ends. */
+document.addEventListener('keydown', e => {
+  const t = e.target.closest && e.target.closest('.co-tab');
+  if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  const all = [...t.parentElement.querySelectorAll('.co-tab')];
+  let i = all.indexOf(t);
+  i = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
+  e.preventDefault();
+  all[i].focus();
+  all[i].click();
+});

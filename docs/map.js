@@ -111,8 +111,15 @@ const FF_MAP = (() => {
     const t = Math.pow(Math.min(1, Math.abs(v) / clamp), 0.8);
     const p = v >= 0 ? POS : NEG;
     const c = MID.map((m, i) => Math.round(m + (p[i] - m) * t));
-    return { css: 'rgb(' + c.join(',') + ')', dark: t > 0.62, t };
+    // Dark or light label: whichever reads more clearly on this exact colour.
+    return { css: 'rgb(' + c.join(',') + ')', dark: contrast(c, INK) > contrast(c, PAPER), t };
   }
+  const INK = [10, 7, 24], PAPER = [241, 238, 248];
+  function lum(rgb) {
+    const f = x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+  }
+  function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 
   const api = { squarify, layout, fill, POS, NEG, MID };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -134,6 +141,13 @@ function mapMoves() {
   if (MAPUI.moves) return MAPUI.moves;
   const m = { d1: {}, m1: {}, y1: {}, any: false };
   FF_DATA.companies.forEach(c => {
+    // build.py works the moves out from the history (c.mv), so the map never
+    // needs every company's full price series.
+    if (c.mv) {
+      ['d1', 'm1', 'y1'].forEach(k => { if (c.mv[k] != null) m[k][c.t] = c.mv[k]; });
+      m.any = true;
+      return;
+    }
     const s = typeof hasHistory === 'function' && hasHistory(c.t) ? pcSeries(c.t) : null;
     if (!s || s.closes.length < 2) return;
     const n = s.closes.length, last = s.closes[n - 1];
@@ -330,7 +344,9 @@ function mountMap(root) {
         tEl.textContent = showT ? label : ''; tEl.style.fontSize = Math.min(fs, 26).toFixed(1) + 'px';
         vEl.textContent = showV ? (v == null ? 'N/M' : pct(v)) : '';
         vEl.style.fontSize = Math.max(9.5, Math.min(13, fs * 0.6)).toFixed(1) + 'px';
-        n.setAttribute('aria-label', `${c.n}: ${v == null ? 'no value' : pct(v) + (m === 'gap' ? ' against fair value' : '')}`);
+        // Starts with what the tile shows (ticker, then the figure), so voice
+        // control users can say what they see.
+        n.setAttribute('aria-label', `${showT ? label : c.t} ${v == null ? 'N/M' : pct(v)}${m === 'gap' && v != null ? ' against fair value' : ''}, ${c.n}`);
       });
       box.classList.add('ready');
     }

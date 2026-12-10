@@ -743,7 +743,7 @@ EXPANSION = [
       (4, 3, 3, 4)),
 
     C("CMCSA", "Comcast Corporation", "telecom", "Philadelphia, Pennsylvania, USA", 1963,
-      "Brian Roberts and Mike Cavanagh (co-CEOs)", "Nasdaq", 34.00, 3.75, 92.0, 124.0,
+      "Brian Roberts and Mike Cavanagh (co-CEOs)", "Nasdaq", 34.00, 3.75, 89.0, 117.0,
       [0.0, 0.01, 0.02, 0.02, 0.02], 0.15, 0.18, 0.080, 0.020,
       "Founded in 1963 by Ralph Roberts, whose son Brian Roberts has been CEO since 2002 and has shared the role with co-CEO Mike Cavanagh since January 2026. Comcast is the largest US cable broadband provider and owns NBCUniversal — the broadcast network, Universal film studio, theme parks and the Peacock streaming service. It completed the spin-off of Versant Media Group in January 2026, and the Epic Universe park opened in Orlando in 2025. Its central problem is that broadband, the profit engine, has stopped growing as fixed wireless and fibre competitors take share.",
       [("Residential Connectivity", 44), ("Business Services", 10), ("Media", 20), ("Studios", 9), ("Theme Parks", 8), ("Sky", 9)],

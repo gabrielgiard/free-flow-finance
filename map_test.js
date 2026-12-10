@@ -9,6 +9,18 @@
 const MAP = require('./docs/map.js');
 const fs = require('fs');
 
+// The site publishes each company's detail separately (docs/company/_data);
+// the tests check the complete data, so merge it back in.
+function mergeDetail(data, dataPath) {
+  const p = require('path').join(require('path').dirname(dataPath), 'company', '_data', 'all.js');
+  if (!require('fs').existsSync(p)) return data;
+  const a = require('fs').readFileSync(p, 'utf8');
+  const det = JSON.parse(a.slice(a.indexOf('(') + 1, a.lastIndexOf(')')));
+  for (const c of data.companies) Object.assign(c, det[c.t] || {});
+  return data;
+}
+
+
 let passed = 0, failed = 0;
 function check(name, ok, detail) {
   if (ok) { passed++; console.log('  ok    ' + name); }
@@ -51,7 +63,7 @@ console.log('squarify');
 console.log('the real library');
 {
   const raw = fs.readFileSync('./docs/data.js', 'utf8');
-  const data = JSON.parse(raw.slice(raw.indexOf('{')).trim().replace(/;$/, ''));
+  const data = mergeDetail(JSON.parse(raw.slice(raw.indexOf('{')).trim().replace(/;$/, '')), './docs/data.js');
   const groups = data.sectors.map(s => ({ k: s.k, items: data.companies.filter(c => c.sec === s.k).map(c => ({ t: c.t, v: c.mcap })) }));
   const n = data.companies.length;
   for (const [W, H] of [[1048, 620], [760, 500], [1600, 800]]) {

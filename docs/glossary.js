@@ -285,7 +285,7 @@ function viewLearn() {
       <h1 style="font-size:32px;max-width:680px;">The jargon, in plain English.</h1>
       <p style="max-width:620px;font-size:14.5px;">Finance has a word for everything and explains none of them. Here are the ${GLOSSARY.length} that matter on this site: what each one means, and why it changes what a company is worth.</p>
       <div class="gl-switch" data-nogloss>
-        <button type="button" class="gl-toggle" data-gl-toggle aria-pressed="${GLOSS.on}"><i></i></button>
+        <button type="button" class="gl-toggle" data-gl-toggle aria-pressed="${GLOSS.on}" aria-label="Underline glossary words across the site"><i></i></button>
         <span>Underline these words across the site, so a tap explains them where you meet them</span>
       </div>
     </div>

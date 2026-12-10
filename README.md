@@ -487,5 +487,6 @@ The old cash-flow DCF is still computed and shown on each page as a cross-check.
 | `companies/bank_inputs.py` | Book value, ROE and payout for the bank & insurer model |
 | `firestore.rules`     | Database security rules to paste into Firebase |
 | `SETUP-login.txt`     | Step-by-step: switching the sign-in on      |
-| `docs/data.js`        | Generated — do not edit by hand             |
-| `docs/history.js`     | Generated — price history for the charts    |
+| `docs/data.js`        | Generated — do not edit by hand. The light layer: every company's prices, fair values, ratings and core assumptions, loaded on every page |
+| `docs/company/_data/` | Generated — one file per company with its full write-up, model tables and price history, fetched when its page opens (`docs/detail.js` does the fetching); `all.js` has every company for the Terminal, Compare and the Daily Ten; `markets.js` has the index, rate, currency and commodity charts |
+| `docs/history.js`     | Generated — the stored price history that `fetch_history.py` extends each day. The site no longer loads it directly: `build.py` splits it into the files above |

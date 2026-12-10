@@ -4,7 +4,8 @@
 
 Reads:  companies/*.py   your assumptions (the actual work)
         prices.json      live prices from fetch_prices.py, if present
-Writes: docs/data.js     the single file the website reads
+Writes: docs/data.js     what every page loads (see write_site_data for the
+        docs/company/_data/ detail files fetched per company)
 
 Everything on the site -- fair values, ratings, sector medians, comps -- is
 derived here. The website itself does no math; it only displays what this
@@ -906,6 +907,184 @@ def warn_implausible(companies):
 TRACK_RECORD_PATH = os.path.join(HERE, "docs", "track-record.js")
 
 
+# The website loads in two layers. docs/data.js carries what every list,
+# table, map and chart needs for all companies at once (names, prices, fair
+# values, ratings, the core assumptions) and is small enough to open fast on a
+# phone. The long write-ups and full model tables live in docs/company/_data/
+# (inside docs/company so the daily update already commits them): one small
+# file per company, fetched when that company's page opens, plus d/all.js with
+# everything for the pages that need every company in full (the terminal, the
+# Daily Ten, Compare). Splitting cut the first download by about 80%.
+DETAIL_FIELDS = ("mx", "model", "desc", "news", "grid", "bull", "risks",
+                 "erm", "street", "cat")
+# What the lists need from the multiples model; the rest of it is detail.
+MX_SUMMARY = ("fv", "fv_bear", "fv_bull", "upside", "up_bear", "up_bull",
+              "rating", "kind", "basis", "sales_only")
+
+
+def detail_file_name(ticker):
+    """Ticker -> file name under docs/company/_data/. Tickers are letters, digits, '.' and
+    '-'; anything else is replaced so the name is always URL-safe."""
+    return "".join(ch if ch.isalnum() or ch in ".-" else "_" for ch in ticker) + ".js"
+
+
+def split_company(c):
+    """(core, detail) for one company. Core keeps the first model year: the
+    multiples on other companies' pages use every peer's year-one forecast."""
+    core = {k: v for k, v in c.items() if k not in DETAIL_FIELDS}
+    detail = {k: c[k] for k in DETAIL_FIELDS if k in c}
+    if c.get("mx"):
+        core["mx"] = {k: c["mx"][k] for k in MX_SUMMARY if k in c["mx"]}
+    if c.get("model"):
+        core["model"] = c["model"][:1]
+    return core, detail
+
+
+def price_moves(series):
+    """1-day, 1-month and 1-year price change from a history series, with the
+    same rules the market map used when it read the full history in the
+    browser (valid closes only; a month needs 22 sessions, a year 121)."""
+    closes = [v for v in (series or {}).get("c", [])
+              if isinstance(v, (int, float)) and v > 0 and v == v and v != float("inf")]
+    n = len(closes)
+    if n < 2:
+        return None
+    last = closes[-1]
+    mv = {"d1": round(last / closes[-2] - 1, 5)}
+    if n > 21:
+        mv["m1"] = round(last / closes[-22] - 1, 5)
+    if n > 120:
+        mv["y1"] = round(last / closes[0] - 1, 5)
+    return mv
+
+
+def change_over_one(series, price):
+    """The terminal's 1-day change (FF_TERM_CORE.changeOver with one session),
+    so the homepage teaser can show it without every company's history."""
+    a = (series or {}).get("c") or []
+    if not a or not price:
+        return None
+    last = a[-1]
+    try:
+        fresh = abs(last / price - 1) < 0.0005
+    except (TypeError, ZeroDivisionError):
+        return None
+    i = len(a) - 1 - (1 if fresh else 0)
+    if i < 0 or not (isinstance(a[i], (int, float)) and a[i] > 0):
+        return None
+    return round(price / a[i] - 1, 5)
+
+
+def composite_index(companies, hist, keep=120):
+    """The FreeFlow index (FF_TERM_CORE.composite): every company with a dated
+    history, weighted by today's market value, each rebased to its last close;
+    the whole series starts at 100. The last `keep` values, for the homepage."""
+    import datetime as _dt
+    series, start = [], None
+    for c in companies:
+        h = hist.get(c["t"])
+        if not h or not isinstance(h.get("c"), list) or not h["c"] or not isinstance(h.get("d"), list) or len(h["d"]) != len(h["c"]):
+            continue
+        try:
+            frm = _dt.date.fromisoformat(h["from"]).toordinal()
+        except Exception:
+            continue
+        series.append((c, h, frm))
+    if not series:
+        return None
+    axis = sorted({frm + d for _, h, frm in series for d in h["d"]})
+    total = sum(c.get("mcap") or 0 for c, _, _ in series)
+    if not total:
+        return None
+    val = [0.0] * len(axis)
+    for c, h, frm in series:
+        w = (c.get("mcap") or 0) / total
+        a = h["c"]
+        last = a[-1]
+        if not (isinstance(last, (int, float)) and last > 0) or not w:
+            continue
+        j, cur = 0, a[0]
+        for i, day in enumerate(axis):
+            while j < len(h["d"]) and frm + h["d"][j] <= day:
+                cur = a[j]
+                j += 1
+            val[i] += w * (cur / last)
+    base = val[0] or 1
+    return [round(x / base * 100, 4) for x in val][-keep:]
+
+
+def write_site_data(docs, data):
+    core = dict(data)
+    core["companies"] = []
+    details = {}
+    # Price history: each company's series travels with its detail file; the
+    # market series (indices, rates, currencies, commodities) every page shows
+    # go in one small file. docs/history.js itself stays the stored record
+    # that fetch_history.py extends each day; the site no longer loads it.
+    hist = _load_history_file()
+    tickers = {c["t"] for c in data["companies"]}
+    for c in data["companies"]:
+        k, d = split_company(c)
+        if c["t"] in hist:
+            d["h"] = hist[c["t"]]
+            mv = price_moves(hist[c["t"]]) or {}
+            c1 = change_over_one(hist[c["t"]], c.get("price"))
+            if c1 is not None:
+                mv["c1"] = c1
+            if mv:
+                k["mv"] = mv
+        core["companies"].append(k)
+        details[c["t"]] = d
+    core.setdefault("meta", {})["split"] = 1
+    ffi = composite_index(data["companies"], hist)
+    if ffi:
+        core["ffi"] = ffi
+    with open(os.path.join(docs, "data.js"), "w") as f:
+        f.write("const FF_DATA = ")
+        json.dump(core, f, separators=(",", ":"))
+        f.write(";\n")
+    ddir = os.path.join(docs, "company", "_data")
+    os.makedirs(ddir, exist_ok=True)
+    keep = {"all.js"}
+    for t, d in details.items():
+        name = detail_file_name(t)
+        keep.add(name)
+        with open(os.path.join(ddir, name), "w") as f:
+            f.write("FFD_IN(")
+            json.dump({t: d}, f, separators=(",", ":"))
+            f.write(");\n")
+    with open(os.path.join(ddir, "all.js"), "w") as f:
+        f.write("FFD_IN(")
+        json.dump(details, f, separators=(",", ":"))
+        f.write(");\n")
+    markets = {k: v for k, v in hist.items() if k not in tickers}
+    keep.add("markets.js")
+    with open(os.path.join(ddir, "markets.js"), "w") as f:
+        f.write("var FF_HISTORY = Object.assign(window.FF_HISTORY || {}, ")
+        json.dump(markets, f, separators=(",", ":"))
+        f.write(");\n")
+    # A company dropped from the library leaves no stale file behind.
+    for name in os.listdir(ddir):
+        if name.endswith(".js") and name not in keep:
+            os.remove(os.path.join(ddir, name))
+
+
+def load_site_data(docs=None):
+    """The published data with every company's detail merged back in: what
+    the browser has once a page has loaded everything. For tests and audits."""
+    docs = docs or os.path.join(HERE, "docs")
+    txt = open(os.path.join(docs, "data.js")).read()
+    data = json.loads(txt[len("const FF_DATA = "):].rstrip().rstrip(";"))
+    allp = os.path.join(docs, "company", "_data", "all.js")
+    if os.path.exists(allp):
+        a = open(allp).read()
+        det = json.loads(a[a.index("(") + 1:a.rindex(")")])
+        for c in data["companies"]:
+            c.update(det.get(c["t"], {}))
+            c.pop("h", None)
+    return data
+
+
 def log_rating_changes(old_data_path, new_companies):
     """Compare new ratings against the currently-live data.js and log any
     that changed to track-record.json, with today's date and both prices.
@@ -1171,10 +1350,7 @@ def main():
         print(f"Fair value history skipped ({type(e).__name__}: {e}) — "
               f"charts show today's fair value only")
 
-    with open(target, "w") as f:
-        f.write("const FF_DATA = ")
-        json.dump(data, f, separators=(",", ":"))
-        f.write(";\n")
+    write_site_data(docs, data)
 
     ratings = {}
     for c in out:

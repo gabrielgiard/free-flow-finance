@@ -14,6 +14,9 @@ const path = require('path');
 const docs = path.join(__dirname, 'docs');
 const ctx = vm.createContext({ console });
 vm.runInContext(fs.readFileSync(path.join(docs, 'data.js'), 'utf8'), ctx);
+{ const ap = path.join(docs, 'company', '_data', 'all.js');
+  if (fs.existsSync(ap)) { const a = fs.readFileSync(ap, 'utf8');
+    vm.runInContext('var __det = ' + a.slice(a.indexOf('(') + 1, a.lastIndexOf(')')) + '; for (const c of FF_DATA.companies) Object.assign(c, __det[c.t] || {});', ctx); } }
 vm.runInContext(fs.readFileSync(path.join(docs, 'case.js'), 'utf8'), ctx);
 
 const result = vm.runInContext(`(() => {

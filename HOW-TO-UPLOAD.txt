@@ -1,18 +1,18 @@
-FreeFlow update: 100 European companies (5 December 2026)
+FreeFlow update: a faster, cleaner site (9 December 2026)
 
 What's new
-  The library grows from 500 to 600 companies. The new 100 are Europe's main stocks
-  that weren't covered yet: banks and insurers (Intesa Sanpaolo, Nordea, Société
-  Générale, Generali, Swiss Re...), health (Merck KGaA, Bayer, Siemens Healthineers,
-  UCB...), defence and industry (Thales, Leonardo, Saab, Kongsberg, Prysmian...),
-  materials and utilities (Air Liquide, BASF, Givaudan, Engie, E.ON, RWE...),
-  consumer (Kering, Danone, Pernod Ricard, Moncler, Lindt, Tesco...), software and
-  chips (Capgemini, Wolters Kluwer, Experian, ASM International, Besi...), telecoms
-  and Renault and Porsche. Each has a full page, valuation, rating and live price
-  from its home stock exchange, converted to dollars.
-  Danone is listed as BN.PA and Nemetschek as NEM.DE, because BN and NEM were taken.
-  (Also includes the fractional-shares portfolio and the Terminal from earlier
-  updates, in case you haven't uploaded those yet.)
+  Faster: the site used to download about 1.3 MB of data (compressed) before
+  showing anything. Now it loads a light version first (about 250 KB) and fetches
+  each company's full report only when you open it. On a phone this is the
+  difference between waiting and not waiting, especially inside Instagram.
+  Accessibility: the company tabs, back-to-top button and many labels now work
+  with a keyboard and with screen readers; low-contrast text was fixed.
+  Small fixes: no more "-127%" next to a fair value that isn't meaningful, the
+  DCF build-up and the target price now show the same cent, the phone header
+  no longer cuts "FreeFlow Finance" in half, FedEx and Comcast no longer count
+  revenue from the businesses they spun off.
+  (Also includes the 100 European companies and everything from earlier updates,
+  in case you haven't uploaded those yet.)
 
 How to upload (about 5 minutes)
   1. Unzip this file. You get a folder called "freeflow-update".
@@ -20,14 +20,13 @@ How to upload (about 5 minutes)
   3. Click "Add file", then "Upload files".
   4. Open the "freeflow-update" folder on your computer, select EVERYTHING inside it
      (not the folder itself) and drag it onto the GitHub page.
-     GitHub keeps the folders (docs, companies, .github...) and replaces the old files.
      If the .github folder doesn't drag across (it's hidden on Mac), skip it: it
      hasn't changed.
-  5. Scroll down, write "Add 100 European companies" in the box, click "Commit changes".
-  6. The new companies appear after the site's nightly update rebuilds it. To see them
-     now: on github.com click the "Actions" tab, click "Update prices and rebuild
-     site" on the left, then the "Run workflow" button on the right, then the green
-     "Run workflow". It takes a few minutes; when it shows a green tick, open your site.
-     (If you skip this, the next weekday evening run does it automatically.)
+  5. Scroll down, write "Faster site" in the box, click "Commit changes".
+  6. Then rebuild the site once: click the "Actions" tab, click "Update prices and
+     rebuild site" on the left, then "Run workflow" on the right, then the green
+     "Run workflow". When it shows a green tick (a few minutes), the fast version
+     is live. Until then the site keeps working exactly as before, so nothing
+     breaks in between. (If you skip this, the next weekday evening run does it.)
 
 You don't need to upload HOW-TO-UPLOAD.txt (it does no harm if you do).

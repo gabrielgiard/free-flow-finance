@@ -45,7 +45,14 @@ def check(name, ok, detail=""):
 
 def load_data():
     raw = open(os.path.join(HERE, "docs", "data.js")).read()
-    return json.loads(raw[raw.index("{"):].strip().rstrip(";"))
+    data = json.loads(raw[raw.index("{"):].strip().rstrip(";"))
+    p = os.path.join(os.path.join(HERE, "docs"), "company", "_data", "all.js")
+    if os.path.exists(p):   # each company's detail is published separately
+        a = open(p).read()
+        det = json.loads(a[a.index("(") + 1:a.rindex(")")])
+        for c in data["companies"]:
+            c.update(det.get(c["t"], {}))
+    return data
 
 
 def have_tools():

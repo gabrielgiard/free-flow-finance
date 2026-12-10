@@ -21,6 +21,18 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 PASS, FAIL = [], []
 
 
+
+def _merge_detail(data, docs):
+    """The site publishes each company's detail separately (docs/company/_data);
+    merge it back so the checks see the complete data."""
+    p = os.path.join(docs, "company", "_data", "all.js")
+    if os.path.exists(p):
+        a = open(p).read()
+        det = json.loads(a[a.index("(") + 1:a.rindex(")")])
+        for c in data["companies"]:
+            c.update(det.get(c["t"], {}))
+    return data
+
 def check(name, cond, detail=""):
     (PASS if cond else FAIL).append(name)
     print(f"  {'ok  ' if cond else 'FAIL'} {name}" + (f"  — {detail}" if detail and not cond else ""))
@@ -296,6 +308,7 @@ from PIL import Image  # noqa: E402
 
 raw = open(os.path.join(SRC, "docs", "data.js")).read()
 full = json.loads(raw[raw.index("{"):].rstrip().rstrip(";"))
+_merge_detail(full, os.path.join(SRC, "docs"))
 pick = {c["t"]: c for c in full["companies"] if c["t"] in ("NVDA", "IBM", "MSTR")}
 mini = {"meta": {"price_date": "2026-10-01", "n_companies": 3},
         "companies": [copy.deepcopy(pick[t]) for t in ("NVDA", "IBM", "MSTR")],
@@ -522,12 +535,16 @@ check("worth less than its debt -> no per-share value", mxm.value(deep, peers, p
 _repo = os.path.dirname(os.path.abspath(__file__))
 raw = open(os.path.join(_repo, "docs/data.js")).read()
 live = json.loads(raw[raw.index("{"):].rstrip().rstrip(";"))
+_merge_detail(live, os.path.join(_repo, "docs"))
 js = open(os.path.join(_repo, "docs/multiples.js")).read()
 js = js[:js.index("/* ---------------------------------------------------------- shared bits")]
 parity = subprocess.run(["node", "-e", """
 const fs = require('fs'), vm = require('vm');
 const raw = fs.readFileSync(process.argv[2], 'utf8');
 const ctx = { FF_DATA: JSON.parse(raw.slice(raw.indexOf('{')).trim().replace(/;$/, '')) };
+{ const ap = require('path').join(require('path').dirname(process.argv[2]), 'company', '_data', 'all.js');
+  if (fs.existsSync(ap)) { const a = fs.readFileSync(ap, 'utf8'); const det = JSON.parse(a.slice(a.indexOf('(') + 1, a.lastIndexOf(')')));
+    for (const c of ctx.FF_DATA.companies) Object.assign(c, det[c.t] || {}); } }
 ctx.byT = t => ctx.FF_DATA.companies.find(c => c.t === t);
 vm.createContext(ctx);
 vm.runInContext(process.argv[1] + ';this.FF_MX = FF_MX;', ctx);
@@ -670,6 +687,28 @@ _ri = [c for c in _cos if c.get("ri")]
 check("banks and insurers carry excess-return inputs", len(_ri) >= 55, len(_ri))
 check("every bank input passes validation", not [e for e in _b.validate(_cos) if "bank input" in e or "book value" in e])
 check("the library has 600 companies with unique tickers", len(_cos) == 600 and len({c["t"] for c in _cos}) == 600, len(_cos))
+
+# Two-layer data: data.js stays light, each company's detail is its own file.
+import build as _b
+_core_raw = open(os.path.join(SRC, "docs", "data.js")).read()
+_core = json.loads(_core_raw[_core_raw.index("{"):].rstrip().rstrip(";"))
+check("data.js leaves the long write-ups and model tables to the detail files",
+      all(not any(k in c for k in ("desc", "news", "grid", "bull", "erm")) for c in _core["companies"]))
+check("data.js stays under 1.2 MB, so the site opens fast on a phone", len(_core_raw) < 1.2e6, len(_core_raw))
+check("data.js keeps every peer's year-one forecast for the multiples",
+      all(len(c.get("model", [])) <= 1 for c in _core["companies"]) and all(c.get("model") for c in _core["companies"] if c.get("rev")))
+check("every company has its own detail file",
+      all(os.path.exists(os.path.join(SRC, "docs", "company", "_data", _b.detail_file_name(c["t"]))) for c in _core["companies"]))
+_full = _b.load_site_data(os.path.join(SRC, "docs"))
+check("merging the detail back gives every company its full model and write-up",
+      all(c.get("desc") and len(c.get("model", [])) >= 5 for c in _full["companies"]))
+_ix = open(os.path.join(SRC, "docs", "index.html")).read()
+check("the page loads detail.js after data.js and before the views",
+      _ix.index('src="data.js"') < _ix.index('src="detail.js"') < _ix.index('src="views.js"'))
+check("the single-file version inlines every company's detail",
+      "company/_data/all.js" in open(os.path.join(SRC, "make_single_file.py")).read())
+check("the detail folder sits inside docs/company, which the daily update commits",
+      "docs/company" in open(os.path.join(SRC, ".github", "workflows", "update-prices.yml")).read())
 from foreign_listings import FOREIGN_LISTINGS as _FL, to_usd as _usd, FALLBACK_USD as _FB  # noqa: E402
 check("every home-exchange listing is a company in the library", set(_FL) <= {c["t"] for c in _cos}, set(_FL) - {c["t"] for c in _cos})
 check("London prices in pence are divided by 100", abs(_usd("RR") - _FB["GBP"] / 100) < 1e-12)

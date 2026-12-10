@@ -19,14 +19,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HERE, "docs")
 OUT = os.path.join(HERE, "FreeFlow-Finance.html")
 
-SCRIPTS = ["data.js", "history.js", "track-record.js", "charts.js", "case.js", "multiples.js",
+SCRIPTS = ["data.js", "detail.js", "company/_data/all.js", "company/_data/markets.js", "track-record.js", "charts.js", "case.js", "multiples.js",
            "interact.js", "montecarlo.js", "views.js", "map.js", "play.js", "compare.js", "glossary.js", "xlsx.js", "auth-config.js", "account.js", "earnings.js", "terminal.js", "app.js"]
 
 # Optional data files and what to put in their place when missing. Without
 # the track-record fallback, the inlined page left FF_TRACK_RECORD undefined
 # and the Track Record page crashed.
 OPTIONAL = {
-    "history.js": ("var FF_HISTORY = {};",
+    "company/_data/markets.js": ("var FF_HISTORY = window.FF_HISTORY || {};",
                    "docs/history.js not found — charts will show their empty state. "
                    "Run fetch_history.py first to include them."),
     "track-record.js": ("var FF_TRACK_RECORD = [];", None),
