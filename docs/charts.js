@@ -399,8 +399,15 @@ function pcFvHistory(key) {
 /* Versions are counted the way they read on the chart: the original model is
    model update 1, the first revision is update 2, and so on. */
 function pcVerNo(k) { return k + 1; }
-function pcVerName(k, latest) {
-  return latest ? `model update ${pcVerNo(k)}` : 'model';
+function pcVerName(k, latest, fvh) {
+  const u = fvh && k > 0 && fvh.updates[k - 1];
+  if (u) return `model of ${pcFmtDate(u.date, false)}`;
+  return latest ? 'original model' : 'model';
+}
+/* "Dec 2": when the model behind the current fair value was last revised. */
+function pcLatestDate(fvh) {
+  const u = fvh && fvh.latest ? fvh.updates[fvh.latest - 1] : null;
+  return u ? pcFmtDate(u.date, false) : '';
 }
 
 function pcSlice(series, range) {
@@ -601,17 +608,17 @@ function pcRender(fig) {
     // label for the current fair value is enough, and the hover read-out
     // names the version under the pointer.
     // A line marks every model update; only the most recent one is named.
-    const word = W < 560 ? 'Upd' : 'Model update';
+    const word = W < 560 ? 'Update' : 'Model update';
     const newest = st.fvh.updates.reduce((m, u) => Math.max(m, u.n), -1);
     st.fvh.updates.forEach(u => {
       if (u.date <= dates[0] || u.date > dates[n - 1]) return;
       const ux = XD(u.date);
-      const wLab = (word.length + 2) * 6.4;
+      const wLab = (word.length + 7) * 6.4;
       const right = ux + 5 + wLab > plotR;
       const lab = u.n === newest
-        ? `<text x="${(right ? ux - 5 : ux + 5).toFixed(1)}" y="${padT + 4}" text-anchor="${right ? 'end' : 'start'}">${word} ${pcVerNo(u.n)}</text>` : '';
+        ? `<text x="${(right ? ux - 5 : ux + 5).toFixed(1)}" y="${padT + 4}" text-anchor="${right ? 'end' : 'start'}">${word} ${pcFmtDate(u.date, false)}</text>` : '';
       histLayer += `<g class="pc-upd${u.n === newest ? '' : ' past'}"><line x1="${ux.toFixed(1)}" x2="${ux.toFixed(1)}" y1="${padT - 6}" y2="${H - padB}"/>
-        ${lab}<title>Model update ${pcVerNo(u.n)}, ${pcFmtDate(u.date)}: ${escapeHtml(u.label)}</title></g>`;
+        ${lab}<title>Model update, ${pcFmtDate(u.date)}: ${escapeHtml(u.label)}</title></g>`;
     });
   }
   st.geo.vers = seenVers;
@@ -629,7 +636,7 @@ function pcRender(fig) {
       ${steps.length ? '' : `<line x1="${padL}" x2="${plotR}" y1="${fy.toFixed(1)}" y2="${fy.toFixed(1)}" class="pc-fvline"/>`}
       <text x="${(plotR - 6).toFixed(1)}" y="${(labelAbove ? fy - 8 : fy + 16).toFixed(1)}"
             class="pc-fvlabel" text-anchor="end">${st.custom ? 'Your fair value'
-              : steps.length && st.fvh.latest ? (W < 560 ? `FV · upd ${pcVerNo(st.fvh.latest)}` : `Fair value since update ${pcVerNo(st.fvh.latest)}`)
+              : steps.length && st.fvh.latest ? (W < 560 ? `FV since ${pcLatestDate(st.fvh)}` : `Fair value since ${pcLatestDate(st.fvh)}`)
               : (typeof MODEL !== 'undefined' && MODEL.cur === 'mx') ? (W < 560 ? 'Multiples' : 'Value at peer multiples')
               : 'Fair value'} ${FMT.usd(fv)}</text>
       <g class="pc-gap">
@@ -675,7 +682,7 @@ function pcRender(fig) {
     kfv.hidden = !(fv > 0);
     const latest = st.fvh ? st.fvh.latest : 0;
     kfv.querySelector('.pc-k-fv-text').textContent = st.custom ? 'Your fair value'
-      : steps.length ? (latest ? `Fair value since model update ${pcVerNo(latest)}` : 'Fair value')
+      : steps.length ? (latest ? `Fair value since the ${pcLatestDate(st.fvh)} model update` : 'Fair value')
       : (typeof MODEL !== 'undefined' && MODEL.cur === 'mx') ? 'Value at peer multiples' : "Today's fair value";
   }
   const kold = fig.querySelector('.pc-k-old');
@@ -713,7 +720,7 @@ function pcReadout(fig, i) {
   if (then) {
     const gap = then.v / v - 1;
     const latest = st.fvh ? st.fvh.latest : 0;
-    when += ` · fair value ${pcMoney(then.v)}${latest ? ' (' + pcVerName(then.ver, latest) + ')' : ''}, ${Math.abs(gap * 100).toFixed(0)}% ${gap >= 0 ? 'above' : 'below'}`;
+    when += ` · fair value ${pcMoney(then.v)}${latest ? ' (' + pcVerName(then.ver, latest, st.fvh) + ')' : ''}, ${Math.abs(gap * 100).toFixed(0)}% ${gap >= 0 ? 'above' : 'below'}`;
   } else if (i != null && st.fv > 0) {
     const gap = st.fv / v - 1;
     when += ` · fair value ${Math.abs(gap * 100).toFixed(0)}% ${gap >= 0 ? 'above' : 'below'}`;
@@ -865,3 +872,53 @@ const ICN = {
   linkedin: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.1 3.77-2.1 4.03 0 4.78 2.66 4.78 6.1V21h-4v-5.7c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3v5.8h-4V9z"/></svg>`,
   instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>`,
 };
+
+/* The name people actually say: "Eli Lilly", not "Eli Lilly and Company";
+   "Inditex", not "Industria de Diseño Textil, S.A. (Inditex)". */
+const SHORT_NAMES = { MC: 'LVMH', BBVA: 'BBVA', 'MAERSK-B': 'Maersk', BK: 'BNY', ERIC: 'Ericsson', LISP: 'Lindt', 'HM-B': 'H&M', '1398': 'ICBC', '0700': 'Tencent', '9988': 'Alibaba', '3690': 'Meituan' };
+function shortName(c) {
+  if (SHORT_NAMES[c.t]) return SHORT_NAMES[c.t];
+  const full = c.n;
+  const alias = (full.match(/\(([^)]+)\)/) || [])[1];
+  let n = full.replace(/\s*\([^)]*\)/g, '').replace(/^The /, '');
+  n = n.split(/,| and Company\b| Inc\b| Incorporated\b| Corp\b| Corporation\b| plc\b| PLC\b| Ltd\b| Limited\b| Co\b| Company\b| Holdings?\b| Group\b| N\.V\.| S\.A\.| S\.p\.A\.| SE\b| AG\b| AB\b| ASA\b| A\/S\b| Oyj\b| Abp\b| SA\b| NV\b| p\.l\.c\.| L\.P\./)[0].trim().replace(/\s*(&|and)$/, '');
+  const words = n.split(/\s+/).length;
+  // A long legal name with a familiar short form in brackets: use the short form.
+  if (alias && words > 2 && alias.split(/\s+/).length <= 3 && !/^(formerly|ADR|ADS|Group|Holdings?|Company|Limited)$/i.test(alias)) return alias;
+  return n.length >= 2 ? n : full;
+}
+
+/* Catalysts are written as one comma-separated line when a company is
+   researched. They age: "third-quarter results on 3 November" is news, not a
+   catalyst, once that day has gone. Split, tidy, and drop the ones whose date
+   has clearly passed. Things that run on from a past date ("sales after its
+   launch", "rollout from 5 October") stay. */
+const CAT_MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+const CAT_ORD = { first: 1, second: 2, third: 3, fourth: 4 };
+function catalystItems(cat, today) {
+  if (!cat) return [];
+  const now = today || new Date();
+  const day = 86400000;
+  const items = String(cat).split(/,\s+(?![^()]*\))/).map(x => x.trim().replace(/\.$/, '')).filter(Boolean)
+    .map(x => /^[a-z][a-z]/.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x);
+  const isPast = x => {
+    const t = x.toLowerCase();
+    if (/\b(after|from|since|following|post-|through|ramp|cadence|trading)\b/.test(t)) return false;
+    let m = t.match(/\b(\d{1,2}) (january|february|march|april|may|june|july|august|september|october|november|december) (20\d\d)\b/);
+    if (m) return Date.UTC(+m[3], CAT_MONTHS.indexOf(m[2]), +m[1]) + day < now;
+    m = t.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december) (\d{1,2}),? (20\d\d)\b/);
+    if (m) return Date.UTC(+m[3], CAT_MONTHS.indexOf(m[1]), +m[2]) + day < now;
+    m = t.match(/\b(?:early |mid-|late )?(january|february|march|april|may|june|july|august|september|october|november|december) (20\d\d)\b/);
+    if (m) return Date.UTC(+m[2], CAT_MONTHS.indexOf(m[1]) + 1, 1) < now;
+    if (/\bfiscal\b/.test(t)) return false;   // fiscal quarters don't line up with the calendar
+    m = t.match(/\bq([1-4]) (20\d\d)\b/) || t.match(/\b(first|second|third|fourth)[- ]quarter (?:of )?(20\d\d)\b/);
+    if (m) {
+      const q = CAT_ORD[m[1]] || +m[1], end = Date.UTC(+m[2], q * 3, 1);
+      // quarterly results land within about seven weeks of the quarter's end
+      return (/\bresults?\b/.test(t) ? end + 50 * day : end) < now;
+    }
+    return false;
+  };
+  const live = items.filter(x => !isPast(x));
+  return live.length ? live : ['Next quarterly results and guidance'];
+}

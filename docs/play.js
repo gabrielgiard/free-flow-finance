@@ -201,7 +201,7 @@ function playRoundHTML(run) {
     <p class="pl-desc">${escapeHtml(playFirstSentence(c.desc))}</p>
     <div class="pl-clues">${clues}</div>
     ${run.answered ? verdict : `
-    <div class="pl-q">Is the share price below or above what we think ${escapeHtml(c.n.split(/[ ,]/)[0])} is worth?</div>
+    <div class="pl-q">Is the share price below or above what we think ${escapeHtml(shortName(c))} is worth?</div>
     <div class="pl-calls">
       <button type="button" class="pl-call under" data-pl-call="under"><b>Undervalued</b><span>price is below our fair value</span></button>
       <button type="button" class="pl-call over" data-pl-call="over"><b>Overvalued</b><span>price is above our fair value</span></button>

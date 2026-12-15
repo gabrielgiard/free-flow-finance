@@ -77,10 +77,7 @@ function cmpPair() {
   return [a, b];
 }
 /* "The Coca-Cola Company" -> "Coca-Cola": the name people actually say. */
-function cmpShort(c) {
-  const n = c.n.replace(/^The /, '').split(/,| Inc\b| Corp| plc\b| Ltd\b| Co\b| Company\b| Holdings?\b| Group\b| N\.V\.| S\.A\.| SE\b| AG\b/)[0].trim();
-  return n.length >= 2 ? n : c.n;
-}
+function cmpShort(c) { return typeof shortName === 'function' ? shortName(c) : c.n; }
 const cmpHref = (a, b) => `#/compare/${encodeURIComponent(a)}/${encodeURIComponent(b)}`;
 
 /* The answer in sentences. Each one names the company it favours. */

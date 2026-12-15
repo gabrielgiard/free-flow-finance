@@ -434,6 +434,14 @@ td.upside-neg{ color: var(--red); font-family:var(--font-mono);}
 
 .two-col{ display:grid; grid-template-columns: 1.4fr 1fr; gap: 26px; align-items:start; }
 .two-col > *{ min-width: 0; }
+/* Tables beside a side column fit their column on desktop rather than scrolling */
+@media (min-width: 861px){
+  .two-col table.ff-table{ min-width:0; }
+  .two-col table.ff-table th{ white-space:normal; line-height:1.3; vertical-align:bottom; }
+  .two-col table.ff-table th, .two-col table.ff-table td{ padding-left:12px; padding-right:12px; }
+}
+@media (max-width: 860px){ table.ff-table.model-table{ min-width:560px; } }
+table.ff-table.seg-table{ min-width:0; }
 @media (max-width: 860px){ .two-col{ grid-template-columns: 1fr; } .co-price-block{ text-align:left; } .co-fv-row{ justify-content:flex-start; } }
 
 .prose p{ font-size:14.5px; line-height:1.75; color: var(--text-muted); }
@@ -2773,3 +2781,7 @@ html.term-on body{ background:#000; }
 .sr-only{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 .mm-foot a{ text-decoration:underline; text-underline-offset:3px; }
 @media (max-width: 430px){ .brand-fin{ display:none; } }
+
+/* cells that read badly when broken across two lines (dates, ratings, prices) */
+table.ff-table td.nw{ white-space:nowrap; }
+#trk-table:not(.trk-open) tr.trk-more{ display:none; }

@@ -160,7 +160,7 @@ function projChartHTML(c) {
       <div class="pc-ranges" role="group" aria-label="What to chart">${btns}</div>
     </div>
     <div class="pc-plot pj-plot" tabindex="0" role="img"
-      aria-label="Ten-year forecast for ${escapeHtml(c.n)}. Use the left and right arrow keys to step through the years."></div>
+      aria-label="Ten-year forecast for ${escapeHtml(shortName(c))}. Use the left and right arrow keys to step through the years."></div>
     <figcaption class="pc-key pj-key"></figcaption>
   </figure>`;
 }

@@ -98,7 +98,7 @@ const mxH4 = t => `<h4 class="mx-h">${t}</h4>`;
 /* ------------------------------------------------------------- Peer Set -- */
 function panelPeerSet(c) {
   const m = c.mx;
-  if (!m) return `<div class="empty-state">There isn't a usable peer valuation for ${c.n}.</div>`;
+  if (!m) return `<div class="empty-state">There isn't a usable peer valuation for ${shortName(c)}.</div>`;
   const kind = m.kind, eq = FF_MX.EQUITY.has(c.sec);
   const rowsFor = list => list.map(p => {
     const me = p.t === c.t;
@@ -140,7 +140,7 @@ function panelPeerSet(c) {
     </div>
     <div>
       ${mxH4('The peer set')}
-      <p class="mx-p">The eight ${fmtSector(c.sec)} companies most like ${c.n} on size, five-year growth, free cash flow margin and leverage. Closeness runs from 0 to 100; click any row to open that company.</p>
+      <p class="mx-p">The eight ${fmtSector(c.sec)} companies most like ${shortName(c)} on size, five-year growth, free cash flow margin and leverage. Closeness runs from 0 to 100; click any row to open that company.</p>
       <div class="table-wrap">
         <table class="ff-table mx-peers">
           <thead><tr><th>Ticker</th><th>Company</th><th>Closeness</th><th class="num">Mkt cap</th><th class="num">5-yr growth</th><th class="num">FCF margin</th><th class="num">Net debt / EV</th><th class="num">${mxName(c)}, trailing</th><th class="num">${mxName(c)}, forward</th></tr></thead>
@@ -217,7 +217,7 @@ function mxRegressionSVG(c) {
 
 function panelMxValuation(c) {
   const m = c.mx;
-  if (!m) return `<div class="empty-state">There isn't a usable peer valuation for ${c.n}.</div>`;
+  if (!m) return `<div class="empty-state">There isn't a usable peer valuation for ${shortName(c)}.</div>`;
   const eq = m.basis === 'equity';
   const meth = m.methods.map(x => `
     <tr>
@@ -297,7 +297,7 @@ function panelMxValuation(c) {
 /* ---------------------------------------------------- Your case (peers) -- */
 function panelMxCase(c) {
   const m = c.mx;
-  if (!m) return `<div class="empty-state">There isn't a usable peer valuation for ${c.n}.</div>`;
+  if (!m) return `<div class="empty-state">There isn't a usable peer valuation for ${shortName(c)}.</div>`;
   const peers = c.peers.map(byT).filter(Boolean);
   const eq = FF_MX.EQUITY.has(c.sec);
   const chips = peers.map(p => {

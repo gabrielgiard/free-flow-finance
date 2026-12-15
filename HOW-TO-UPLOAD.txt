@@ -1,17 +1,18 @@
-FreeFlow update: accuracy, Google and polish (10 December 2026)
+FreeFlow update: finishing touches (15 December 2026)
 
 What's new
-  Accuracy: every CEO checked against 2026 changes. Fixed Adobe (Anil Chakravarthy),
-  Home Depot (Richard McPhail), Sanofi (Belén Garijo), Ericsson (Per Narvinger),
-  IDEXX (Michael Erickson), MongoDB (Dev Ittycheria, interim), Natera (Solomon
-  Moshkevich) and Copart (Jay Adair). NVIDIA mentions Jensen Huang's resignation and
-  reinstatement in November. Upcoming handovers noted for Stryker, Dollar General,
-  Enterprise Products and Energy Transfer. Take-Two now covers the GTA VI launch.
-  Google: company pages show their place in the site (Home > Sector > Company) and
-  when they were last updated; sector pages list their companies for search engines;
-  a real "page not found" page replaces the homepage for mistyped addresses.
-  Polish: fonts no longer hold up the first paint; less empty space under the tabs
-  on company pages.
+  Tables fit: the Financial Model and Revenue Composition tables no longer get cut off
+  on laptops.
+  Names read naturally: "Coca-Cola" instead of "The Coca-Cola Company" in tables,
+  the sidebar, the Daily Ten and Compare; no more "Apple Inc.." double full stops.
+  Catalysts stay current: ones whose date has passed (like results already reported)
+  hide themselves automatically, and every item starts with a capital letter.
+  Price chart: fair value updates are labelled by date ("since Dec 2") instead of
+  "update 4".
+  Track Record: shows the latest 50 changes with a "Show all" button instead of one
+  enormous page; dates and ratings no longer break across two lines.
+  Footer: Telecom & Media and Track Record were missing and are now listed.
+  About page: says senior and 600 companies, not 100.
   (Includes everything from earlier updates, in case you haven't uploaded those yet.)
 
 How to upload (about 5 minutes)
@@ -22,7 +23,7 @@ How to upload (about 5 minutes)
      (not the folder itself) and drag it onto the GitHub page.
      If the .github folder doesn't drag across (it's hidden on Mac), skip it: it
      hasn't changed.
-  5. Scroll down, write "Accuracy and Google update" in the box, click "Commit changes".
+  5. Scroll down, write "Finishing touches" in the box, click "Commit changes".
   6. Rebuild the site once: click the "Actions" tab, click "Update prices and rebuild
      site" on the left, then "Run workflow" on the right, then the green "Run
      workflow". When it shows a green tick (a few minutes), everything is live.

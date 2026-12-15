@@ -1942,7 +1942,7 @@ TFN.NEWS = {
     return `<div class="tnews">
       ${tH('News', `${news.length} item${news.length === 1 ? '' : 's'}`)}
       <ul class="tnl">${news.map(n => `<li><time>${tDay(n.d, { month: 'short', day: 'numeric' })}</time>${n.u ? `<a href="${tEsc(n.u)}" target="_blank" rel="noopener">${tEsc(n.h)} ↗</a>` : `<span>${tEsc(n.h)}</span>`}</li>`).join('') || '<li class="tdim">No dated news for this company yet.</li>'}</ul>
-      ${c.cat ? tH('Catalysts ahead') + `<p class="tp-txt">${tEsc(c.cat)}</p>` : ''}
+      ${c.cat ? tH('Catalysts ahead') + `<p class="tp-txt">${tEsc(catalystItems(c.cat).join('; '))}</p>` : ''}
       ${c.street ? tH('The Street’s view') + `<p class="tp-txt">${tEsc(c.street)}</p>` : ''}
     </div>`;
   },

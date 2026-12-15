@@ -711,7 +711,7 @@ function panelOverview(c) {
 
 function panelModel(c) {
   const rows = c.model.map((r, i) => `
-    ${i === 5 ? `<tr class="stage-divider"><td colspan="6" style="text-align:center;color:var(--text-dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em;">Fade to terminal growth — Years 6–10</td></tr>` : ''}
+    ${i === 5 ? `<tr class="stage-divider"><td colspan="6" style="color:var(--text-dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em;">Years 6–10 · fade to terminal growth</td></tr>` : ''}
     <tr class="${r.stage === 2 ? 'stage2' : ''}" data-pj-i="${i + 1}">
       <td>Year ${r.y}</td>
       <td>${FMT.usdB(r.rev)}</td>
@@ -731,7 +731,7 @@ function panelModel(c) {
           <tbody>${rows}</tbody>
         </table>
       </div>
-      <p style="font-size:11.5px;color:var(--text-dim);margin-top:14px;">Years 1–5 use our explicit growth and margin assumptions for ${c.n}. Years 6–10 fade growth in a straight line toward the ${FMT.pctPlain(c.tg)} terminal rate — this is standard analyst practice and avoids the common mistake of jumping straight from a high growth rate to a low perpetual one.</p>
+      <p style="font-size:11.5px;color:var(--text-dim);margin-top:14px;">Years 1–5 use our explicit growth and margin assumptions for ${shortName(c)}. Years 6–10 fade growth in a straight line toward the ${FMT.pctPlain(c.tg)} terminal rate — this is standard analyst practice and avoids the common mistake of jumping straight from a high growth rate to a low perpetual one.</p>
     </div>
     <div>
       <div class="card" style="margin-bottom:16px;">
@@ -1053,7 +1053,7 @@ function panelComps(c) {
   const row = p => `
     <tr ${p.t !== c.t ? `data-route="company" data-ticker="${p.t}"` : 'class="cps-me"'}>
       <td class="tk">${p.t}${p.t === c.t ? ' <span class="tag tag-lilac" style="margin-left:6px;">this page</span>' : ''}</td>
-      <td>${p.n}</td>
+      <td title="${escapeHtml(p.n)}">${escapeHtml(shortName(p))}</td>
       ${cols.map(col => cell(col, col.f(p))).join('')}
     </tr>`;
   const statRow = (label, pp) => `
@@ -1076,7 +1076,7 @@ function panelComps(c) {
   <div class="prose">
     ${multiplesHTML(c)}
     <h4>Comparable companies</h4>
-    <p>The ${s.n} companies most like ${c.n} on size, growth, cash margin and leverage. Their multiples set the value above. ${eq ? 'Banks and insurers are compared on price rather than enterprise value, because debt is part of how they operate.' : ''}</p>
+    <p>The ${s.n} companies most like ${shortName(c)} on size, growth, cash margin and leverage. Their multiples set the value above. ${eq ? 'Banks and insurers are compared on price rather than enterprise value, because debt is part of how they operate.' : ''}</p>
     ${s.note ? `<div class="comp-note">${s.note}</div>` : ''}
     ${where}
     <div class="table-wrap">
@@ -1128,7 +1128,7 @@ function panelThesis(c) {
       <h4>Street View</h4>
       <p>${c.street}</p>
       <h4>Catalysts to Watch</h4>
-      <ul class="bullets cat">${c.cat.split(/,\s+(?![^()]*\))/).map(x => `<li>${x.replace(/\.$/,'')}</li>`).join('')}</ul>
+      <ul class="bullets cat">${catalystItems(c.cat).map(x => `<li>${x}</li>`).join('')}</ul>
     </div>
     <div>
       ${newsHTML(c)}
@@ -1165,7 +1165,7 @@ function viewAbout() {
         <div>
           <div class="eyebrow">About the Analyst</div>
           <h1 style="font-size:36px;">Gabriel Giard</h1>
-          <p style="max-width:520px;font-size:15px;">Incoming high school senior, and the person behind every model in this library. FreeFlow Finance started because a couple of stocks I was given for Christmas in 2022 turned into a genuine obsession with figuring out what companies are actually worth.</p>
+          <p style="max-width:520px;font-size:15px;">High school senior, and the person behind every model in this library. FreeFlow Finance started because a couple of stocks I was given for Christmas in 2022 turned into a genuine obsession with figuring out what companies are actually worth.</p>
           <div class="social-row">
             <a class="social-btn" href="https://www.linkedin.com/in/gabriel-giard-95694a406" target="_blank" rel="noopener">${ICN.linkedin} Connect on LinkedIn</a>
             <a class="social-btn" href="https://www.instagram.com/gab.giard" target="_blank" rel="noopener">${ICN.instagram} @gab.giard</a>
@@ -1190,7 +1190,7 @@ function viewAbout() {
             <div class="tl-item"><h4>The spark</h4><p>Given a couple of stocks as a Christmas gift in 2022, and started asking why they were priced the way they were.</p></div>
             <div class="tl-item"><h4>The classroom</h4><p>Took finance, economics and sociology courses in high school to build a foundation across markets and human behavior.</p></div>
             <div class="tl-item"><h4>Yale Financial Markets</h4><p>Completed the online course taught by Nobel Prize–winning economist Robert Shiller.</p></div>
-            <div class="tl-item"><h4>FreeFlow Finance</h4><p>Built a 100-company DCF library to apply everything learned, one ticker at a time.</p></div>
+            <div class="tl-item"><h4>FreeFlow Finance</h4><p>Built a DCF library to apply everything learned, one ticker at a time. It started at 100 companies and now covers ${FF_DATA.companies.length}.</p></div>
           </div>
         </div>
       </div>
@@ -1204,16 +1204,17 @@ function viewTrackRecord() {
     ? FF_TRACK_RECORD : [];
   const rows = [...log].reverse();
 
-  const body = rows.length ? rows.map(r => {
+  const SHOW = 50;
+  const body = rows.length ? rows.map((r, i) => {
     const actual = r.fv > 0 ? (r.price_now / r.fv - 1) : null;
     return `
-      <tr>
-        <td class="mono">${r.date}</td>
-        <td class="tk" data-route="company" data-ticker="${r.ticker}" style="cursor:pointer">${r.ticker}</td>
+      <tr${i >= SHOW ? ' class="trk-more"' : ''}>
+        <td class="mono nw">${r.date}</td>
+        <td class="tk nw" data-route="company" data-ticker="${r.ticker}" style="cursor:pointer">${r.ticker}</td>
         <td>${r.name}</td>
-        <td class="num">${r.from}</td>
-        <td class="num">${r.to}</td>
-        <td class="num">${FMT.usd(r.price_then)} &rarr; ${FMT.usd(r.price_now)}</td>
+        <td class="num nw">${r.from}</td>
+        <td class="num nw">${r.to}</td>
+        <td class="num nw">${FMT.usd(r.price_then)} &rarr; ${FMT.usd(r.price_now)}</td>
         <td class="num ${actual!==null && actual>=0 ? 'up':'down'}">${actual!==null ? FMT.pct(actual) : '—'}</td>
       </tr>`;
   }).join('') : '';
@@ -1234,7 +1235,7 @@ function viewTrackRecord() {
     <div class="wrap">
       ${rows.length ? `
         <div class="table-wrap">
-          <table class="ff-table">
+          <table class="ff-table" id="trk-table">
             <thead><tr>
               <th>Date</th><th>Ticker</th><th>Company</th><th class="num">From</th>
               <th class="num">To</th><th class="num">Price then &rarr; now</th>
@@ -1242,7 +1243,8 @@ function viewTrackRecord() {
             </tr></thead>
             <tbody>${body}</tbody>
           </table>
-        </div>` : `
+        </div>
+        ${rows.length > SHOW ? `<div style="text-align:center;margin-top:18px;"><button type="button" class="btn btn-ghost" data-trk-more>Show all ${rows.length} changes</button></div>` : ''}` : `
         <div class="empty-state">
           <h3 style="color:var(--text);font-size:18px;">No changes logged yet</h3>
           <p>This page updates automatically the next time a rating changes on real data — nothing to do,
@@ -1309,7 +1311,7 @@ function viewMethodology() {
             </table>
             <p style="font-size:11px;color:var(--text-dim);margin-top:14px;margin-bottom:0;">Thresholds are fixed and mechanical — applied identically to every company, every sector.</p>
           </div>
-          <div class="formula">FV = Σ [FCFₜ ÷ (1+WACC)^(t-0.5)] + [TV ÷ (1+WACC)^(n-0.5)]</div>
+          <div class="formula">FV = Σ [FCFₜ ÷ (1+WACC)^(t−0.5)]<br>&nbsp;&nbsp;&nbsp;&nbsp; + [TV ÷ (1+WACC)^(n−0.5)]</div>
           <p style="font-size:12px;color:var(--text-dim);">Where TV = FCF₁₀ × (1 + g) ÷ (WACC − g), and g is the terminal growth rate.</p>
         </div>
       </div>
@@ -2422,7 +2424,7 @@ function panelFinancials(c) {
 
       <h4 style="font-family:var(--font-display);font-size:19px;font-weight:400;color:var(--text);letter-spacing:-.01em;margin-bottom:16px;">Revenue Composition</h4>
       <div class="table-wrap" style="margin-bottom:20px;">
-        <table class="ff-table" style="font-size:13px;">
+        <table class="ff-table seg-table" style="font-size:13px;">
           <thead><tr><th>Segment</th><th class="num">Revenue</th><th class="num">Share</th><th><span class="sr-only">Share bar</span></th></tr></thead>
           <tbody>${segRows}</tbody>
           <tfoot><tr style="border-top:1px solid var(--line)">

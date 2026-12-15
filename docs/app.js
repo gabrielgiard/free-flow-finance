@@ -161,10 +161,10 @@ function buildSidebar() {
       .sort((a, b) => b.mcap - a.mcap)
       .map(c => `
         <div class="sb-co" data-route="company" data-ticker="${c.t}" data-co="${c.t}"
-             title="${c.n} — ${c.rating}">
+             title="${escapeHtml(c.n)} — ${c.rating}">
           <span class="dot" style="background:${ratingColor(c.rating)}"></span>
           <span class="tk">${c.t}</span>
-          <span class="nm">${c.n}</span>
+          <span class="nm">${escapeHtml(shortName(c))}</span>
         </div>`).join('');
     return `
       <div class="sb-group" data-group="${s.k}">
@@ -428,6 +428,13 @@ document.addEventListener('click', (e) => {
     STATE.sectorFilter[key] = filterEl.dataset.filter;
     document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.dataset.filter === filterEl.dataset.filter));
     document.getElementById('sector-table-wrap').innerHTML = sectorTableHTML(key);
+    return;
+  }
+  const moreEl = e.target.closest('[data-trk-more]');
+  if (moreEl) {
+    const t = document.getElementById('trk-table');
+    if (t) t.classList.add('trk-open');
+    moreEl.remove();
     return;
   }
   const faqEl = e.target.closest('[data-faq]');
