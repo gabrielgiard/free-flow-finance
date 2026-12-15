@@ -76,7 +76,7 @@ def page_title(c):
             f"| FreeFlow Finance")
 
 
-def structured_data(c, sector_name):
+def structured_data(c, sector_name, sector_key=None):
     """JSON-LD. Describes the page as a research article about a company.
 
     Search engines use this to understand what the page is; it does not
@@ -105,7 +105,24 @@ def structured_data(c, sector_name):
         "publisher": {"@type": "Organization", "name": "FreeFlow Finance"},
         "mainEntityOfPage": f"{SITE_URL}/company/{c['t']}/",
     }
-    return json.dumps(data, separators=(",", ":"))
+    # When the figures were last refreshed: a freshness signal for search.
+    if c.get("pd"):
+        data["dateModified"] = c["pd"]
+    # Home > Sector > Company, which search results can show instead of the URL.
+    crumbs = [("Home", f"{SITE_URL}/")]
+    if sector_key:
+        crumbs.append((sector_name, f"{SITE_URL}/sector/{sector_key}/"))
+    crumbs.append((f"{c['n']} ({c['t']})", f"{SITE_URL}/company/{c['t']}/"))
+    graph = {"@context": "https://schema.org", "@graph": [
+        {k: v for k, v in data.items() if k != "@context"},
+        breadcrumb_ld(crumbs)]}
+    return json.dumps(graph, separators=(",", ":"))
+
+
+def breadcrumb_ld(crumbs):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u}
+        for i, (n, u) in enumerate(crumbs)]}
 
 
 def card_meta(card):
@@ -272,7 +289,7 @@ def company_page(c, sectors, by_ticker, cards=None):
     img = card_for(c["t"], cards or {})
     card = (img, f"{c['n']} ({c['t']}): rated {c['rating']}, fair value "
                  f"{money(c['fv'])} against a {money(c['price'])} share price") if img else None
-    return f"""{head(title, desc, canonical, structured_data(c, sector_name), card=card,
+    return f"""{head(title, desc, canonical, structured_data(c, sector_name, sector["k"] if sector else None), card=card,
                  app_route=f"/company/{c['t']}")}
 <body>
 {chrome_header()}
@@ -362,10 +379,18 @@ def sector_page(s, companies, cards=None):
         f"<td><a href='../../company/{esc(c['t'])}/'>{esc(c['n'])}</a></td>"
         f"<td class='num'>{money(c['price'])}</td>"
         f"<td class='num'>{money(c['fv'])}</td>"
-        f"<td class='num'>{pct(c['upside'])}</td>"
+        f"<td class='num'>{pct(c['upside']) if money(c['fv']) != 'N/M' else 'N/M'}</td>"
         f"<td>{esc(c['rating'])}</td></tr>"
         for c in sorted(companies, key=lambda x: -x["mcap"]))
-    return f"""{head(title, desc, canonical, card=site_card(cards or {}))}
+    ranked = sorted(companies, key=lambda x: -x["mcap"])
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        breadcrumb_ld([("Home", f"{SITE_URL}/"), (s["n"], canonical)]),
+        {"@type": "ItemList", "name": f"{s['n']} companies valued by FreeFlow Finance",
+         "numberOfItems": len(ranked),
+         "itemListElement": [{"@type": "ListItem", "position": i + 1,
+                              "url": f"{SITE_URL}/company/{c['t']}/", "name": c["n"]}
+                             for i, c in enumerate(ranked)]}]}, separators=(",", ":"))
+    return f"""{head(title, desc, canonical, ld, card=site_card(cards or {}))}
 <body>
 {chrome_header()}
 <main class="wrap" style="padding:40px 0 60px">
@@ -384,6 +409,50 @@ def sector_page(s, companies, cards=None):
   </p>
 </main>
 {chrome_footer()}
+</body></html>"""
+
+
+def not_found_page(companies, sectors):
+    """docs/404.html. Served at any depth, so every link is absolute."""
+    top = sorted(companies, key=lambda x: -x["mcap"])[:12]
+    chips = "".join(f"<a class='nf-chip' href='/company/{esc(c['t'])}/'><b>{esc(c['t'])}</b> {esc(c['n'])}</a>" for c in top)
+    secs = "".join(f"<a class='nf-chip' href='/sector/{esc(s['k'])}/'>{esc(s['n'])}</a>" for s in sectors)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | FreeFlow Finance</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .nf{{max-width:760px;margin:0 auto;padding:72px 20px 80px}}
+  .nf h1{{font-family:var(--font-display);font-size:40px;margin-bottom:10px}}
+  .nf p{{color:var(--text-muted);line-height:1.7}}
+  .nf h2{{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:34px 0 12px}}
+  .nf-chips{{display:flex;flex-wrap:wrap;gap:8px}}
+  .nf-chip{{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--text);text-decoration:none;background:var(--surface)}}
+  .nf-chip:hover{{border-color:var(--violet-400)}}
+  .nf-chip b{{font-family:var(--font-mono);color:var(--lilac);margin-right:4px}}
+</style>
+</head>
+<body>
+{chrome_header(0).replace('href=""', 'href="/"').replace('href="#/', 'href="/#/')}
+<main class="nf">
+  <h1>Page not found</h1>
+  <p id="nf-why">This address doesn't match any page on FreeFlow Finance.</p>
+  <p><a class="btn btn-violet" href="/">Go to the homepage</a> &nbsp; <a class="btn" href="/#/screener">Search all {len(companies)} companies</a></p>
+  <h2>Largest companies</h2>
+  <div class="nf-chips">{chips}</div>
+  <h2>Sectors</h2>
+  <div class="nf-chips">{secs}</div>
+</main>
+<script>
+  // A company that isn't (or is no longer) in the library: say so by name.
+  var m = location.pathname.match(/^\/company\/([^/]+)/);
+  if (m) document.getElementById('nf-why').textContent =
+    decodeURIComponent(m[1]).toUpperCase() + " isn't in the FreeFlow library. It may have been removed, or the ticker may be spelled differently.";
+</script>
 </body></html>"""
 
 
@@ -442,6 +511,14 @@ def generate(data):
         with open(os.path.join(d, "index.html"), "w") as f:
             f.write(sector_page(s, members, cards))
         written += 1
+
+    # ---- 404 ----------------------------------------------------------
+    # Without a 404.html, Cloudflare Pages treats the site as a single-page
+    # app and answers every unknown address with the homepage and a 200, so a
+    # mistyped or removed company page looks like a real page to Google.
+    with open(os.path.join(DOCS, "404.html"), "w") as f:
+        f.write(not_found_page(companies, sectors))
+    written += 1
 
     # ---- sitemap ------------------------------------------------------
     import time

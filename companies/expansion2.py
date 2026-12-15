@@ -203,7 +203,7 @@ EXPANSION2 = [
     C("SYK", "Stryker Corporation", "health", "Kalamazoo, Michigan, USA", 1941,
       "Kevin Lobo", "NYSE", 400.00, 0.383, 12.0, 23.0,
       [0.09, 0.09, 0.08, 0.08, 0.07], 0.17, 0.21, 0.080, 0.027,
-      "Founded in 1941 by orthopaedic surgeon Homer Stryker, who invented better hospital beds and surgical tools because the existing ones frustrated him. Kevin Lobo has been CEO since 2012. Stryker makes orthopaedic implants, surgical equipment and neurotechnology products, and its Mako robotic surgery platform has become the leading system for joint replacement. Once a hospital installs a Mako, it buys Stryker implants — an unusually effective razor-and-blade structure.",
+      "Founded in 1941 by orthopaedic surgeon Homer Stryker, who invented better hospital beds and surgical tools because the existing ones frustrated him. Kevin Lobo has been CEO since 2012 and hands over to Spencer Stiles at the end of 2026. Stryker makes orthopaedic implants, surgical equipment and neurotechnology products, and its Mako robotic surgery platform has become the leading system for joint replacement. Once a hospital installs a Mako, it buys Stryker implants — an unusually effective razor-and-blade structure.",
       [("MedSurg & Neurotechnology", 57), ("Orthopaedics", 33), ("Spine & Other", 10)],
       ["Mako robotic platform drives implant pull-through and locks in hospital accounts.",
        "Ageing demographics guarantee rising joint replacement procedure volumes for decades.",

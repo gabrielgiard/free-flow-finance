@@ -1476,9 +1476,9 @@ EXPANSION7 = [
     # ============================ TELECOM & MEDIA ===========================
 
     C("ERIC", "Telefonaktiebolaget LM Ericsson", "telecom", "Stockholm, Sweden", 1876,
-      "Börje Ekholm", "Nasdaq (ADR)", 8.90, 3.33, -3.2, 25.0,
+      "Per Narvinger", "Nasdaq (ADR)", 8.90, 3.33, -3.2, 25.0,
       [0.00, 0.02, 0.03, 0.03, 0.03], 0.10, 0.11, 0.090, 0.020,
-      "Founded in Stockholm in 1876 by Lars Magnus Ericsson to repair telegraph equipment. Börje Ekholm has been CEO since 2017. Ericsson is one of the world's two largest makers of mobile network equipment, with Nokia, after Chinese Huawei was shut out of many Western markets. It sells radio base stations, network software and services to telecom operators.",
+      "Founded in Stockholm in 1876 by Lars Magnus Ericsson to repair telegraph equipment. Per Narvinger became CEO in October 2026, succeeding Börje Ekholm, who had led the company since 2017. Ericsson is one of the world's two largest makers of mobile network equipment, with Nokia, after Chinese Huawei was shut out of many Western markets. It sells radio base stations, network software and services to telecom operators.",
       [("Networks", 65), ("Cloud Software & Services", 25), ("Enterprise", 10)],
       ["Strong margins after cost cuts.",
        "Net cash and steady dividends.",

@@ -1,18 +1,18 @@
-FreeFlow update: a faster, cleaner site (9 December 2026)
+FreeFlow update: accuracy, Google and polish (10 December 2026)
 
 What's new
-  Faster: the site used to download about 1.3 MB of data (compressed) before
-  showing anything. Now it loads a light version first (about 250 KB) and fetches
-  each company's full report only when you open it. On a phone this is the
-  difference between waiting and not waiting, especially inside Instagram.
-  Accessibility: the company tabs, back-to-top button and many labels now work
-  with a keyboard and with screen readers; low-contrast text was fixed.
-  Small fixes: no more "-127%" next to a fair value that isn't meaningful, the
-  DCF build-up and the target price now show the same cent, the phone header
-  no longer cuts "FreeFlow Finance" in half, FedEx and Comcast no longer count
-  revenue from the businesses they spun off.
-  (Also includes the 100 European companies and everything from earlier updates,
-  in case you haven't uploaded those yet.)
+  Accuracy: every CEO checked against 2026 changes. Fixed Adobe (Anil Chakravarthy),
+  Home Depot (Richard McPhail), Sanofi (Belén Garijo), Ericsson (Per Narvinger),
+  IDEXX (Michael Erickson), MongoDB (Dev Ittycheria, interim), Natera (Solomon
+  Moshkevich) and Copart (Jay Adair). NVIDIA mentions Jensen Huang's resignation and
+  reinstatement in November. Upcoming handovers noted for Stryker, Dollar General,
+  Enterprise Products and Energy Transfer. Take-Two now covers the GTA VI launch.
+  Google: company pages show their place in the site (Home > Sector > Company) and
+  when they were last updated; sector pages list their companies for search engines;
+  a real "page not found" page replaces the homepage for mistyped addresses.
+  Polish: fonts no longer hold up the first paint; less empty space under the tabs
+  on company pages.
+  (Includes everything from earlier updates, in case you haven't uploaded those yet.)
 
 How to upload (about 5 minutes)
   1. Unzip this file. You get a folder called "freeflow-update".
@@ -22,11 +22,10 @@ How to upload (about 5 minutes)
      (not the folder itself) and drag it onto the GitHub page.
      If the .github folder doesn't drag across (it's hidden on Mac), skip it: it
      hasn't changed.
-  5. Scroll down, write "Faster site" in the box, click "Commit changes".
-  6. Then rebuild the site once: click the "Actions" tab, click "Update prices and
-     rebuild site" on the left, then "Run workflow" on the right, then the green
-     "Run workflow". When it shows a green tick (a few minutes), the fast version
-     is live. Until then the site keeps working exactly as before, so nothing
-     breaks in between. (If you skip this, the next weekday evening run does it.)
+  5. Scroll down, write "Accuracy and Google update" in the box, click "Commit changes".
+  6. Rebuild the site once: click the "Actions" tab, click "Update prices and rebuild
+     site" on the left, then "Run workflow" on the right, then the green "Run
+     workflow". When it shows a green tick (a few minutes), everything is live.
+     (If you skip this, the next weekday evening run does it.)
 
 You don't need to upload HOW-TO-UPLOAD.txt (it does no harm if you do).

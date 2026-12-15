@@ -707,6 +707,11 @@ check("the page loads detail.js after data.js and before the views",
       _ix.index('src="data.js"') < _ix.index('src="detail.js"') < _ix.index('src="views.js"'))
 check("the single-file version inlines every company's detail",
       "company/_data/all.js" in open(os.path.join(SRC, "make_single_file.py")).read())
+_nf = os.path.join(SRC, "docs", "404.html")
+check("a real 404 page exists, so unknown addresses aren't served as the homepage",
+      os.path.exists(_nf) and "noindex" in open(_nf).read())
+_ap = open(os.path.join(SRC, "docs", "company", "AAPL", "index.html")).read()
+check("company pages carry breadcrumb structured data", '"BreadcrumbList"' in _ap)
 check("the detail folder sits inside docs/company, which the daily update commits",
       "docs/company" in open(os.path.join(SRC, ".github", "workflows", "update-prices.yml")).read())
 from foreign_listings import FOREIGN_LISTINGS as _FL, to_usd as _usd, FALLBACK_USD as _FB  # noqa: E402

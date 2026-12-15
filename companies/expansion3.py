@@ -218,9 +218,9 @@ EXPANSION3 = [
 
         # ===================== HEALTHCARE =====================
     C("SNY", "Sanofi S.A.", "health", "Paris, France", 1973,
-      "Olivier Charmeil", "Nasdaq", 47.99, 2.39, 12.0, 48.0,
+      "Belén Garijo", "Nasdaq", 47.99, 2.39, 12.0, 48.0,
       [0.05, 0.06, 0.06, 0.05, 0.05], 0.20, 0.24, 0.080, 0.024,
-      "Traces to 1973, taking its current form through mergers with Synthélabo and Aventis. Olivier Charmeil took over as chief executive in 2026, succeeding Paul Hudson, who had refocused the company on immunology and vaccines and spun off consumer healthcare. Note that the US listing is an ADS: one ordinary Paris-listed share represents two ADSs, so the share count here is stated in ADSs to match the quoted price. Dupixent, an anti-inflammatory treating eczema, asthma and several other conditions, has become one of the largest-selling drugs in the world and drives most of the growth. US-listed as an ADR.",
+      "Traces to 1973, taking its current form through mergers with Synthélabo and Aventis. Belén Garijo, formerly CEO of Merck KGaA, became chief executive in May 2026, succeeding Paul Hudson, who had refocused the company on immunology and vaccines and spun off consumer healthcare; she has since cut several late-stage drug programmes to concentrate the pipeline. Note that the US listing is an ADS: one ordinary Paris-listed share represents two ADSs, so the share count here is stated in ADSs to match the quoted price. Dupixent, an anti-inflammatory treating eczema, asthma and several other conditions, has become one of the largest-selling drugs in the world and drives most of the growth. US-listed as an ADR.",
       [("Dupixent & Immunology", 42), ("Vaccines", 24), ("General Medicines", 26), ("Consumer & Other", 8)],
       ["Dupixent keeps adding approved indications, each expanding the addressable population.",
        "Vaccines is a structurally defensive business with high barriers to entry.",
@@ -278,7 +278,7 @@ EXPANSION3 = [
       (3, 2, 4, 3)),
 
     C("IDXX", "IDEXX Laboratories, Inc.", "health", "Westbrook, Maine, USA", 1983,
-      "Jonathan Mazelsky", "Nasdaq", 540.00, 0.081, 0.5, 4.0,
+      "Michael Erickson", "Nasdaq", 540.00, 0.081, 0.5, 4.0,
       [0.09, 0.09, 0.08, 0.08, 0.07], 0.24, 0.28, 0.085, 0.028,
       "Founded in 1983. IDEXX makes veterinary diagnostic equipment and the test consumables that run on it, plus practice management software for animal clinics. The model mirrors razor-and-blades: place an analyser in a veterinary practice, then sell the proprietary test slides it consumes for years afterwards. It holds a dominant position in companion animal diagnostics.",
       [("Companion Animal Diagnostics", 87), ("Water Testing", 7), ("Livestock & Other", 6)],

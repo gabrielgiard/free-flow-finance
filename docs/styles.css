@@ -429,7 +429,7 @@ td.upside-neg{ color: var(--red); font-family:var(--font-mono);}
 .co-tab:focus-visible{ outline:2px solid var(--lilac); outline-offset:-4px; border-radius:6px; }
 .co-tab:hover{ color:var(--text); }
 .co-tab.active{ color:var(--text); border-color: var(--gold); }
-.co-panel{ display:none; padding-top: 34px; }
+.co-panel{ display:none; padding-top: 8px; }
 .co-panel.active{ display:block; }
 
 .two-col{ display:grid; grid-template-columns: 1.4fr 1fr; gap: 26px; align-items:start; }
