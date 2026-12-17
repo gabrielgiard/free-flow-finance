@@ -6,7 +6,9 @@ their home exchange through Yahoo, in local currency, and is converted to
 dollars. Each entry: site ticker -> (Yahoo symbol, currency).
 
 Currency "GBp" means British pence (London quotes most shares in pence), so
-the pound rate is divided by 100.
+the pound rate is divided by 100. A few London shares are quoted in dollars:
+Compass Group switched on 1 April 2026, and reading its dollar price as pence
+put it on the site at $0.46 with +5,896% upside.
 
 Exchange rates are fetched once per run (Yahoo, e.g. "EURUSD=X"). If that
 fails, or the answer is more than 30% away from the fallback below, the
@@ -81,7 +83,7 @@ FOREIGN_LISTINGS = {
     "BN.PA": ("BN.PA", "EUR"), "RKT": ("RKT.L", "GBp"), "TSCO.L": ("TSCO.L", "GBp"),
     "AD.AS": ("AD.AS", "EUR"), "MONC": ("MONC.MI", "EUR"), "HEN3": ("HEN3.DE", "EUR"),
     "BEI": ("BEI.DE", "EUR"), "HM-B": ("HM-B.ST", "SEK"), "IMB": ("IMB.L", "GBp"),
-    "CPG": ("CPG.L", "GBp"), "CARL-B": ("CARL-B.CO", "DKK"), "NXT.L": ("NXT.L", "GBp"),
+    "CPG": ("CPG.L", "USD"), "CARL-B": ("CARL-B.CO", "DKK"), "NXT.L": ("NXT.L", "GBp"),
     "LISP": ("LISP.SW", "CHF"), "CAP": ("CAP.PA", "EUR"), "WKL": ("WKL.AS", "EUR"),
     "EXPN": ("EXPN.L", "GBp"), "AMS": ("AMS.MC", "EUR"), "SGE": ("SGE.L", "GBp"),
     "NEM.DE": ("NEM.DE", "EUR"), "ASM": ("ASM.AS", "EUR"), "BESI": ("BESI.AS", "EUR"),
@@ -100,7 +102,8 @@ FALLBACK_USD = {
 
 
 def currencies():
-    return sorted({cur.replace("GBp", "GBP") for _, cur in FOREIGN_LISTINGS.values()})
+    return sorted({cur.replace("GBp", "GBP") for _, cur in FOREIGN_LISTINGS.values()
+                   if cur != "USD"})
 
 
 def fetch_rates(price_fn, pause=0.3, log=print):

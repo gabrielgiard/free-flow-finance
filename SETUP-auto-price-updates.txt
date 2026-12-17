@@ -31,7 +31,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 45
     env:
       # The last scheduled try, and any manual run, must leave the site on the
       # latest close or go red. Earlier tries are allowed one day of slack so a
@@ -74,6 +74,14 @@ jobs:
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
         run: python fetch_history.py
 
+      # Who reports when, and how it went. US listings only.
+      - name: Update the earnings calendar
+        if: steps.fresh.outputs.fresh != 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: python fetch_earnings.py
+
       # Revenue, share count and net debt change quarterly, and this uses
       # ~400 API calls, so it runs on Mondays and on manual runs only.
       - name: Update company fundamentals (Mondays, or any manual run)
@@ -87,24 +95,6 @@ jobs:
           else
             echo "Not Monday — skipping fundamentals refresh."
           fi
-
-      # About 15 calls to Finnhub's free earnings calendar: when each company
-      # reports next, and the results of the latest report. Daily, because
-      # dates get confirmed and moved.
-      - name: Update the earnings calendar
-        if: steps.fresh.outputs.fresh != 'true' || github.event_name == 'workflow_dispatch'
-        continue-on-error: true
-        env:
-          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
-        run: python fetch_earnings.py
-
-      # Pillow draws the preview cards shown when someone shares a company
-      # link. If the install ever fails, the build still runs; the cards just
-      # keep their last version.
-      - name: Install the image library for preview cards
-        if: steps.fresh.outputs.fresh != 'true' || github.event_name == 'workflow_dispatch'
-        continue-on-error: true
-        run: pip install --quiet pillow
 
       - name: Rebuild the site
         if: steps.fresh.outputs.fresh != 'true' || github.event_name == 'workflow_dispatch'
@@ -120,9 +110,9 @@ jobs:
           # docs/sector) and the track record were missing from this list
           # before, so Google's copies of every company page kept the prices
           # from the day they were first uploaded.
-          for f in prices.json fundamentals.json earnings.json \
-                   docs/data.js docs/history.js docs/fv-history.js docs/track-record.js \
-                   docs/company docs/sector docs/og docs/sitemap.xml docs/robots.txt; do
+          for f in prices.json fundamentals.json earnings.json docs/404.html \
+                   docs/data.js docs/history.js docs/track-record.js \
+                   docs/company docs/sector docs/sitemap.xml docs/robots.txt; do
             if [ -e "$f" ]; then git add -A -- "$f"; fi
           done
 

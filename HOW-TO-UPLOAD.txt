@@ -1,32 +1,32 @@
-FreeFlow update: finishing touches (15 December 2026)
+FreeFlow update: trust (17 December 2026)
 
 What's new
-  Tables fit: the Financial Model and Revenue Composition tables no longer get cut off
-  on laptops.
-  Names read naturally: "Coca-Cola" instead of "The Coca-Cola Company" in tables,
-  the sidebar, the Daily Ten and Compare; no more "Apple Inc.." double full stops.
-  Catalysts stay current: ones whose date has passed (like results already reported)
-  hide themselves automatically, and every item starts with a capital letter.
-  Price chart: fair value updates are labelled by date ("since Dec 2") instead of
-  "update 4".
-  Track Record: shows the latest 50 changes with a "Show all" button instead of one
-  enormous page; dates and ratings no longer break across two lines.
-  Footer: Telecom & Media and Track Record were missing and are now listed.
-  About page: says senior and 600 companies, not 100.
-  (Includes everything from earlier updates, in case you haven't uploaded those yet.)
+  Ten companies corrected. Compass Group was shown at $0.46 with +5,896% upside;
+  Tokio Marine, Tokyo Electron, Keyence, CrowdStrike, Honeywell, Embraer, Intuit,
+  Tencent and BYD used share counts that were wrong or out of date.
+  Every company page: a confidence level, the odds around the fair value, and the
+  growth today's share price needs.
+  New Expectations page (menu: More > Expectations) and a homepage band for it.
+  Low-confidence values no longer appear in the homepage upside/downside lists.
+  Earnings calendar: the daily job never fetched it. Step 2 below fixes that.
+  Includes the 16 December beta (short names, faster screener, 38 refreshed
+  write-ups), so you only need to upload this one.
 
-How to upload (about 5 minutes)
+Step 1. Upload the files
   1. Unzip this file. You get a folder called "freeflow-update".
-  2. Open your FreeFlow Finance repository on github.com.
+  2. Open your free-flow-finance repository on github.com.
   3. Click "Add file", then "Upload files".
-  4. Open the "freeflow-update" folder on your computer, select EVERYTHING inside it
-     (not the folder itself) and drag it onto the GitHub page.
-     If the .github folder doesn't drag across (it's hidden on Mac), skip it: it
-     hasn't changed.
-  5. Scroll down, write "Finishing touches" in the box, click "Commit changes".
-  6. Rebuild the site once: click the "Actions" tab, click "Update prices and rebuild
-     site" on the left, then "Run workflow" on the right, then the green "Run
-     workflow". When it shows a green tick (a few minutes), everything is live.
-     (If you skip this, the next weekday evening run does it.)
+  4. Open the "freeflow-update" folder, select EVERYTHING inside it (not the
+     folder itself) and drag it onto the GitHub page.
+  5. Click "Commit changes".
 
-You don't need to upload HOW-TO-UPLOAD.txt (it does no harm if you do).
+Step 2. Switch on the earnings calendar (once)
+  1. In the repository, open SETUP-auto-price-updates.txt and click the copy icon.
+  2. Open the folder .github, then workflows, then update-prices.yml.
+  3. Click the pencil, select all the text, delete it, and paste.
+  4. Click "Commit changes".
+
+Step 3. Rebuild the site
+  Click "Actions", then "Update prices and rebuild site", then "Run workflow",
+  then the green "Run workflow". When it shows a green tick, everything is live.
+  Don't skip this: the corrected prices only appear after it runs.

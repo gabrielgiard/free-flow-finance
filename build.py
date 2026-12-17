@@ -157,6 +157,9 @@ def load_companies():
     for c in companies:
         if c["t"] in BANK:
             c["ri"] = dict(BANK[c["t"]])
+    # Share counts left behind by splits (share_corrections.py).
+    from share_corrections import apply_share_corrections
+    apply_share_corrections(companies)
     return companies
 
 

@@ -11,6 +11,16 @@ NEWS_ASOF = "2026-10-30"
 NEWS = {
  "NVDA": [
   {
+   "d": "2026-11-23",
+   "h": "Board unanimously reinstated Jensen Huang as CEO eleven days after he resigned; Colette Kress returned to CFO and the board will hire a chief compliance officer; shares jumped about 30%",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+  },
+  {
+   "d": "2026-11-17",
+   "h": "Q3 FY27 revenue $115.8bn, up 103%; data-centre revenue $107.6bn, up 110%; Q4 guided to $130bn excluding China data-centre compute",
+   "u": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+  },
+  {
    "d": "2026-09-14",
    "h": "Nvidia fell about 3% as chip stocks sold off after Anthropic CEO Dario Amodei's essay calling for AI development to be paced",
    "u": "https://www.forbes.com/sites/rahuldogra/2026/09/18/the-ai-pacing-debate-goes-mainstream-after-amodei-altman-and-musk-all-agree-to-slow-down/"
@@ -40,6 +50,11 @@ NEWS = {
  ],
  "AVGO": [
   {
+   "d": "2026-12-09",
+   "h": "Fiscal Q4 revenue $35.4bn, up 97%, with AI chip revenue up 245% to $22.3bn; Q1 guided to $38.7bn, fiscal 2027 AI revenue outlook raised to $125bn and the dividend lifted 11%",
+   "u": "https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/"
+  },
+  {
    "d": "2026-09-02",
    "h": "8-K: Q3 FY26 non-GAAP EPS $3.32, free cash flow $13.7bn; infrastructure software revenue $8.8bn, up 29%",
    "u": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm"
@@ -51,6 +66,11 @@ NEWS = {
   }
  ],
  "AMD": [
+  {
+   "d": "2026-11-03",
+   "h": "Record Q3 revenue $13.4bn, up 45%; data-centre revenue $8.5bn, up 97%, on Instinct MI450 and EPYC; Q4 guided to about $17bn",
+   "u": "https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm"
+  },
   {
    "d": "2026-10-02",
    "h": "AMD shares rose 30% in September on AI-agent CPU demand after Meta's Muse launch, the World Labs deal and analyst upgrades",
@@ -120,6 +140,11 @@ NEWS = {
  ],
  "AMAT": [
   {
+   "d": "2026-11-12",
+   "h": "Record fiscal Q4 revenue $10.41bn, up 53%, and non-GAAP EPS up 92%; fiscal 2026 revenue $34.45bn; Q1 guided to $11.1bn",
+   "u": "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-fourth-quarter-and-fiscal-year-2026"
+  },
+  {
    "d": "2026-09-28",
    "h": "Morgan Stanley cut its Applied Materials price target by $79 while raising 2027 revenue and EPS forecasts",
    "u": "https://seekingalpha.com/news/4647542-morgan-stanley-cuts-applied-materials-price-target-by-79"
@@ -133,11 +158,6 @@ NEWS = {
    "d": "2026-08-13",
    "h": "Applied reported record non-GAAP EPS of $3.50, up 41%, and record operating cash flow of $3.04bn",
    "u": "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-third-quarter-2026-results"
-  },
-  {
-   "d": "2026-08-13",
-   "h": "Fiscal Q3 revenue $9.12bn (est. $9.02bn), up 25%; Q4 guided to $10.25bn midpoint vs $9.62bn consensus; DRAM revenue up 52%",
-   "u": "https://futurumgroup.com/insights/applied-materials-q3-fy-2026-advanced-packaging-and-dram-accelerate-growth/"
   }
  ],
  "LRCX": [
@@ -158,6 +178,11 @@ NEWS = {
   }
  ],
  "ARM": [
+  {
+   "d": "2026-11-04",
+   "h": "Record fiscal Q2 revenue $1.44bn, up 27%, led by licensing up 50% while royalties rose only 8%; target for its own AGI CPU raised to $2bn of sales over fiscal 2027-28",
+   "u": "https://www.guru3d.com/story/arm-posts-billion-in-quarterly-revenue-and-raises-its-agi-cpu-ambition/"
+  },
   {
    "d": "2026-09-28",
    "h": "Arm fell 9% to $282.46, about twice peers' decline, with the SoftBank margin-loan link cited as extra pressure",
@@ -183,6 +208,11 @@ NEWS = {
  ],
  "QCOM": [
   {
+   "d": "2026-11-04",
+   "h": "Fiscal Q4 revenue about $10.3bn beat forecasts, but handset chip revenue fell 26% while automotive hit a record $2bn; shares fell after hours on light profit guidance and higher capex",
+   "u": "https://iphonewired.com/industry/1200299/"
+  },
+  {
    "d": "2026-10-05",
    "h": "Qualcomm signed a multi-year patent cross-licence with Huawei covering 5G, AI and computing",
    "u": "https://www.marketscreener.com/news/qualcomm-huawei-sign-multi-year-patent-licensing-agreement-ce785ddbde8ef120"
@@ -196,11 +226,6 @@ NEWS = {
    "d": "2026-09-24",
    "h": "Qualcomm extended its global patent licence with Apple from 1 April 2027; term not disclosed and unrelated to modem supply",
    "u": "https://9to5mac.com/2026/09/24/apple-and-qualcomm-renew-global-patent-licensing-agreement/"
-  },
-  {
-   "d": "2026-09-08",
-   "h": "Qualcomm announced a multi-generational collaboration with AWS on custom AI data-centre silicon and optical connectivity",
-   "u": "https://finance.yahoo.com/technology/ai/articles/qualcomm-announces-multi-generational-product-130000757.html"
   }
  ],
  "KLAC": [
@@ -300,6 +325,11 @@ NEWS = {
  ],
  "ORCL": [
   {
+   "d": "2026-12-14",
+   "h": "Fiscal Q2 revenue $22.1bn, up 38%, as cloud infrastructure more than doubled; contracted backlog $638bn, down from $664bn last quarter; quarterly free cash flow -$24.4bn on $30.8bn of capex",
+   "u": "https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/"
+  },
+  {
    "d": "2026-09-11",
    "h": "Oracle shares rose about 7% after hours as adjusted EPS of $1.92 beat the $1.74 consensus and RPO hit a record $664bn",
    "u": "https://cryptobriefing.com/oracle-shares-climb-strong-quarterly-results/"
@@ -311,6 +341,11 @@ NEWS = {
   }
  ],
  "CRM": [
+  {
+   "d": "2026-12-02",
+   "h": "Record Q3 revenue $11.6bn, up 13%, but shares fell about 11% after hours on a fourth-quarter outlook below expectations and slowing contracted-revenue growth",
+   "u": "https://ppc.land/salesforce-shares-drop-11-after-hours-despite-record-11-6bn-quarter/"
+  },
   {
    "d": "2026-09-10",
    "h": "Salesforce completed its acquisition of Fin (formerly Intercom), an AI customer-service agent used by over 30,000 companies",
@@ -325,11 +360,6 @@ NEWS = {
    "d": "2026-08-26",
    "h": "Q2 FY27 revenue $11.3bn, up 11%; non-GAAP EPS $5.90 vs $3.27 expected; FY27 revenue guidance raised to $46.1-46.4bn",
    "u": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Second-Quarter-Fiscal-2027-Results/"
-  },
-  {
-   "d": "2026-08-26",
-   "h": "Salesforce and Anthropic announced Claudeforce, bringing Claude into Salesforce with prebuilt sales skills",
-   "u": "https://www.stocktitan.net/news/CRM/salesforce-and-anthropic-announce-claudeforce-the-1-ai-meets-the-1-7qvd44i1rf5f.html"
   }
  ],
  "NOW": [
@@ -350,6 +380,11 @@ NEWS = {
   }
  ],
  "PLTR": [
+  {
+   "d": "2026-11-02",
+   "h": "Q3 revenue $2.31bn, up 96%, and US commercial revenue of $984m overtook US government revenue for the first time; full-year guidance raised for the third time",
+   "u": "https://siliconangle.com/2026/11/02/palantir-beats-q3-forecasts-as-us-commercial-revenue-overtakes-government-for-first-time/"
+  },
   {
    "d": "2026-09-01",
    "h": "Palantir to deliver eight TITAN systems to the US Army",
@@ -382,6 +417,11 @@ NEWS = {
  ],
  "ADBE": [
   {
+   "d": "2026-12-09",
+   "h": "Record Q4 revenue $6.87bn, up 11%, in the first report under CEO Anil Chakravarthy; shares fell about 6% after hours as recurring revenue is guided to grow only about 3% in fiscal 2027",
+   "u": "https://ppc.land/adobes-recurring-revenue-growth-to-slow-to-3-as-ai-reroutes-its-buyers/"
+  },
+  {
    "d": "2026-09-10",
    "h": "Q3 FY26 revenue a record $6.76bn, up 13%; AI-first ARR up over 150%; full-year revenue and EPS targets raised",
    "u": "https://www.stocktitan.net/news/ADBE/adobe-reports-record-q3-eqfptdv2yclp.html"
@@ -393,6 +433,11 @@ NEWS = {
   }
  ],
  "UBER": [
+  {
+   "d": "2026-11-04",
+   "h": "Q3 gross bookings $59.8bn, up 20% for a fifth straight quarter, and adjusted EBITDA up 31% to $3.0bn; Q4 bookings guided to $63.25-65.25bn",
+   "u": "https://seekingalpha.com/pr/20712391"
+  },
   {
    "d": "2026-09-16",
    "h": "Costco expanded Uber Eats delivery nationwide to 47 states, up from 17, covering nearly 600 warehouses",
@@ -407,14 +452,14 @@ NEWS = {
    "d": "2026-08-19",
    "h": "Uber launched autonomous rides in Zagreb, its first in Europe, using Pony.ai robotaxis",
    "u": "https://www.stocktitan.net/news/PONY/uber-launches-autonomous-rides-in-7xu3wxrsoi78.html"
-  },
-  {
-   "d": "2026-08-05",
-   "h": "Q2 2026 gross bookings $58.0bn, up 24%; free cash flow $2.8bn; Q3 bookings guided to $58.25-60.25bn",
-   "u": "https://www.stocktitan.net/news/UBER/uber-announces-results-for-second-quarter-nyhc6z8uh8yu.html"
   }
  ],
  "SHOP": [
+  {
+   "d": "2026-11-03",
+   "h": "Q3 revenue $3.74bn, up 32%, and GMV $119bn, up 29%, but GMV growth was the slowest in five quarters and shares fell about 15%",
+   "u": "https://stockstory.org/us/stocks/nasdaq/shop/news/earnings/shopifys-nasdaqshop-q3-2026-earnings-results-revenue-in-line-with-expectations-but-stock-drops-151percent"
+  },
   {
    "d": "2026-08-05",
    "h": "Q2 2026 revenue $3.58bn, up 34%; GMV $115.6bn, up 32%; free cash flow margin 18%; Q3 revenue growth guided to low thirties",
@@ -474,6 +519,11 @@ NEWS = {
  ],
  "NVO": [
   {
+   "d": "2026-11-04",
+   "h": "Q3 sales DKK79.2bn, up 4% at constant currency, with obesity sales up 22% as the Wegovy pill brought in DKK5.4bn; 2026 outlook raised, but US injectable Wegovy fell 13% and list prices are cut about 50% from January",
+   "u": "https://stockanalysis.com/news/novo-nordisk-q3-2026-profit-beats-raises-outlook/"
+  },
+  {
    "d": "2026-09-29",
    "h": "Novo licensed Hengrui's oral GLP-1/GIP candidate HRS-1596 in a deal worth up to $2.6bn",
    "u": "https://www.stocktitan.net/news/NVO/novo-and-hengrui-pharma-enter-exclusive-license-agreement-for-once-c0i2mswchmis.html"
@@ -487,11 +537,6 @@ NEWS = {
    "d": "2026-09-21",
    "h": "CagriSema beat tirzepatide 5 mg in REIMAGINE 5, 12.4% vs 9.1% weight loss at 60 weeks; FDA decision expected Q4 2026",
    "u": "https://www.stocktitan.net/news/NVO/novo-s-cagri-sema-delivers-superior-weight-loss-versus-tirzepatide-luzc9kpilblh.html"
-  },
-  {
-   "d": "2026-09-14",
-   "h": "Novo Nordisk rebranded to operate day to day as 'Novo'; legal entity name unchanged",
-   "u": "https://www.stocktitan.net/news/NVO/novo-nordisk-enters-next-chapter-to-bring-better-health-to-more-pd5b0i246k59.html"
   }
  ],
  "UNH": [
@@ -551,6 +596,11 @@ NEWS = {
   }
  ],
  "AZN": [
+  {
+   "d": "2026-10-30",
+   "h": "Q3 total revenue $16.2bn, up 7%, and core EPS up 19%; oncology grew 17% and full-year guidance was reconfirmed after 12 positive Phase III readouts this year",
+   "u": "https://www.astrazeneca.com/media-centre/press-releases/2026/9m-and-q3-2026-results.html"
+  },
   {
    "d": "2026-09-29",
    "h": "AstraZeneca agreed a $2B preferred equity investment in Summit Therapeutics at $18.36/share (about 12% stake) plus an ivonescimab trial collaboration; completed 5 October.",
@@ -615,6 +665,11 @@ NEWS = {
  ],
  "AMGN": [
   {
+   "d": "2026-11-03",
+   "h": "Q3 revenue $10.4bn, up 8%, with Repatha up 37% and Uplizna nearly tripling, offsetting biosimilar erosion of Prolia (down 45%)",
+   "u": "https://investors.amgen.com/news-releases/news-release-details/amgen-reports-third-quarter-2026-financial-results"
+  },
+  {
    "d": "2026-09-08",
    "h": "Shares fell 10% to $394.38 as Novartis's pelacarsen failure clouded the Lp(a) class, overshadowing a Phase 3 overall-survival win for Imdelltra in small cell lung cancer.",
    "u": "https://247wallst.com/investing/2026/09/08/amgen-falls-10-as-novartis-trial-failure-clouds-a-cholesterol-drug-class-nvs-stock-drops-14/"
@@ -643,6 +698,11 @@ NEWS = {
   }
  ],
  "BRK.B": [
+  {
+   "d": "2026-11-07",
+   "h": "Q3 operating earnings fell 6% to $12.7bn as Geico underwriting profit weakened; buybacks more than doubled to $9.6bn and cash rose to $377bn",
+   "u": "https://stockanalysis.com/news/berkshire-q3-operating-earnings-fall-buybacks/"
+  },
   {
    "d": "2026-08-09",
    "h": "Q2 operating earnings $12.98B vs $11.16B; about $4.5B of buybacks and over $21B of stock purchases, incl. $10B in Alphabet, cut cash to $365.5B; Geico underwriting profit fell 45%.",
@@ -764,6 +824,11 @@ NEWS = {
  ],
  "RY": [
   {
+   "d": "2026-12-03",
+   "h": "Record fiscal 2026 net income of C$23.1bn, up 13%, though Q4 narrowly missed on weaker capital markets; dividend raised 7% and fiscal 2027 guided to high-single-digit earnings growth",
+   "u": "https://www.mpamag.com/ca/mortgage-industry/industry-trends/rbcs-q4-2026-earnings-are-in/599810"
+  },
+  {
    "d": "2026-08-27",
    "h": "Q3 FY2026 net income rose 11% to C$6.02 billion; adjusted EPS C$4.28 beat C$4.07 estimate; wealth management earnings up 32%",
    "u": "https://www.canadianmortgagetrends.com/mortgage-wire/2026/08/27/rbc-posts-record-profit-on-wealth-markets-strength"
@@ -775,6 +840,11 @@ NEWS = {
   }
  ],
  "AAPL": [
+  {
+   "d": "2026-11-02",
+   "h": "Fiscal Q4 revenue $114.5bn, up 12%, with record September-quarter iPhone sales of $57.6bn and all-time-high Services of $31.6bn; fiscal 2026 revenue reached a record $479bn",
+   "u": "https://9to5mac.com/2026/11/02/apple-reports-q4-2026-earnings/"
+  },
   {
    "d": "2026-09-09",
    "h": "Apple launched the iPhone 18 Pro from $1,199 and its first foldable, iPhone Duo, from $1,999; Duo pre-orders 16 October, launch 23 October",
@@ -793,6 +863,11 @@ NEWS = {
  ],
  "WMT": [
   {
+   "d": "2026-11-19",
+   "h": "Q3 revenue $188.8bn, up 5.2%, with US e-commerce up 23%; full-year sales and earnings outlook raised for the second time",
+   "u": "https://www.supermarketnews.com/finance/walmart-raises-full-year-outlook-after-strong-third-quarter-sales-ecommerce-growth"
+  },
+  {
    "d": "2026-08-20",
    "h": "Q2 FY27 revenue $187.9 billion, up 5.9%; adjusted EPS $0.81; US comp sales up 2.6%, advertising up 38%, e-commerce up 23%",
    "u": "https://corporate.walmart.com/content/dam/corporate/documents/newsroom/2026/08/20/walmart-releases-q2-fy27-earnings/q2-fy27-earnings-release.pdf"
@@ -809,6 +884,11 @@ NEWS = {
   }
  ],
  "COST": [
+  {
+   "d": "2026-12-10",
+   "h": "Q1 FY27 net sales $74.4bn, up 12.7%, with US comparable sales up 12.2%; EPS $5.66 included tariff-refund and tax benefits; a $30-a-share special dividend (about $13.3bn) was paid on 4 December",
+   "u": "https://stockanalysis.com/news/costco-q1-fy2027-earnings/"
+  },
   {
    "d": "2026-09-24",
    "h": "Q4 FY26 net sales $93.9 billion, up 11.2%; EPS $6.75 including $0.15 tariff-refund benefit; comps ex gas and FX up 6.7%",
@@ -866,6 +946,11 @@ NEWS = {
  ],
  "MCD": [
   {
+   "d": "2026-11-04",
+   "h": "Q3 global comparable sales up 1.5%, but US comparable sales fell 0.2% on weaker traffic; dividend raised 4% and a national entry-level value programme planned for early 2027",
+   "u": "https://www.nrn.com/quick-service/mcdonald-s-u-s-same-store-sales-decline-on-weak-traffic"
+  },
+  {
    "d": "2026-09-23",
    "h": "McDonald's NEXT strategy targets low-to-mid 50% operating margin and share gains in chicken and beverages by 2030, with $8.5 billion franchisee support through 2036",
    "u": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/NEXT-growth-strategy-advances.html"
@@ -877,6 +962,11 @@ NEWS = {
   }
  ],
  "HD": [
+  {
+   "d": "2026-11-17",
+   "h": "Q3 sales $43.4bn, up 4.9%, comparable sales up 2.2%; CFO Richard McPhail named CEO from 23 November, with Ted Decker staying as chair",
+   "u": "https://www.sec.gov/Archives/edgar/data/0000354950/000035495026000182/exhibit991november2026.htm"
+  },
   {
    "d": "2026-08-18",
    "h": "Q2 FY2026 sales $47.9 billion, up 5.7%; comps up 1.7% (US 1.3%); adjusted EPS $4.92; full-year guidance reaffirmed",
@@ -1172,6 +1262,11 @@ NEWS = {
  ],
  "SIE": [
   {
+   "d": "2026-11-12",
+   "h": "Fiscal 2026 closed with records in orders (up 25% comparable to €108.2bn), profit and free cash flow; digital business revenue grew 16% and the dividend rises to €5.50",
+   "u": "https://press.siemens.com/global/en/node/7496"
+  },
+  {
    "d": "2026-08-06",
    "h": "Record fiscal Q3: orders up 14% to €27.9bn, revenue up 8%, industrial profit €3.5bn; FY2026 adjusted EPS outlook raised to €11.20–11.50",
    "u": "https://finance.yahoo.com/markets/stocks/articles/siemens-aktiengesellschaft-q3-earnings-call-080407637.html"
@@ -1205,6 +1300,11 @@ NEWS = {
   }
  ],
  "TM": [
+  {
+   "d": "2026-11-05",
+   "h": "First-half net profit up 26% to ¥2.24tn as North America returned to profit; full-year operating profit forecast raised to ¥3.9tn from ¥3.4tn and the buyback ceiling lifted to ¥1.3tn",
+   "u": "https://www.credenceresearch.com/news/toyota-raises-operating-income-forecast-north-america-profit-robotics"
+  },
   {
    "d": "2026-09-11",
    "h": "President Kenta Kon set out his aim to boost earning power (Yomiuri via MarketWatch)",
@@ -1291,6 +1391,11 @@ NEWS = {
  ],
  "TCEHY": [
   {
+   "d": "2026-11-18",
+   "h": "Q3 revenue RMB207.3bn, up 8% and below forecasts; cloud up 35%, but capex jumped sixfold to RMB81.4bn and operating profit fell 7%",
+   "u": "https://www.scmp.com/tech/big-tech/article/3374902/tencent-profit-dips-sixfold-increase-ai-infrastructure-spending-sacrifices-margin"
+  },
+  {
    "d": "2026-08-12",
    "h": "Q2 revenue rose 11% to 204.8bn yuan, in line with estimates, but net profit of 56bn yuan, up 0.7%, missed the 61.8bn forecast",
    "u": "https://finance.yahoo.com/markets/stocks/articles/chinas-tencent-posts-11-second-084135153.html"
@@ -1302,6 +1407,11 @@ NEWS = {
   }
  ],
  "BABA": [
+  {
+   "d": "2026-11-19",
+   "h": "September-quarter revenue RMB271.5bn, up 10%; AI cloud revenue grew 53% with external recurring cloud revenue up 67%, but free cash flow was an RMB34.5bn outflow on cloud spending",
+   "u": "https://letsdatascience.com/news/alibaba-ai-cloud-revenue-rises-53-in-september-quarter-3bbc1227"
+  },
   {
    "d": "2026-09-30",
    "h": "Shares were down 26.5% in 2026 by 29 September after five straight quarterly EPS misses",
@@ -1371,6 +1481,11 @@ NEWS = {
  ],
  "PDD": [
   {
+   "d": "2026-11-19",
+   "h": "Q3 revenue flat at RMB108.3bn and below forecasts, but marketing spend fell 17% and operating profit rose about 25%; shares rose about 11%",
+   "u": "https://fool.com/investing/2026/11/19/why-pdd-holdings-stock-jumped-today"
+  },
+  {
    "d": "2026-08-25",
    "h": "Q2 revenue 112.4bn yuan, up 8% but below estimates; non-GAAP net income 28.5bn yuan, down 13% but ahead of consensus; shares rose 3%",
    "u": "https://www.caixinglobal.com/2026-08-25/pdd-shares-rise-after-earnings-beat-despite-slower-growth-at-temu-102477563.html"
@@ -1382,6 +1497,11 @@ NEWS = {
   }
  ],
  "SPCX": [
+  {
+   "d": "2026-12-08",
+   "h": "Merger talks with Tesla ended without agreement on terms (disclosed 7 December), and the final 180-day IPO lock-up expired after the 8 December close; shares sat near the $135 IPO price",
+   "u": "https://247wallst.com/investing/2026/12/09/spacex-stock-rallied-into-its-lockup-expiration-just-like-it-did-in-august/"
+  },
   {
    "d": "2026-09-28",
    "h": "Starship Flight 14, the first orbital Starship flight, carried Starlink V3 satellites and splashed down north of Hawaii after about three hours",
@@ -1396,11 +1516,6 @@ NEWS = {
    "d": "2026-08-07",
    "h": "First major lock-up expiry released 911.5 million shares worth about $101bn; next large unlock due in early December",
    "u": "https://www.advisorperspectives.com/articles/2026/08/05/spacexs-101-billion-unlock-pressure-shares"
-  },
-  {
-   "d": "2026-08-04",
-   "h": "First quarterly report: Q2 revenue up 92% to $7.8bn vs $6.9bn consensus, net loss $541m; shares fell 7% after hours on $18.4bn capex",
-   "u": "https://fortune.com/2026/08/04/spacex-revenue-surges-92-to-7-8-billion-blowing-past-wall-street-expectations-by-nearly-1-billion/"
   }
  ],
  "COIN": [
@@ -1455,6 +1570,11 @@ NEWS = {
   }
  ],
  "ANET": [
+  {
+   "d": "2026-11-03",
+   "h": "Q3 revenue $3.66bn, up 58.5%, its fastest growth since the IPO and well above $3.3bn guidance; Q4 guided to $3.9-4.0bn",
+   "u": "https://www.morningstar.com/news/business-wire/20261103862513/arista-networks-inc-reports-third-quarter-2026-financial-results"
+  },
   {
    "d": "2026-10-02",
    "h": "Shares closed at $207.35, up 1.4% on the day",
@@ -1571,6 +1691,11 @@ NEWS = {
  ],
  "CSCO": [
   {
+   "d": "2026-11-12",
+   "h": "Record fiscal Q1 revenue $18.5bn, up 24%, the fastest growth in over 15 years; fiscal 2027 guidance raised and hyperscaler AI infrastructure revenue now expected at $9bn",
+   "u": "https://finviz.com/news/422085/cisco-reports-first-quarter-earnings"
+  },
+  {
    "d": "2026-08-12",
    "h": "Q4 FY26 revenue $17.3bn, up 18%, adjusted EPS $1.22 vs $1.17 expected; AI infrastructure orders $4bn in the quarter and $9.3bn for FY26.",
    "u": "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FOURTH-QUARTER-AND-FISCAL-YEAR-2026-EARNINGS/default.aspx"
@@ -1588,12 +1713,22 @@ NEWS = {
  ],
  "INTU": [
   {
+   "d": "2026-11-19",
+   "h": "Fiscal Q1 revenue $4.35bn, up 12%, with the QuickBooks online ecosystem up 20%; full-year revenue guidance cut for the second time on Credit Karma and Mailchimp to be sold to Bending Spoons",
+   "u": "https://finviz.com/news/425640/intuit-beats-on-quickbooks-strength-but-a-credit-karma-driven-guidance-cut-defines-the-quarter"
+  },
+  {
    "d": "2026-08-25",
    "h": "Q4 FY26 revenue up 14% to $4.4bn and FY26 revenue up 14% to $21.4bn; FY27 guided to 9–10% revenue growth, with TurboTax at 2–3% and Mailchimp at -1% to 0%.",
    "u": "https://www.sec.gov/Archives/edgar/data/0000896878/000089687826000029/fy26q4earningspressrelease.htm"
   }
  ],
  "PANW": [
+  {
+   "d": "2026-11-18",
+   "h": "Fiscal Q1 revenue $3.44bn, up 39%, and next-generation security ARR up 66% to $9.73bn; full-year guidance raised and Applied Compute acquisition announced",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex991q127earningsrelease.htm"
+  },
   {
    "d": "2026-09-02",
    "h": "Shares fell about 8% to $332.30 as next-generation security ARR of $9.1bn missed expectations and fiscal 2027 ARR growth was guided to 22–23%.",
@@ -1630,6 +1765,11 @@ NEWS = {
   }
  ],
  "PFE": [
+  {
+   "d": "2026-11-03",
+   "h": "Q3 revenue $16.6bn, flat operationally but up 7% excluding Covid products; 2026 revenue guidance raised to $62-64bn and Cecile Guegan appointed CFO",
+   "u": "https://finviz.com/news/414019/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance"
+  },
   {
    "d": "2026-08-04",
    "h": "Q2 revenue $15.03bn, up 3%, and adjusted EPS $0.77 beat estimates; GAAP loss on $4.3bn impairments; 2026 revenue guidance raised to $60.5–62.5bn.",
@@ -1923,6 +2063,11 @@ NEWS = {
   }
  ],
  "TJX": [
+  {
+   "d": "2026-11-18",
+   "h": "Q3 sales $16.0bn, up 6%, with comparable sales up 4% and all key metrics above plan; Q4 comparable growth guided to 2-3%",
+   "u": "https://www.earningswhispers.com/article/TJX/2611187150"
+  },
   {
    "d": "2026-08-21",
    "h": "Marmaxx comparable sales rose only 1%, which CEO Ernie Herrman blamed on self-inflicted merchandising errors",
@@ -2252,6 +2397,11 @@ NEWS = {
  ],
  "DIS": [
   {
+   "d": "2026-11-17",
+   "h": "Fiscal Q4 revenue $25.95bn, up 16% with an extra week; record Experiences profit, dividend raised 33% to $2 and about $3bn of cost savings targeted by fiscal 2029",
+   "u": "https://www.wsls.com/business/2026/11/17/disney-theme-parks-and-streaming-services-thrive-as-new-ceo-seeks-3-billion-in-cost-savings/"
+  },
+  {
    "d": "2026-09-18",
    "h": "Disney named Character.AI CEO Karandeep Anand to a new chief technology officer role reporting to CEO Josh D'Amaro",
    "u": "https://www.stocktitan.net/news/DIS/the-walt-disney-company-names-karandeep-anand-to-newly-created-role-71c78s3nmzgh.html"
@@ -2396,6 +2546,11 @@ NEWS = {
   }
  ],
  "APP": [
+  {
+   "d": "2026-11-04",
+   "h": "Q3 revenue $2.18bn, up 55%, about $100m above the top of guidance on new ad models; shares jumped more than 20% after hours on a strong Q4 guide",
+   "u": "https://stockanalysis.com/news/applovin-q3-2026-earnings/"
+  },
   {
    "d": "2026-08-05",
    "h": "Q2 2026 revenue $1.924 bn, up 53%; adjusted EBITDA $1.614 bn at an 84% margin; Q3 revenue guided to $2.055-2.085 bn.",
@@ -3722,6 +3877,20 @@ NEWS = {
    "d": "2026-10-29",
    "h": "Q3 revenue up 29% and EPS up 54%; guidance raised and the buyback authorisation boosted by $5bn",
    "u": "https://www.indexbox.io/blog/howmet-aerospace-q3-2026-revenue-jumps-29-to-270-billion/"
+  }
+ ],
+ "SONY": [
+  {
+   "d": "2026-11-05",
+   "h": "Record first-half results; full-year forecasts raised to records of ¥13tn sales, ¥1.87tn operating profit and ¥1.33tn net profit on games, film and music",
+   "u": "https://www.nippon.com/en/articles/-/56959"
+  }
+ ],
+ "2222": [
+  {
+   "d": "2026-11-03",
+   "h": "Q3 adjusted net income $31.2bn, up 9%, as downstream earnings more than tripled on refining margins; base dividend of $21.9bn declared",
+   "u": "https://www.aramco.com/en/news-media/news/2026/Aramco-announces-third-quarter-2026-results"
   }
  ]
 }

@@ -168,8 +168,8 @@ EXPANSION4 = [
       ["Console cycles are lumpy and hardware margins are thin.",
        "Rising memory and component costs squeeze hardware profits.",
        "Film and television earnings are volatile."],
-      "Increasingly valued as an entertainment and intellectual property company rather than an electronics maker.",
-      "Quarterly results, PlayStation network revenue, sensor demand from smartphone makers, music streaming growth, buybacks.",
+      "Increasingly valued as an entertainment and intellectual property company rather than an electronics maker. Record first-half results, reported on 5 November 2026, led Sony to raise its full-year forecasts to records of ¥13tn of sales, ¥1.87tn of operating profit and ¥1.33tn of net profit, driven by games, film and music, even after earthquake repair costs.",
+      "PlayStation network revenue and third-party software sales, film slate including Spider-Man: Brand New Day, sensor demand from smartphone makers, music streaming growth, buybacks.",
       (4, 3, 4, 4)),
 
     C("TCOM", "Trip.com Group Limited", "global", "Shanghai, China", 1999,

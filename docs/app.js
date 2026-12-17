@@ -52,6 +52,7 @@ function renderRoute(opts) {
   else if (route === 'track-record') { html = viewTrackRecord(); navKey = 'track-record'; }
   else if (route === 'privacy' && typeof viewPrivacy === 'function') { html = viewPrivacy(); navKey = 'privacy'; }
   else if (route === 'earnings' && typeof viewEarnings === 'function') { html = viewEarnings(); navKey = 'earnings'; }
+  else if (route === 'expectations' && typeof viewExpectations === 'function') { html = viewExpectations(); navKey = 'expectations'; }
   else if (route === 'terminal' && typeof viewTerminal === 'function') { html = viewTerminal(); navKey = 'terminal'; }
   else { html = view404(); }
 
@@ -79,6 +80,7 @@ function renderRoute(opts) {
   mountHomeIdeas(APP);
   mountHeroFind(APP);
   if (typeof mountMap === 'function') mountMap(APP);
+  if (typeof mountExpectations === 'function') mountExpectations(APP);
   if (typeof mountPlay === 'function') mountPlay(APP);
   if (typeof mountCompare === 'function') mountCompare(APP);
   if (typeof mountTerminal === 'function') mountTerminal(APP);
@@ -459,9 +461,14 @@ document.addEventListener('click', (e) => {
   }
   const scrTog = e.target.closest('[data-screen-toggle]');
   if (scrTog) {
-    SCREEN.netCashOnly = !SCREEN.netCashOnly;
+    SCREEN[scrTog.dataset.screenToggle] = !SCREEN[scrTog.dataset.screenToggle];
     scrTog.classList.toggle('active');
     refreshScreener();
+    return;
+  }
+  if (e.target.closest('[data-screen-more]')) {
+    SCREEN.limit += 100;
+    refreshScreener(true);
     return;
   }
   const scrSort = e.target.closest('[data-screen-sort]');
@@ -475,7 +482,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-screen-reset]')) {
     SCREEN.sectors.clear(); SCREEN.ratings.clear();
     SCREEN.upsideMin = SCREEN.mcapMin = SCREEN.evsMax = SCREEN.fcfyMin = null;
-    SCREEN.netCashOnly = false;
+    SCREEN.netCashOnly = SCREEN.hideLow = false;
     renderRoute();
     return;
   }
@@ -563,7 +570,8 @@ function updateCanonical(navKey, arg) {
 }
 
 /* ---------------------------------- screener helpers -------------------- */
-function refreshScreener() {
+function refreshScreener(keepLimit) {
+  if (!keepLimit) SCREEN.limit = 100;   // a new filter or sort starts from the top
   const wrap = document.getElementById('screen-results');
   if (wrap) wrap.innerHTML = screenerTableHTML();
   const count = document.getElementById('screen-count');

@@ -194,7 +194,10 @@ function mountMarkets(root) {
 
 const IDEA_TABS = [['up', 'Most upside'], ['down', 'Most downside'], ['big', 'Largest companies']];
 function ideaRows(kind) {
-  const all = FF_DATA.companies.filter(c => kind === 'big' || c.fv > 0);
+  // Fair values we have little confidence in stay on their own pages, and out
+  // of the lists that say "look at this one first".
+  const sure = c => typeof trustOf !== 'function' || trustOf(c).conf.level !== 'Low';
+  const all = FF_DATA.companies.filter(c => kind === 'big' || (c.fv > 0 && sure(c)));
   const list = kind === 'up' ? [...all].sort((a, b) => b.upside - a.upside)
     : kind === 'down' ? [...all].sort((a, b) => a.upside - b.upside)
     : [...all].sort((a, b) => b.mcap - a.mcap);
@@ -202,7 +205,7 @@ function ideaRows(kind) {
     <tr data-route="company" data-ticker="${c.t}">
       <td class="idx hide-sm">${i + 1}</td>
       <td class="tk">${c.t}</td>
-      <td>${c.n}<div class="row-name">${fmtSector(c.sec)}</div></td>
+      <td title="${escapeHtml(c.n)}">${escapeHtml(shortName(c))}<div class="row-name">${fmtSector(c.sec)}</div></td>
       <td class="num hide-sm">${FMT.usd(c.price)}</td>
       <td class="num hide-sm" style="color:var(--gold-soft)">${fvStr(c.fv)}</td>
       ${upCellHTML(c)}
@@ -299,6 +302,8 @@ function viewHome() {
 
   ${typeof homeMapHTML === 'function' ? homeMapHTML() : ''}
 
+  ${typeof homeExpectHTML === 'function' ? homeExpectHTML() : ''}
+
   ${typeof homePlayHTML === 'function' ? homePlayHTML() : ''}
 
   <section class="home-band">
@@ -330,6 +335,7 @@ function viewHome() {
             <tbody>${ideaRows(tab)}</tbody>
           </table>
         </div>
+        ${typeof trustOf === 'function' ? `<p class="ideas-note">${all.filter(c => trustOf(c).conf.level === 'Low').length} low-confidence fair values are left out of the upside and downside lists. Each company page explains its own.</p>` : ''}
       </div>
     </div>
   </section>
@@ -374,7 +380,7 @@ function heroFindRow(c) {
   return `
     <a class="hfind-row" href="#/company/${encodeURIComponent(c.t)}">
       <span class="tk">${escapeHtml(c.t)}</span>
-      <span class="nm">${escapeHtml(c.n)}</span>
+      <span class="nm">${escapeHtml(shortName(c))}</span>
       <span class="up ${c.fv > 0 ? upClass(c.upside) : ''}" data-num="hf-${c.t}" data-val="${c.upside}" data-fmt="pct">${c.fv > 0 ? FMT.pct(c.upside) : 'N/M'}</span>
       <span class="dot" style="background:${ratingColor(c.rating)}" title="${c.rating}"></span>
     </a>`;
@@ -431,7 +437,7 @@ function heroFeaturedBody(c) {
     <div class="hf-head">
       <div class="hf-id">
         <span class="hf-t">${escapeHtml(c.t)}</span>
-        <span class="hf-n">${escapeHtml(c.n)}</span>
+        <span class="hf-n">${escapeHtml(shortName(c))}</span>
       </div>
       <div class="hf-nums">
         <span class="rating-pill ${ratingClass(c.rating)}">${c.rating}</span>
@@ -439,7 +445,7 @@ function heroFeaturedBody(c) {
       </div>
     </div>
     ${priceChartSVG(c.t, c.fv, c.price)}
-    <a class="hf-open" href="#/company/${encodeURIComponent(c.t)}">Read the full ${escapeHtml(c.n.split(/[ ,]/)[0])} valuation</a>`;
+    <a class="hf-open" href="#/company/${encodeURIComponent(c.t)}">Read the full ${escapeHtml(shortName(c))} valuation</a>`;
 }
 
 function heroFeaturedHTML() {
@@ -554,7 +560,7 @@ function sectorTableHTML(key) {
   const body = rows.map(c => `
     <tr data-route="company" data-ticker="${c.t}">
       <td class="tk">${c.t}</td>
-      <td>${c.n}</td>
+      <td title="${escapeHtml(c.n)}">${escapeHtml(shortName(c))}</td>
       <td class="num">${FMT.usd(c.price)}</td>
       <td class="num" style="color:var(--gold-soft)">${fvStr(c.fv)}</td>
       ${upCellHTML(c)}
@@ -680,6 +686,7 @@ function pmHTML(c, k, verb) {
 function panelOverview(c) {
   return `
   <div style="margin-bottom:32px">${priceChartSVG(c.t, c.fv, c.price)}</div>
+  ${typeof trustPanelHTML === 'function' ? trustPanelHTML(c) : ''}
   <div class="two-col">
     <div class="prose">
       <h4>Company Overview</h4>
@@ -743,7 +750,7 @@ function panelModel(c) {
         <div class="score-row" style="grid-template-columns:1fr auto;"><span class="label">Yr-5 FCF margin target</span><span class="n" style="font-size:14px;color:var(--text)">${FMT.pctPlain(c.m1)}</span></div>
         <div class="score-row" style="grid-template-columns:1fr auto;"><span class="label">Implied Year-5 revenue</span><span class="n" style="font-size:14px;color:var(--text)">${FMT.usdB(c.rev5)}</span></div>
       </div>
-      <p style="font-size:12px;color:var(--text-dim);">The discount rate approximates ${c.n}'s weighted average cost of capital — higher for smaller, riskier, or more cyclical businesses, lower for stable cash generators. It is the single most sensitive input in any DCF; see the sensitivity grid on the DCF tab.</p>
+      <p style="font-size:12px;color:var(--text-dim);">The discount rate approximates ${shortName(c)}'s weighted average cost of capital — higher for smaller, riskier, or more cyclical businesses, lower for stable cash generators. It is the single most sensitive input in any DCF; see the sensitivity grid on the DCF tab.</p>
     </div>
   </div>`;
 }
@@ -830,7 +837,7 @@ function ermChecks(c) {
   const spread = r.roe1 - e.ke;
   out.push(spread >= 0
     ? { ok: true, k: 'Return vs cost of equity', v: `+${(spread * 100).toFixed(1)} pts`,
-        t: `The model has ${c.n.split(' ')[0]} earning ${FMT.pctPlain(r.roe1)} on equity from year 5, above the ${FMT.pctPlain(e.ke)} shareholders require, so it is worth more than its book value.` }
+        t: `The model has ${shortName(c)} earning ${FMT.pctPlain(r.roe1)} on equity from year 5, above the ${FMT.pctPlain(e.ke)} shareholders require, so it is worth more than its book value.` }
     : { ok: false, k: 'Return vs cost of equity', v: `−${(Math.abs(spread) * 100).toFixed(1)} pts`,
         t: `A ${FMT.pctPlain(r.roe1)} return on equity is below the ${FMT.pctPlain(e.ke)} shareholders require, so each year destroys a little value and the shares are worth less than book value.` });
   const fromBook = e.equity > 0 ? e.bv / e.equity : 0;
@@ -1280,6 +1287,8 @@ function viewMethodology() {
     ['What is WACC?', 'The Weighted Average Cost of Capital: roughly, the return a company needs to generate to satisfy both its lenders and its shareholders. It\'s the discount rate we use to bring future cash flow back to today\'s value. Riskier or smaller companies get a higher WACC; stable, large companies get a lower one.'],
     ['Why does the "terminal value" matter so much?', 'For most companies here, more than 70% of the calculated value comes from the terminal value — the estimate of everything that happens after year 10. That is completely normal in a DCF, but it also means the model rests heavily on a single assumption (the terminal growth rate), which is exactly why we show a sensitivity grid on every company page.'],
     ['Why do banks and payment networks get modeled differently?', 'A standard free cash flow DCF assumes debt is financing. For a bank, deposits and lending are the actual business, so a conventional DCF breaks. So banks and insurers are valued with an excess-return model instead: book value plus the present value of every future year\'s return on equity above what shareholders require. A bank earning exactly its cost of equity is worth its book value. Payment networks, exchanges and asset managers are ordinary businesses and get the normal DCF.'],
+    ['What do High, Medium and Low confidence mean?', 'Every fair value starts with 100 points and loses some for each warning sign: our two models disagreeing, a result very far from the market price, a wide gap between the bear and bull cases, thin or negative cash margins, very fast growth, or no live price. High is 85 or more, Medium 60 to 84, Low below 60. Low-confidence values still appear on the company page, with the reasons, but are left out of the upside and downside lists on the homepage. Confidence never changes a rating.'],
+    ['What growth does a share price imply?', 'The same model, run backwards. We keep our margin, discount rate and terminal growth, then find the revenue growth that makes the fair value equal today\'s price. If the price needs 24% a year and we forecast 11%, the market is far more optimistic than we are. For banks and insurers we solve for return on equity instead. The <a href="#/expectations">Expectations page</a> shows it for the whole library.'],
     ['Are the ratings real investment advice?', 'No. FreeFlow Finance is an educational project built by a high school student. The ratings are generated mechanically from one model\'s output, not from proprietary research, management access, or professional judgment a licensed analyst would apply. Treat every page here as a way to learn how valuation works, not as a signal to trade on.'],
     ['Where does the company and market data come from?', 'Company financials, share counts, and prices are sourced from public filings and financial data providers as of the date noted on the homepage; figures for early-stage or recently listed companies (like the frontier sector) can be especially rough given limited history. Every projection beyond that is our own assumption, built the same way for every company.'],
     ['How carefully is the company information checked?', 'Share prices update automatically. The written material — leadership, history, segments, analyst views — is checked by hand, and priority goes to the claims most likely to be wrong or most damaging if they were: named analysts with specific price targets, recent corporate events, and current CEOs, since leadership changes and a written profile can quietly go stale. That is triage, not a guarantee. If you spot something out of date, it probably is, and I would rather hear about it than not.'],
@@ -1396,6 +1405,7 @@ function view404() {
    computes. Everything is client-side over FF_DATA — no server, no lag. */
 
 const SCREEN = {
+  limit: 100,          // rows drawn; "Show more" adds another hundred
   sectors: new Set(),
   ratings: new Set(),
   upsideMin: null,
@@ -1403,6 +1413,7 @@ const SCREEN = {
   evsMax: null,
   fcfyMin: null,
   netCashOnly: false,
+  hideLow: false,
   sort: { col: 'upside', dir: -1 },
 };
 
@@ -1414,6 +1425,7 @@ function screenerMatches(c) {
   if (SCREEN.evsMax !== null && c.ev_sales > SCREEN.evsMax) return false;
   if (SCREEN.fcfyMin !== null && c.fcf_yield * 100 < SCREEN.fcfyMin) return false;
   if (SCREEN.netCashOnly && c.netdebt >= 0) return false;
+  if (SCREEN.hideLow && typeof trustOf === 'function' && trustOf(c).conf.level === 'Low') return false;
   return true;
 }
 
@@ -1448,10 +1460,10 @@ function screenerTableHTML() {
   const head = cols.map(([k, label, cls]) =>
     `<th class="${cls} ${SCREEN.sort.col === k ? 'sorted' : ''}" data-screen-sort="${k}">${label} ${SCREEN.sort.col === k ? (SCREEN.sort.dir === 1 ? '↑' : '↓') : ''}</th>`
   ).join('');
-  const body = rows.map(c => `
+  const body = rows.slice(0, SCREEN.limit).map(c => `
     <tr data-route="company" data-ticker="${c.t}">
       <td class="tk">${c.t}</td>
-      <td>${c.n}</td>
+      <td title="${escapeHtml(c.n)}">${escapeHtml(shortName(c))}</td>
       <td class="sec-cell">${SHORT_SECTOR[c.sec] || fmtSector(c.sec)}</td>
       <td class="num">${FMT.usd(c.price)}</td>
       <td class="num" style="color:var(--gold-soft)">${fvStr(c.fv)}</td>
@@ -1461,7 +1473,9 @@ function screenerTableHTML() {
       <td class="num">${FMT.pctPlain(c.fcf_yield)}</td>
       <td class="num">${c.rule40.toFixed(0)}</td>
     </tr>`).join('');
-  return `<div class="table-wrap"><table class="ff-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  const more = rows.length > SCREEN.limit
+    ? `<div style="text-align:center;margin-top:18px;"><button type="button" class="btn btn-ghost" data-screen-more>Show ${Math.min(100, rows.length - SCREEN.limit)} more <span style="opacity:.6">· ${SCREEN.limit} of ${rows.length} shown</span></button></div>` : '';
+  return `<div class="table-wrap"><table class="ff-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${more}`;
 }
 
 function viewScreener() {
@@ -1501,6 +1515,7 @@ function viewScreener() {
         </div>
         <div style="display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap;">
           <span class="filter-pill ${SCREEN.netCashOnly ? 'active' : ''}" data-screen-toggle="netCashOnly">Net cash only</span>
+          <span class="filter-pill ${SCREEN.hideLow ? 'active' : ''}" data-screen-toggle="hideLow">Hide low confidence</span>
           <button class="btn btn-ghost" data-screen-reset style="padding:8px 16px;font-size:12.5px;">Reset all filters</button>
           <span id="screen-count" style="font-size:12.5px;color:var(--text-dim);margin-left:auto;font-family:var(--font-mono);"></span>
         </div>
@@ -1676,7 +1691,7 @@ function pfRowHTML(p, total) {
   return `
   <li class="pf-row${editing ? ' editing' : ''}" style="--w:${(w * 100).toFixed(2)}%">
     <a class="pf-id" href="#/company/${encodeURIComponent(c.t)}">
-      <span class="pf-tk">${c.t}</span><span class="pf-nm">${c.n}</span>
+      <span class="pf-tk">${c.t}</span><span class="pf-nm">${escapeHtml(shortName(c))}</span>
     </a>
     <div class="pf-val"><b>${pfMoney(v)}</b><span>${(w * 100).toFixed(0)}% of portfolio</span></div>
     <div class="pf-gain ${g >= 0 ? 'up' : 'down'}"><b>${pfSigned(g)}</b><span>${FMT.pct(gp)}</span></div>

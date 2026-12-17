@@ -221,7 +221,7 @@ function playResultHTML(run) {
   const rows = run.picks.map((t, i) => {
     const c = byT(t), d = dcfOf(c), truth = playTruth(c);
     return `<a class="pl-row" href="#/company/${encodeURIComponent(t)}">
-      <i class="${run.marks[i] ? 'ok' : 'no'}">${run.marks[i] ? '✓' : '✕'}</i><b>${escapeHtml(t)}</b><span class="nm">${escapeHtml(c.n)}</span>
+      <i class="${run.marks[i] ? 'ok' : 'no'}">${run.marks[i] ? '✓' : '✕'}</i><b>${escapeHtml(t)}</b><span class="nm">${escapeHtml(shortName(c))}</span>
       <span class="${truth === 'under' ? 'upside-pos' : 'upside-neg'}">${truth === 'under' ? 'undervalued' : 'overvalued'} by ${(Math.abs(d.upside) * 100).toFixed(0)}%</span></a>`;
   }).join('');
   return `

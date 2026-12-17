@@ -165,8 +165,8 @@ EXPANSION2 = [
       ["Heavily dependent on mobile gaming advertising budgets, which are discretionary.",
        "Short-seller reports have questioned attribution methodology and data practices.",
        "The stock has re-rated enormously, so expectations embedded in the price are demanding."],
-      "One of the most polarising names in software. Second-quarter 2026 revenue rose 53% to $1.92 billion at an 84% adjusted EBITDA margin, but it fell slightly short of estimates and third-quarter guidance trailed projections, sending the shares down as much as 21%.",
-      "Advertising revenue growth, e-commerce advertiser adoption, third-quarter 2026 results against the $2.055-2.085 billion revenue guide, response to short-seller claims.",
+      "One of the most polarising names in software. After a disappointing June quarter, third-quarter revenue, reported on 4 November 2026, rose 55% to $2.18bn, about $100m above the top of guidance, at an 84% adjusted EBITDA margin, as new ad models lifted mobile gaming, and the shares jumped more than 20%. The debate is how far the model can extend into e-commerce advertisers and how durable such margins are.",
+      "Q4 2026 results against the $2.365-2.395bn revenue guide, e-commerce advertiser adoption, next-generation model rollout, response to short-seller claims.",
       (4, 5, 4, 3)),
 
     C("FTNT", "Fortinet, Inc.", "software", "Sunnyvale, California, USA", 2000,

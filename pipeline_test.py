@@ -377,7 +377,7 @@ check("every company has 3 thesis points and 3 risks",
 items = [(c["t"], n) for c in cos for n in c.get("news", [])]
 check("most companies carry recent developments", sum(1 for c in cos if c.get("news")) > 180)
 check("every news item is dated inside the review window",
-      all(_re.match(r"2026-(0[89]|10)-\d\d$", n["d"]) for _, n in items))
+      all(_re.match(r"2026-(0[89]|1[0-2])-\d\d$", n["d"]) for _, n in items))
 check("every news item links to an https source",
       all(n["u"].startswith("https://") for _, n in items))
 check("at most four news items a company", all(len(c.get("news", [])) <= 4 for c in cos))

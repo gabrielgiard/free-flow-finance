@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | FreeFlow Finance</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .nf{max-width:760px;margin:0 auto;padding:72px 20px 80px}
+  .nf h1{font-family:var(--font-display);font-size:40px;margin-bottom:10px}
+  .nf p{color:var(--text-muted);line-height:1.7}
+  .nf h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:34px 0 12px}
+  .nf-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .nf-chip{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--text);text-decoration:none;background:var(--surface)}
+  .nf-chip:hover{border-color:var(--violet-400)}
+  .nf-chip b{font-family:var(--font-mono);color:var(--lilac);margin-right:4px}
+</style>
+</head>
+<body>
+
+<header class="site-header"><div class="header-row">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" style="width:34px;height:34px">
+      <rect width="32" height="32" rx="9" fill="#241546"/>
+      <path d="M5 20c4-6 8 6 12 0s7-6 10 0" stroke="#b9a3f5" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M5 24c4-5 8 5 12 0s7-5 10 0" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+    </svg>
+    <span><span class="brand-name">FreeFlow Finance</span>
+    <span class="brand-sub">Equity Research Library</span></span>
+  </a>
+  <nav class="main-nav">
+    <a href="/">Home</a>
+    <a href="/#/screener">Screener</a>
+    <a href="/#/methodology">Methodology</a>
+    <a href="/#/about">About</a>
+  </nav>
+</div></header>
+<main class="nf">
+  <h1>Page not found</h1>
+  <p id="nf-why">This address doesn't match any page on FreeFlow Finance.</p>
+  <p><a class="btn btn-violet" href="/">Go to the homepage</a> &nbsp; <a class="btn" href="/#/screener">Search all 600 companies</a></p>
+  <h2>Largest companies</h2>
+  <div class="nf-chips"><a class='nf-chip' href='/company/AAPL/'><b>AAPL</b> Apple Inc.</a><a class='nf-chip' href='/company/GOOGL/'><b>GOOGL</b> Alphabet Inc.</a><a class='nf-chip' href='/company/MSFT/'><b>MSFT</b> Microsoft Corporation</a><a class='nf-chip' href='/company/NVDA/'><b>NVDA</b> NVIDIA Corporation</a><a class='nf-chip' href='/company/AMZN/'><b>AMZN</b> Amazon.com, Inc.</a><a class='nf-chip' href='/company/SPCX/'><b>SPCX</b> SpaceX (Space Exploration Technologies)</a><a class='nf-chip' href='/company/META/'><b>META</b> Meta Platforms, Inc.</a><a class='nf-chip' href='/company/TSM/'><b>TSM</b> Taiwan Semiconductor Manufacturing</a><a class='nf-chip' href='/company/AVGO/'><b>AVGO</b> Broadcom Inc.</a><a class='nf-chip' href='/company/2222/'><b>2222</b> Saudi Arabian Oil Company (Saudi Aramco)</a><a class='nf-chip' href='/company/TSLA/'><b>TSLA</b> Tesla, Inc.</a><a class='nf-chip' href='/company/LLY/'><b>LLY</b> Eli Lilly and Company</a></div>
+  <h2>Sectors</h2>
+  <div class="nf-chips"><a class='nf-chip' href='/sector/semis/'>Semiconductors &amp; AI Hardware</a><a class='nf-chip' href='/sector/software/'>Software &amp; Internet</a><a class='nf-chip' href='/sector/health/'>Healthcare &amp; Pharmaceuticals</a><a class='nf-chip' href='/sector/financials/'>Financials</a><a class='nf-chip' href='/sector/consumer/'>Consumer, Retail &amp; Luxury</a><a class='nf-chip' href='/sector/energy/'>Energy &amp; Materials</a><a class='nf-chip' href='/sector/industrials/'>Industrials &amp; Defence</a><a class='nf-chip' href='/sector/autos/'>Autos &amp; Mobility</a><a class='nf-chip' href='/sector/global/'>Global &amp; Emerging Markets</a><a class='nf-chip' href='/sector/telecom/'>Telecom &amp; Media</a><a class='nf-chip' href='/sector/frontier/'>Frontier &amp; High-Momentum</a></div>
+</main>
+<script>
+  // A company that isn't (or is no longer) in the library: say so by name.
+  var m = location.pathname.match(/^\/company\/([^/]+)/);
+  if (m) document.getElementById('nf-why').textContent =
+    decodeURIComponent(m[1]).toUpperCase() + " isn't in the FreeFlow library. It may have been removed, or the ticker may be spelled differently.";
+</script>
+</body></html>

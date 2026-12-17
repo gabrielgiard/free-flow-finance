@@ -875,13 +875,13 @@ const ICN = {
 
 /* The name people actually say: "Eli Lilly", not "Eli Lilly and Company";
    "Inditex", not "Industria de Diseño Textil, S.A. (Inditex)". */
-const SHORT_NAMES = { MC: 'LVMH', BBVA: 'BBVA', 'MAERSK-B': 'Maersk', BK: 'BNY', ERIC: 'Ericsson', LISP: 'Lindt', 'HM-B': 'H&M', '1398': 'ICBC', '0700': 'Tencent', '9988': 'Alibaba', '3690': 'Meituan' };
+const SHORT_NAMES = { IBM: 'IBM', CFR: 'Richemont', SGO: 'Saint-Gobain', 'AD.AS': 'Ahold Delhaize', BESI: 'BE Semiconductor', CHKP: 'Check Point', TTWO: 'Take-Two', MMC: 'Marsh McLennan', TEVA: 'Teva', GEHC: 'GE HealthCare', TSM: 'TSMC', '2317': 'Foxconn', ML: 'Michelin', MC: 'LVMH', BBVA: 'BBVA', 'MAERSK-B': 'Maersk', BK: 'BNY', ERIC: 'Ericsson', LISP: 'Lindt', 'HM-B': 'H&M', '1398': 'ICBC', '0700': 'Tencent', '9988': 'Alibaba', '3690': 'Meituan' };
 function shortName(c) {
   if (SHORT_NAMES[c.t]) return SHORT_NAMES[c.t];
   const full = c.n;
   const alias = (full.match(/\(([^)]+)\)/) || [])[1];
   let n = full.replace(/\s*\([^)]*\)/g, '').replace(/^The /, '');
-  n = n.split(/,| and Company\b| Inc\b| Incorporated\b| Corp\b| Corporation\b| plc\b| PLC\b| Ltd\b| Limited\b| Co\b| Company\b| Holdings?\b| Group\b| N\.V\.| S\.A\.| S\.p\.A\.| SE\b| AG\b| AB\b| ASA\b| A\/S\b| Oyj\b| Abp\b| SA\b| NV\b| p\.l\.c\.| L\.P\./)[0].trim().replace(/\s*(&|and)$/, '');
+  n = n.split(/,| and Company\b| Inc\b| inc\.| Inc\.| Incorporated\b| Corp\b| Corporation\b| plc\b| PLC\b| Ltd\b| Limited\b| Co\b| Company\b| Holdings?\b| Group\b| N\.V\.| S\.A\.| S\.p\.A\.| SE\b| AG\b| AB\b| ASA\b| A\/S\b| Oyj\b| Abp\b| SA\b| NV\b| p\.l\.c\.| L\.P\./)[0].trim().replace(/\s*(&|and)$/, '');
   const words = n.split(/\s+/).length;
   // A long legal name with a familiar short form in brackets: use the short form.
   if (alias && words > 2 && alias.split(/\s+/).length <= 3 && !/^(formerly|ADR|ADS|Group|Holdings?|Company|Limited)$/i.test(alias)) return alias;
