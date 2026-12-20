@@ -1,0 +1,601 @@
+﻿ticker,name,sector,headquarters,price_usd,price_date,fair_value_usd,fair_value_bear_usd,fair_value_bull_usd,upside,rating,peer_value_usd,model,market_cap_bn,net_debt_bn,revenue_bn,fcf_margin,fcf_margin_year5,growth_5y,discount_rate,terminal_growth
+NVDA,NVIDIA Corporation,Semiconductors & AI Hardware,"Santa Clara, California, USA",141.22,2026-12-18,206.36,150.57,281.19,0.4613,Strong Buy,290.9,dcf,3403.4,-50.0,360.52,0.45,0.37,0.2059,0.0985,0.03
+TSM,Taiwan Semiconductor Manufacturing,Semiconductors & AI Hardware,"Hsinchu, Taiwan",355.06,2026-12-18,282.29,206.0,385.07,-0.2049,Reduce,384.06,dcf,1841.5,-55.0,145.0,0.3,0.27,0.2222,0.1015,0.028
+AVGO,Broadcom Inc.,Semiconductors & AI Hardware,"Palo Alto, California, USA",391.05,2026-12-18,237.13,167.7,331.16,-0.3936,Sell,369.27,dcf,1866.7,55.0,104.17,0.44,0.3633,0.1589,0.0965,0.03
+AMD,Advanced Micro Devices,Semiconductors & AI Hardware,"Santa Clara, California, USA",512.84,2026-12-18,205.13,145.72,285.61,-0.6,Sell,282.82,dcf,837.2,-3.0,44.66,0.2,0.2033,0.2491,0.1085,0.03
+MU,Micron Technology,Semiconductors & AI Hardware,"Boise, Idaho, USA",806.37,2026-12-18,544.11,415.71,713.77,-0.3252,Sell,1442.81,dcf,912.3,-33.19,131.38,0.34,0.2967,0.0617,0.1185,0.025
+INTC,Intel Corporation,Semiconductors & AI Hardware,"Santa Clara, California, USA",58.8,2026-12-18,,,5.98,,Sell,5.13,dcf,312.5,28.29,59.98,0.02,0.027,0.1055,0.1185,0.028
+ASML,ASML Holding N.V.,Semiconductors & AI Hardware,"Veldhoven, Netherlands",1434.43,2026-12-18,654.18,465.8,915.49,-0.5439,Sell,1258.08,dcf,556.7,-8.0,38.0706,0.3,0.27,0.0943,0.0935,0.028
+AMAT,Applied Materials,Semiconductors & AI Hardware,"Santa Clara, California, USA",328.26,2026-12-18,294.04,210.27,408.11,-0.1043,Hold,563.44,dcf,260.5,-2.0,34.26,0.27,0.25,0.1514,0.1015,0.028
+LRCX,Lam Research,Semiconductors & AI Hardware,"Fremont, California, USA",197.18,2026-12-18,164.82,119.34,225.6,-0.1641,Reduce,328.01,dcf,246.3,1.0,25.99,0.28,0.2567,0.2089,0.1085,0.028
+ARM,Arm Holdings plc,Semiconductors & AI Hardware,"Cambridge, United Kingdom",195.25,2026-12-18,39.48,29.3,53.18,-0.7978,Sell,72.56,dcf,208.5,-3.0,5.41,0.3,0.27,0.1631,0.1085,0.032
+TXN,Texas Instruments,Semiconductors & AI Hardware,"Dallas, Texas, USA",299.9,2026-12-18,149.82,100.8,218.46,-0.5004,Sell,213.51,dcf,274.0,8.0,20.6,0.24,0.23,0.1458,0.0915,0.028
+QCOM,Qualcomm Incorporated,Semiconductors & AI Hardware,"San Diego, California, USA",168.85,2026-12-18,142.59,104.21,195.45,-0.1555,Reduce,397.97,dcf,177.3,-6.0,42.2,0.29,0.2633,-0.0033,0.0985,0.025
+KLAC,KLA Corporation,Semiconductors & AI Hardware,"Milpitas, California, USA",152.82,2026-12-18,77.61,55.02,108.41,-0.4922,Sell,161.26,dcf,199.1,2.0,14.42,0.32,0.2833,0.1239,0.0985,0.028
+MSFT,Microsoft Corporation,Software & Internet,"Redmond, Washington, USA",452.15,2026-12-18,470.29,318.06,685.17,0.0401,Hold,391.13,dcf,3357.8,40.0,345.52,0.26,0.2467,0.1754,0.0885,0.03
+GOOGL,Alphabet Inc.,Software & Internet,"Mountain View, California, USA",282.49,2026-12-18,374.72,254.14,543.63,0.3265,Strong Buy,324.12,dcf,3472.9,68.77,468.28,0.24,0.2333,0.1968,0.0915,0.03
+AMZN,"Amazon.com, Inc.",Software & Internet,"Seattle, Washington, USA",264.38,2026-12-18,326.95,205.7,502.81,0.2367,Buy,220.85,dcf,2858.8,117.34,789.0,0.1,0.14,0.1535,0.0935,0.03
+META,"Meta Platforms, Inc.",Software & Internet,"Menlo Park, California, USA",712.46,2026-12-18,879.01,605.89,1252.58,0.2338,Buy,818.92,dcf,1849.7,69.7,243.78,0.24,0.2333,0.223,0.0985,0.028
+ORCL,Oracle Corporation,Software & Internet,"Austin, Texas, USA",120.46,2026-12-18,130.73,78.18,203.78,0.0853,Hold,205.82,dcf,365.2,95.0,76.29,0.14,0.1667,0.223,0.1035,0.03
+CRM,"Salesforce, Inc.",Software & Internet,"San Francisco, California, USA",157.66,2026-12-18,415.86,291.55,586.73,1.6377,Strong Buy,350.97,dcf,129.8,5.0,45.31,0.31,0.28,0.1238,0.0955,0.028
+NOW,"ServiceNow, Inc.",Software & Internet,"Santa Clara, California, USA",79.49,2026-12-18,160.25,110.84,228.05,1.016,Strong Buy,111.65,dcf,82.5,5.13,15.36,0.31,0.28,0.1949,0.0955,0.03
+PLTR,Palantir Technologies,Software & Internet,"Denver, Colorado, USA",204.26,2026-12-18,38.29,28.9,50.53,-0.8126,Sell,54.51,dcf,490.9,-5.5,6.8,0.36,0.3133,0.2789,0.1185,0.032
+SAP,SAP SE,Software & Internet,"Walldorf, Germany",199.82,2026-12-18,180.87,124.3,260.56,-0.0948,Hold,186.32,dcf,245.5,2.0,42.07,0.24,0.2333,0.0792,0.0895,0.026
+NFLX,"Netflix, Inc.",Software & Internet,"Los Gatos, California, USA",61.53,2026-12-18,80.74,54.75,117.07,0.3122,Strong Buy,50.16,dcf,252.7,8.0,48.68,0.22,0.22,0.1465,0.0935,0.028
+ADBE,Adobe Inc.,Software & Internet,"San Jose, California, USA",205.09,2026-12-18,539.5,386.46,746.54,1.6306,Strong Buy,507.9,dcf,79.8,2.0,26.72,0.36,0.3133,0.1209,0.0985,0.026
+UBER,Uber Technologies,Software & Internet,"San Francisco, California, USA",59.83,2026-12-18,120.05,79.14,177.58,1.0064,Strong Buy,82.49,dcf,122.2,9.94,56.31,0.14,0.1667,0.1394,0.1015,0.03
+SHOP,Shopify Inc.,Software & Internet,"Ottawa, Canada",165.71,2026-12-18,89.43,63.14,125.32,-0.4603,Sell,136.42,dcf,213.2,-4.5,14.12,0.18,0.1933,0.247,0.1085,0.032
+CRWD,CrowdStrike Holdings,Software & Internet,"Austin, Texas, USA",255.14,2026-12-18,61.45,44.62,84.22,-0.7592,Sell,78.35,dcf,261.2,-3.5,5.59,0.3,0.2733,0.2148,0.1035,0.032
+LLY,Eli Lilly and Company,Healthcare & Pharmaceuticals,"Indianapolis, Indiana, USA",1315.0,2026-12-18,1281.64,866.58,1868.86,-0.0254,Hold,977.39,dcf,1237.0,30.0,91.04,0.28,0.2433,0.2624,0.0855,0.03
+JNJ,Johnson & Johnson,Healthcare & Pharmaceuticals,"New Brunswick, New Jersey, USA",254.11,2026-12-18,206.27,132.01,314.82,-0.1883,Reduce,212.96,dcf,611.7,36.44,97.66,0.22,0.2033,0.078,0.0785,0.024
+NVO,Novo Nordisk A/S,Healthcare & Pharmaceuticals,"Bagsværd, Denmark",38.49,2026-12-18,40.05,27.66,57.31,0.0405,Hold,54.0,dcf,177.5,8.0,44.0,0.265,0.2333,0.0572,0.0965,0.028
+UNH,UnitedHealth Group,Healthcare & Pharmaceuticals,"Minnetonka, Minnesota, USA",347.28,2026-12-18,514.88,277.62,885.86,0.4826,Strong Buy,558.15,dcf,311.7,-12.07,447.47,0.045,0.0607,0.0333,0.0915,0.026
+ABBV,AbbVie Inc.,Healthcare & Pharmaceuticals,"North Chicago, Illinois, USA",285.17,2026-12-18,228.71,146.41,345.43,-0.198,Reduce,236.17,dcf,503.9,62.0,65.83,0.3,0.2567,0.0972,0.0835,0.025
+MRK,"Merck & Co., Inc.",Healthcare & Pharmaceuticals,"Rahway, New Jersey, USA",136.02,2026-12-18,105.88,67.94,159.52,-0.2216,Reduce,153.15,dcf,335.6,44.23,67.08,0.26,0.23,0.0489,0.0855,0.022
+AZN,AstraZeneca PLC,Healthcare & Pharmaceuticals,"Cambridge, United Kingdom",173.3,2026-12-18,189.83,121.29,288.61,0.0954,Hold,213.22,dcf,212.7,22.0,62.09,0.185,0.18,0.0732,0.0875,0.026
+NVS,Novartis AG,Healthcare & Pharmaceuticals,"Basel, Switzerland",148.82,2026-12-18,161.78,109.04,237.1,0.0871,Hold,207.75,dcf,236.7,15.0,61.24,0.28,0.2433,0.0233,0.0815,0.022
+ISRG,Intuitive Surgical,Healthcare & Pharmaceuticals,"Sunnyvale, California, USA",417.49,2026-12-18,276.33,199.03,384.74,-0.3381,Sell,319.98,dcf,144.7,-8.5,11.41,0.28,0.2433,0.1454,0.0915,0.03
+VRTX,Vertex Pharmaceuticals,Healthcare & Pharmaceuticals,"Boston, Massachusetts, USA",524.96,2026-12-18,413.45,307.85,560.2,-0.2124,Reduce,527.0,dcf,133.1,-14.41,12.87,0.34,0.2833,0.0962,0.0935,0.03
+AMGN,Amgen Inc.,Healthcare & Pharmaceuticals,"Thousand Oaks, California, USA",475.54,2026-12-18,346.97,216.34,531.45,-0.2704,Reduce,382.63,dcf,257.1,40.82,38.52,0.28,0.2433,0.0815,0.0855,0.024
+REGN,Regeneron Pharmaceuticals,Healthcare & Pharmaceuticals,"Tarrytown, New York, USA",1029.9,2026-12-18,1029.46,748.17,1422.28,-0.0004,Hold,1279.28,dcf,106.6,-12.0,16.56,0.225,0.2067,0.1363,0.0955,0.028
+BRK.B,Berkshire Hathaway Inc.,Financials,"Omaha, Nebraska, USA",576.17,2026-12-18,395.82,230.22,651.33,-0.313,Sell,353.19,excess_return,1222.1,-140.0,388.05,0.13,0.1667,0.0624,0.0815,0.024
+JPM,JPMorgan Chase & Co.,Financials,"New York, New York, USA",304.23,2026-12-18,284.02,223.23,359.6,-0.0664,Hold,284.16,excess_return,808.7,0.0,138.6,0.32,0.2933,0.044,0.0985,0.025
+V,Visa Inc.,Financials,"San Francisco, California, USA",428.21,2026-12-18,298.16,210.48,419.44,-0.3037,Sell,236.56,dcf,795.9,5.0,42.06,0.52,0.44,0.1173,0.0855,0.028
+MA,Mastercard Incorporated,Financials,"Purchase, New York, USA",654.8,2026-12-18,479.57,337.58,675.43,-0.2676,Reduce,443.26,dcf,570.5,9.0,36.09,0.48,0.4,0.1199,0.0875,0.028
+BAC,Bank of America Corporation,Financials,"Charlotte, North Carolina, USA",46.56,2026-12-18,51.3,39.48,66.09,0.1018,Hold,55.36,excess_return,321.3,0.0,85.93,0.27,0.26,0.044,0.1015,0.024
+GS,The Goldman Sachs Group,Financials,"New York, New York, USA",822.92,2026-12-18,599.78,476.56,750.89,-0.2712,Reduce,1921.85,excess_return,239.6,0.0,135.95,0.26,0.2533,0.0962,0.1085,0.024
+MS,Morgan Stanley,Financials,"New York, New York, USA",168.21,2026-12-18,127.36,102.44,157.68,-0.2429,Reduce,304.32,excess_return,263.2,0.0,130.8,0.24,0.24,0.1038,0.1015,0.024
+AXP,American Express Company,Financials,"New York, New York, USA",302.22,2026-12-18,278.41,227.08,339.38,-0.0788,Hold,232.61,excess_return,202.6,0.0,82.3,0.16,0.1867,0.0886,0.0935,0.026
+BLK,"BlackRock, Inc.",Financials,"New York, New York, USA",1106.31,2026-12-18,1654.26,1172.34,2315.29,0.4953,Strong Buy,566.32,dcf,179.4,-0.14,28.14,0.32,0.2933,0.1659,0.0915,0.026
+HSBC,HSBC Holdings plc,Financials,"London, United Kingdom",75.99,2026-12-18,63.9,50.64,80.04,-0.1591,Reduce,76.51,excess_return,260.4,0.0,58.75,0.28,0.2667,0.036,0.1035,0.022
+RY,Royal Bank of Canada,Financials,"Toronto, Canada",178.78,2026-12-18,149.6,114.37,194.52,-0.1632,Reduce,121.31,excess_return,247.9,0.0,38.5903,0.3,0.28,0.048,0.0915,0.024
+AAPL,Apple Inc.,"Consumer, Retail & Luxury","Cupertino, California, USA",337.76,2026-12-18,195.46,133.2,284.26,-0.4213,Sell,255.44,dcf,4929.3,15.0,477.65,0.26,0.2133,0.1119,0.0875,0.028
+WMT,Walmart Inc.,"Consumer, Retail & Luxury","Bentonville, Arkansas, USA",121.78,2026-12-18,89.48,33.95,183.05,-0.2652,Reduce,75.95,dcf,966.2,30.0,743.46,0.03,0.042,0.0599,0.0795,0.026
+COST,Costco Wholesale Corporation,"Consumer, Retail & Luxury","Issaquah, Washington, USA",1041.02,2026-12-18,649.36,228.09,1366.47,-0.3762,Sell,563.81,dcf,461.3,-16.17,310.86,0.024,0.0324,0.0925,0.0815,0.026
+PG,The Procter & Gamble Company,"Consumer, Retail & Luxury","Cincinnati, Ohio, USA",174.28,2026-12-18,125.74,77.6,198.22,-0.2785,Reduce,151.71,dcf,403.9,26.0,84.66,0.19,0.1667,0.0352,0.0735,0.022
+KO,The Coca-Cola Company,"Consumer, Retail & Luxury","Atlanta, Georgia, USA",93.38,2026-12-18,56.03,34.43,88.11,-0.4,Sell,64.05,dcf,401.7,30.0,50.91,0.23,0.1933,0.0711,0.0755,0.024
+MCD,McDonald's Corporation,"Consumer, Retail & Luxury","Chicago, Illinois, USA",282.6,2026-12-18,157.08,84.07,262.25,-0.4442,Sell,183.79,dcf,200.0,52.0,27.75,0.31,0.2467,0.0578,0.0795,0.024
+HD,"The Home Depot, Inc.","Consumer, Retail & Luxury","Atlanta, Georgia, USA",332.2,2026-12-18,254.42,138.83,428.92,-0.2341,Reduce,334.44,dcf,331.4,45.0,171.34,0.09,0.1,0.0303,0.0875,0.025
+PEP,"PepsiCo, Inc.","Consumer, Retail & Luxury","Purchase, New York, USA",139.37,2026-12-18,194.84,110.58,322.56,0.398,Strong Buy,210.51,dcf,189.9,41.21,97.93,0.13,0.1267,0.0636,0.0775,0.023
+MC,LVMH Moët Hennessy Louis Vuitton,"Consumer, Retail & Luxury","Paris, France",393.81,2026-12-18,641.61,427.19,946.97,0.6292,Strong Buy,799.49,dcf,195.7,12.0,92.0,0.16,0.19,0.054,0.0895,0.024
+NESN,Nestlé S.A.,"Consumer, Retail & Luxury","Vevey, Switzerland",97.85,2026-12-18,101.39,56.42,168.92,0.0362,Hold,111.75,dcf,249.5,60.0,105.0,0.13,0.15,0.03,0.0755,0.021
+PM,Philip Morris International,"Consumer, Retail & Luxury","Stamford, Connecticut, USA",180.94,2026-12-18,140.03,86.79,216.2,-0.2261,Reduce,190.35,dcf,282.0,45.0,43.1,0.3,0.24,0.0763,0.0815,0.024
+OR,L'Oréal S.A.,"Consumer, Retail & Luxury","Clichy, France",483.27,2026-12-18,282.74,186.06,423.03,-0.4149,Sell,328.98,dcf,258.5,3.0,47.0,0.15,0.17,0.046,0.0855,0.024
+XOM,Exxon Mobil Corporation,Energy & Materials,"Spring, Texas, USA",154.31,2026-12-18,149.12,100.06,221.9,-0.0336,Hold,167.38,dcf,629.4,-74.24,382.51,0.09,0.095,0.0177,0.0915,0.02
+CVX,Chevron Corporation,Energy & Materials,"Houston, Texas, USA",200.57,2026-12-18,150.27,90.75,237.82,-0.2508,Reduce,168.13,dcf,391.3,25.0,224.41,0.095,0.1,0.0158,0.0935,0.02
+SHEL,Shell plc,Energy & Materials,"London, United Kingdom",93.62,2026-12-18,85.41,38.16,155.79,-0.0877,Hold,123.9,dcf,266.9,95.41,324.18,0.072,0.078,0.0137,0.0955,0.018
+TTE,TotalEnergies SE,Energy & Materials,"Courbevoie, France",81.58,2026-12-18,83.99,43.24,144.93,0.0296,Hold,108.54,dcf,186.1,39.99,216.68,0.07,0.078,0.0158,0.0955,0.02
+COP,ConocoPhillips,Energy & Materials,"Houston, Texas, USA",129.81,2026-12-18,86.56,54.1,132.6,-0.3332,Sell,109.78,dcf,155.9,17.0,68.05,0.125,0.135,0.0175,0.0985,0.018
+LIN,Linde plc,Energy & Materials,"Woking, United Kingdom",494.15,2026-12-18,383.34,247.77,577.54,-0.2242,Reduce,347.91,dcf,226.9,19.0,35.97,0.22,0.25,0.054,0.0815,0.024
+BHP,BHP Group Limited,Energy & Materials,"Melbourne, Australia",74.02,2026-12-18,59.68,40.61,86.12,-0.1937,Reduce,76.35,dcf,188.2,12.0,58.7,0.185,0.195,0.03,0.0985,0.02
+NEE,"NextEra Energy, Inc.",Energy & Materials,"Juno Beach, Florida, USA",82.24,2026-12-18,61.08,28.52,108.34,-0.2573,Reduce,68.98,dcf,172.5,82.0,28.82,0.26,0.29,0.062,0.0755,0.024
+RIO,Rio Tinto Group,Energy & Materials,"London, United Kingdom",76.69,2026-12-18,90.18,61.28,130.52,0.1758,Buy,121.64,dcf,124.8,8.0,61.3,0.165,0.175,0.032,0.0985,0.02
+GE,GE Aerospace,Industrials & Defence,"Evendale, Ohio, USA",339.44,2026-12-18,250.13,164.56,372.34,-0.2631,Reduce,358.2,dcf,350.7,12.0,52.19,0.2,0.17,0.1412,0.0895,0.026
+CAT,Caterpillar Inc.,Industrials & Defence,"Irving, Texas, USA",571.11,2026-12-18,605.01,377.4,929.3,0.0594,Hold,943.39,dcf,262.5,36.0,77.57,0.16,0.1433,0.1443,0.0935,0.024
+RTX,RTX Corporation,Industrials & Defence,"Arlington, Virginia, USA",201.7,2026-12-18,183.46,106.11,298.9,-0.0904,Hold,215.4,dcf,272.2,28.21,94.67,0.11,0.11,0.1018,0.0855,0.024
+GEV,GE Vernova Inc.,Industrials & Defence,"Cambridge, Massachusetts, USA",817.66,2026-12-18,508.25,342.54,749.06,-0.3784,Sell,613.4,dcf,216.4,-13.57,43.5,0.11,0.11,0.1278,0.0985,0.028
+BA,The Boeing Company,Industrials & Defence,"Arlington, Virginia, USA",156.34,2026-12-18,57.6,,148.63,-0.6316,Sell,59.7,dcf,123.9,36.42,94.89,0.03,0.0405,0.1309,0.1085,0.026
+HON,Honeywell International,Industrials & Defence,"Charlotte, North Carolina, USA",227.5,2026-12-18,225.34,137.15,354.11,-0.0095,Hold,393.9,dcf,72.2,10.9,30.54,0.16,0.1433,0.0418,0.0875,0.024
+LMT,Lockheed Martin Corporation,Industrials & Defence,"Bethesda, Maryland, USA",601.16,2026-12-18,721.56,410.21,1192.65,0.2003,Buy,890.92,dcf,138.9,14.54,78.95,0.09,0.0967,0.0786,0.0835,0.022
+DE,Deere & Company,Industrials & Defence,"Moline, Illinois, USA",622.73,2026-12-18,184.31,48.63,382.67,-0.704,Sell,398.5,dcf,167.9,55.0,47.53,0.13,0.1233,0.0442,0.0915,0.024
+SIE,Siemens AG,Industrials & Defence,"Munich, Germany",273.65,2026-12-18,258.57,154.45,410.91,-0.0551,Hold,333.66,dcf,216.2,30.0,88.0,0.11,0.14,0.052,0.0875,0.024
+TSLA,"Tesla, Inc.",Autos & Mobility,"Austin, Texas, USA",393.33,2026-12-18,35.24,22.53,54.14,-0.9104,Sell,34.29,dcf,1554.8,-25.0,115.61,0.07,0.0583,0.083,0.1185,0.032
+TM,Toyota Motor Corporation,Autos & Mobility,"Toyota City, Japan",206.25,2026-12-18,216.86,69.39,447.22,0.0514,Hold,147.98,dcf,240.0,95.0,320.0,0.06,0.0517,0.0735,0.0895,0.02
+BYDDY,BYD Company Limited,Autos & Mobility,"Shenzhen, China",7.0,2026-12-18,6.71,3.36,11.89,-0.0412,Hold,7.84,dcf,63.8,-8.0,155.0,0.035,0.035,-0.0123,0.1185,0.026
+RACE,Ferrari N.V.,Autos & Mobility,"Maranello, Italy",395.89,2026-12-18,173.06,114.83,258.26,-0.5629,Sell,134.92,dcf,70.2,0.5,7.9073,0.24,0.1717,0.0568,0.0835,0.026
+GM,General Motors Company,Autos & Mobility,"Detroit, Michigan, USA",85.1,2026-12-18,,,67.66,,Sell,0.0,dcf,71.8,105.55,177.78,0.045,0.0417,0.0087,0.1035,0.018
+STLA,Stellantis N.V.,Autos & Mobility,"Hoofddorp, Netherlands",2.87,2026-12-18,12.21,,31.9,3.2537,Strong Buy,3.93,dcf,8.3,20.0,160.0,0.014,0.032,0.024,0.11,0.016
+TCEHY,Tencent Holdings Limited,Global & Emerging Markets,"Shenzhen, China",43.4,2026-12-18,49.94,35.38,69.69,0.1507,Buy,42.21,dcf,394.6,15.0,105.0,0.26,0.225,0.1002,0.1085,0.026
+BABA,Alibaba Group Holding Limited,Global & Emerging Markets,"Hangzhou, China",83.64,2026-12-18,133.69,95.56,186.73,0.5984,Strong Buy,122.63,dcf,199.3,-25.0,140.0,0.14,0.145,0.056,0.1135,0.026
+005930,"Samsung Electronics Co., Ltd.",Global & Emerging Markets,"Suwon, South Korea",132.22,2026-12-18,127.24,94.59,171.74,-0.0377,Hold,128.32,dcf,753.7,-60.0,235.0,0.215,0.185,0.0593,0.1135,0.024
+RELIANCE,Reliance Industries Limited,Global & Emerging Markets,"Mumbai, India",12.46,2026-12-18,17.09,10.58,26.38,0.3715,Strong Buy,9.72,dcf,168.6,22.0,120.0,0.09,0.12,0.082,0.1085,0.03
+INFY,Infosys Limited,Global & Emerging Markets,"Bengaluru, India",12.01,2026-12-18,22.2,15.56,31.47,0.8484,Strong Buy,15.62,dcf,48.6,-4.0,20.0,0.19,0.1783,0.1173,0.1015,0.028
+PDD,PDD Holdings Inc.,Global & Emerging Markets,"Dublin, Ireland",87.51,2026-12-18,137.48,110.28,173.43,0.571,Strong Buy,141.0,dcf,124.6,-45.0,62.0,0.215,0.195,0.0772,0.1415,0.026
+SPCX,SpaceX (Space Exploration Technologies),Frontier & High-Momentum,"Starbase, Texas, USA",154.0,2026-12-18,6.86,5.02,9.62,-0.9555,Sell,7.52,dcf,2091.5,-60.0,27.09,0.02,0.027,0.3487,0.1335,0.035
+COIN,"Coinbase Global, Inc.",Frontier & High-Momentum,"Remote-first, USA",93.67,2026-12-18,45.35,35.9,57.94,-0.5158,Sell,169.87,dcf,24.8,-1.91,5.18,0.26,0.19,0.02,0.1385,0.03
+CRWV,"CoreWeave, Inc.",Frontier & High-Momentum,"Livingston, New Jersey, USA",55.51,2026-12-18,4.35,,24.34,-0.9216,Sell,21.64,dcf,30.6,14.0,9.75,0.05,0.05,0.3213,0.1485,0.032
+VRT,Vertiv Holdings Co,Frontier & High-Momentum,"Westerville, Ohio, USA",191.81,2026-12-18,154.46,96.26,237.61,-0.1947,Reduce,220.49,dcf,73.9,2.0,12.86,0.13,0.1033,0.2649,0.1035,0.028
+ANET,"Arista Networks, Inc.",Frontier & High-Momentum,"Santa Clara, California, USA",226.2,2026-12-18,137.79,99.09,190.38,-0.3909,Sell,159.71,dcf,285.3,-8.0,11.73,0.33,0.25,0.2912,0.0985,0.03
+RKLB,Rocket Lab Corporation,Frontier & High-Momentum,"Long Beach, California, USA",59.93,2026-12-18,12.57,10.87,14.83,-0.7903,Sell,16.41,dcf,35.9,-4.43,0.81,-0.05,0.14,0.3115,0.1535,0.035
+IONQ,"IonQ, Inc.",Frontier & High-Momentum,"College Park, Maryland, USA",36.72,2026-12-18,1.49,1.08,2.05,-0.9596,Sell,14.6,dcf,15.8,-0.49,0.16,-0.4,0.06,0.4448,0.1685,0.03
+MSTR,Strategy Inc. (MicroStrategy),Frontier & High-Momentum,"Tysons Corner, Virginia, USA",59.15,2026-12-18,,,,,Sell,0.0,dcf,25.4,4.21,0.5,0.05,0.05,0.0424,0.1635,0.025
+ADI,"Analog Devices, Inc.",Semiconductors & AI Hardware,"Wilmington, Massachusetts, USA",367.15,2026-12-18,343.21,240.77,483.2,-0.0652,Hold,539.32,dcf,177.9,5.0,15.13,0.33,0.29,0.2119,0.0935,0.028
+MRVL,"Marvell Technology, Inc.",Semiconductors & AI Hardware,"Santa Clara, California, USA",175.2,2026-12-18,75.95,53.76,105.64,-0.5665,Sell,130.03,dcf,153.6,3.5,10.01,0.24,0.23,0.2173,0.1135,0.03
+SNPS,"Synopsys, Inc.",Semiconductors & AI Hardware,"Sunnyvale, California, USA",480.88,2026-12-18,535.34,366.56,767.81,0.1133,Hold,792.64,dcf,92.1,6.43,9.75,0.3,0.27,0.2214,0.0935,0.03
+CDNS,"Cadence Design Systems, Inc.",Semiconductors & AI Hardware,"San Jose, California, USA",324.33,2026-12-18,173.73,120.69,247.28,-0.4643,Sell,263.94,dcf,89.0,1.18,6.11,0.31,0.2767,0.1329,0.0935,0.03
+NXPI,NXP Semiconductors N.V.,Semiconductors & AI Hardware,"Eindhoven, Netherlands",273.59,2026-12-18,291.63,196.35,422.78,0.0659,Hold,566.2,dcf,68.9,8.0,13.7,0.26,0.2433,0.1177,0.0985,0.028
+IBM,International Business Machines Corporation,Software & Internet,"Armonk, New York, USA",276.58,2026-12-18,267.27,163.91,414.15,-0.0337,Hold,266.31,dcf,261.4,54.58,69.25,0.2,0.2067,0.0683,0.0885,0.025
+CSCO,"Cisco Systems, Inc.",Software & Internet,"San Jose, California, USA",130.97,2026-12-18,135.48,91.09,197.57,0.0345,Hold,114.76,dcf,515.6,22.02,66.27,0.24,0.2333,0.1605,0.0885,0.025
+INTU,Intuit Inc.,Software & Internet,"Mountain View, California, USA",277.76,2026-12-18,633.43,440.32,900.38,1.2805,Strong Buy,473.24,dcf,74.2,3.0,21.85,0.3,0.2733,0.1278,0.0935,0.028
+PANW,"Palo Alto Networks, Inc.",Software & Internet,"Santa Clara, California, USA",487.45,2026-12-18,158.83,113.48,220.11,-0.6742,Sell,211.64,dcf,398.9,-2.5,12.16,0.27,0.2533,0.2365,0.1035,0.03
+ACN,Accenture plc,Software & Internet,"Dublin, Ireland",222.15,2026-12-18,452.07,302.64,667.66,1.035,Strong Buy,395.84,dcf,131.2,-3.0,72.31,0.15,0.1733,0.0647,0.0885,0.026
+BKNG,Booking Holdings Inc.,Software & Internet,"Norwalk, Connecticut, USA",153.22,2026-12-18,277.95,194.47,392.81,0.8141,Strong Buy,239.46,dcf,115.1,4.25,28.96,0.31,0.28,0.1147,0.0935,0.026
+PFE,Pfizer Inc.,Healthcare & Pharmaceuticals,"New York, New York, USA",25.79,2026-12-18,18.68,9.24,32.23,-0.2756,Reduce,27.06,dcf,147.0,60.85,63.06,0.17,0.17,0.0166,0.0885,0.022
+TMO,Thermo Fisher Scientific Inc.,Healthcare & Pharmaceuticals,"Waltham, Massachusetts, USA",712.39,2026-12-18,478.39,291.76,745.34,-0.3285,Sell,542.98,dcf,263.9,35.91,47.29,0.2,0.19,0.0827,0.0885,0.026
+ABT,Abbott Laboratories,Healthcare & Pharmaceuticals,"Abbott Park, Illinois, USA",104.93,2026-12-18,135.74,89.0,203.72,0.2936,Buy,151.51,dcf,181.6,5.0,48.02,0.19,0.1833,0.0939,0.0835,0.026
+DHR,Danaher Corporation,Healthcare & Pharmaceuticals,"Washington, D.C., USA",233.17,2026-12-18,120.58,73.01,188.48,-0.4828,Sell,129.45,dcf,164.0,20.8,25.49,0.22,0.2033,0.0552,0.0885,0.026
+BMY,Bristol-Myers Squibb Company,Healthcare & Pharmaceuticals,"Princeton, New Jersey, USA",54.98,2026-12-18,71.23,45.55,106.87,0.2955,Buy,99.28,dcf,112.4,33.3,49.82,0.24,0.2167,0.0416,0.0935,0.02
+GILD,"Gilead Sciences, Inc.",Healthcare & Pharmaceuticals,"Foster City, California, USA",156.56,2026-12-18,124.93,84.06,181.63,-0.2021,Reduce,162.93,dcf,194.2,18.0,30.72,0.32,0.27,0.0654,0.0885,0.022
+ELV,"Elevance Health, Inc.",Healthcare & Pharmaceuticals,"Indianapolis, Indiana, USA",370.79,2026-12-18,672.13,253.74,1346.9,0.8127,Strong Buy,613.58,dcf,80.1,22.0,200.44,0.035,0.0473,0.036,0.0885,0.026
+MDT,Medtronic plc,Healthcare & Pharmaceuticals,"Dublin, Ireland",93.21,2026-12-18,123.79,75.32,194.09,0.3281,Strong Buy,114.79,dcf,119.2,26.49,38.18,0.19,0.1833,0.0897,0.0835,0.025
+WFC,Wells Fargo & Company,Financials,"San Francisco, California, USA",78.4,2026-12-18,83.55,67.04,103.53,0.0657,Hold,91.97,excess_return,235.3,0.0,65.22,0.24,0.24,0.044,0.1035,0.025
+C,Citigroup Inc.,Financials,"New York, New York, USA",110.44,2026-12-18,98.72,73.58,130.24,-0.1061,Hold,129.37,excess_return,182.8,0.0,66.74,0.2,0.2133,0.036,0.1085,0.025
+SCHW,The Charles Schwab Corporation,Financials,"Westlake, Texas, USA",92.78,2026-12-18,65.15,52.56,80.4,-0.2978,Reduce,98.24,excess_return,160.4,0.0,30.43,0.32,0.2933,0.1051,0.0985,0.028
+SPGI,S&P Global Inc.,Financials,"New York, New York, USA",461.33,2026-12-18,333.08,223.7,486.14,-0.278,Reduce,311.66,dcf,133.7,10.0,15.82,0.35,0.3133,0.0599,0.0885,0.028
+PGR,The Progressive Corporation,Financials,"Mayfield Village, Ohio, USA",226.08,2026-12-18,265.48,205.58,340.34,0.1743,Buy,246.04,excess_return,131.0,0.0,91.27,0.11,0.1533,0.0767,0.0935,0.026
+CB,Chubb Limited,Financials,"Zurich, Switzerland",354.56,2026-12-18,310.07,214.48,442.36,-0.1255,Reduce,296.42,excess_return,135.5,0.0,60.69,0.16,0.1867,0.057,0.0885,0.026
+PYPL,"PayPal Holdings, Inc.",Financials,"San Jose, California, USA",55.37,2026-12-18,133.52,95.59,186.12,1.4115,Strong Buy,78.85,dcf,46.0,-5.0,33.2,0.19,0.2067,0.0436,0.1035,0.028
+NKE,"NIKE, Inc.","Consumer, Retail & Luxury","Beaverton, Oregon, USA",31.75,2026-12-18,52.98,33.29,82.46,0.6687,Strong Buy,77.37,dcf,47.2,0.99,45.93,0.11,0.1133,0.004,0.0885,0.026
+SBUX,Starbucks Corporation,"Consumer, Retail & Luxury","Seattle, Washington, USA",104.88,2026-12-18,39.9,17.23,73.8,-0.6195,Sell,55.69,dcf,119.6,25.0,37.76,0.11,0.1133,0.0198,0.0885,0.026
+LOW,"Lowe's Companies, Inc.","Consumer, Retail & Luxury","Mooresville, North Carolina, USA",218.2,2026-12-18,376.16,214.81,615.33,0.7239,Strong Buy,453.85,dcf,122.4,33.0,92.54,0.11,0.1133,0.0851,0.0885,0.025
+TGT,Target Corporation,"Consumer, Retail & Luxury","Minneapolis, Minnesota, USA",166.83,2026-12-18,267.45,142.68,457.08,0.6031,Strong Buy,350.29,dcf,75.8,10.87,108.71,0.055,0.0742,0.0405,0.0935,0.024
+TJX,"The TJX Companies, Inc.","Consumer, Retail & Luxury","Framingham, Massachusetts, USA",140.01,2026-12-18,152.6,95.68,239.12,0.0899,Hold,165.09,dcf,154.0,-7.35,62.69,0.1,0.1067,0.0715,0.0835,0.026
+MO,"Altria Group, Inc.","Consumer, Retail & Luxury","Richmond, Virginia, USA",76.39,2026-12-18,69.04,46.69,99.6,-0.0962,Hold,139.14,dcf,127.1,21.36,23.44,0.45,0.37,0.0123,0.0835,0.015
+MDLZ,"Mondelez International, Inc.","Consumer, Retail & Luxury","Chicago, Illinois, USA",63.11,2026-12-18,72.56,40.25,120.86,0.1498,Buy,87.09,dcf,79.9,20.12,39.58,0.13,0.1267,0.0598,0.0835,0.025
+SLB,SLB (Schlumberger Limited),Energy & Materials,"Houston, Texas, USA",44.82,2026-12-18,55.37,36.16,82.15,0.2353,Buy,89.45,dcf,66.2,10.0,36.37,0.14,0.17,0.046,0.1035,0.024
+EOG,"EOG Resources, Inc.",Energy & Materials,"Houston, Texas, USA",141.44,2026-12-18,206.26,147.88,285.72,0.4583,Strong Buy,232.84,dcf,74.2,2.18,29.55,0.25,0.27,0.026,0.0985,0.02
+PSX,Phillips 66,Energy & Materials,"Houston, Texas, USA",246.47,2026-12-18,215.76,84.41,419.95,-0.1246,Reduce,239.79,dcf,96.1,12.68,164.46,0.035,0.045,0.018,0.0985,0.02
+OXY,Occidental Petroleum Corporation,Energy & Materials,"Houston, Texas, USA",50.14,2026-12-18,44.02,24.96,69.88,-0.122,Reduce,84.87,dcf,50.1,25.0,21.33,0.22,0.25,0.026,0.1035,0.02
+DUK,Duke Energy Corporation,Energy & Materials,"Charlotte, North Carolina, USA",125.48,2026-12-18,88.45,14.98,198.98,-0.2951,Reduce,87.62,dcf,97.8,92.34,33.8,0.16,0.19,0.054,0.0735,0.024
+SO,The Southern Company,Energy & Materials,"Atlanta, Georgia, USA",91.78,2026-12-18,75.58,30.06,143.81,-0.1765,Reduce,76.22,dcf,105.6,62.0,29.63,0.17,0.2,0.054,0.0735,0.024
+UNP,Union Pacific Corporation,Industrials & Defence,"Omaha, Nebraska, USA",281.92,2026-12-18,162.44,92.59,263.34,-0.4238,Sell,277.86,dcf,167.5,31.0,26.35,0.24,0.1967,0.074,0.0835,0.025
+UPS,"United Parcel Service, Inc.",Industrials & Defence,"Atlanta, Georgia, USA",109.9,2026-12-18,125.66,65.58,217.05,0.1434,Buy,176.3,dcf,93.5,20.0,91.24,0.075,0.0867,0.0211,0.0885,0.024
+ETN,Eaton Corporation plc,Industrials & Defence,"Dublin, Ireland",335.34,2026-12-18,372.7,237.62,568.96,0.1114,Hold,538.55,dcf,130.2,8.0,31.89,0.17,0.15,0.1434,0.0885,0.028
+EMR,Emerson Electric Co.,Industrials & Defence,"St. Louis, Missouri, USA",162.52,2026-12-18,84.75,49.82,135.66,-0.4785,Sell,139.74,dcf,90.7,10.37,18.92,0.17,0.15,0.0537,0.0885,0.026
+GD,General Dynamics Corporation,Industrials & Defence,"Reston, Virginia, USA",367.42,2026-12-18,474.22,274.68,779.53,0.2907,Buy,489.88,dcf,99.3,2.63,55.78,0.08,0.09,0.0923,0.0835,0.024
+NOC,Northrop Grumman Corporation,Industrials & Defence,"Falls Church, Virginia, USA",560.67,2026-12-18,513.96,266.21,895.25,-0.0833,Hold,533.33,dcf,79.7,11.45,43.5,0.075,0.0867,0.0651,0.0835,0.024
+T,AT&T Inc.,Telecom & Media,"Dallas, Texas, USA",23.62,2026-12-18,30.7,12.04,58.41,0.2996,Buy,30.16,dcf,159.1,148.86,126.83,0.1419,0.1419,0.0351,0.0785,0.02
+VZ,Verizon Communications Inc.,Telecom & Media,"New York, New York, USA",50.11,2026-12-18,53.27,20.41,101.7,0.063,Hold,58.16,dcf,207.7,178.68,138.84,0.1612,0.1612,0.0169,0.0785,0.02
+TMUS,"T-Mobile US, Inc.",Telecom & Media,"Bellevue, Washington, USA",164.96,2026-12-18,247.85,138.04,407.94,0.5025,Strong Buy,253.42,dcf,174.7,83.76,92.74,0.18,0.165,0.0684,0.0835,0.024
+CMCSA,Comcast Corporation,Telecom & Media,"Philadelphia, Pennsylvania, USA",26.62,2026-12-18,53.92,27.65,92.51,1.0255,Strong Buy,72.13,dcf,94.5,79.77,122.63,0.1394,0.1394,0.0087,0.0835,0.02
+DIS,The Walt Disney Company,Telecom & Media,"Burbank, California, USA",129.12,2026-12-18,120.81,68.81,197.73,-0.0644,Hold,107.9,dcf,223.0,38.0,102.21,0.11,0.1183,0.064,0.0885,0.025
+MCHP,Microchip Technology Incorporated,Semiconductors & AI Hardware,"Chandler, Arizona, USA",64.51,2026-12-18,60.72,39.97,88.98,-0.0588,Hold,94.39,dcf,35.0,5.5,5.53,0.22,0.2167,0.2024,0.1035,0.028
+MPWR,"Monolithic Power Systems, Inc.",Semiconductors & AI Hardware,"Kirkland, Washington, USA",1537.67,2026-12-18,772.84,559.92,1059.98,-0.4974,Sell,948.72,dcf,75.0,-1.0,3.71,0.28,0.2567,0.2426,0.1035,0.03
+TER,"Teradyne, Inc.",Semiconductors & AI Hardware,"North Reading, Massachusetts, USA",245.48,2026-12-18,163.4,116.17,228.2,-0.3344,Sell,235.05,dcf,38.3,-0.5,4.96,0.22,0.2167,0.1237,0.1035,0.028
+GFS,GlobalFoundries Inc.,Semiconductors & AI Hardware,"Malta, New York, USA",40.12,2026-12-18,29.67,19.96,43.17,-0.2606,Reduce,59.12,dcf,22.0,1.0,7.12,0.14,0.1633,0.0527,0.1085,0.026
+SNOW,Snowflake Inc.,Software & Internet,"Bozeman, Montana, USA",294.88,2026-12-18,98.73,65.72,144.09,-0.6652,Sell,81.78,dcf,104.0,1.42,5.95,0.12,0.1533,0.2632,0.1135,0.032
+DDOG,"Datadog, Inc.",Software & Internet,"New York, New York, USA",203.12,2026-12-18,93.64,65.18,132.41,-0.539,Sell,93.25,dcf,72.9,0.11,4.1,0.19,0.2,0.2507,0.1085,0.032
+WDAY,"Workday, Inc.",Software & Internet,"Pleasanton, California, USA",164.01,2026-12-18,282.42,199.94,396.69,0.722,Strong Buy,231.29,dcf,39.5,-2.71,10.22,0.24,0.2333,0.1297,0.0985,0.03
+ABNB,"Airbnb, Inc.",Software & Internet,"San Francisco, California, USA",184.37,2026-12-18,230.45,166.4,317.49,0.2499,Buy,150.05,dcf,108.7,-6.0,13.76,0.32,0.2867,0.1666,0.0985,0.028
+SPOT,Spotify Technology S.A.,Software & Internet,"Stockholm, Sweden",598.79,2026-12-18,381.5,266.18,543.89,-0.3629,Sell,269.4,dcf,123.1,-6.0,19.8271,0.13,0.16,0.1132,0.1035,0.03
+APP,AppLovin Corporation,Software & Internet,"Palo Alto, California, USA",491.71,2026-12-18,328.66,242.71,439.92,-0.3316,Sell,607.56,dcf,164.6,3.0,7.61,0.4,0.34,0.3025,0.1185,0.03
+FTNT,"Fortinet, Inc.",Software & Internet,"Sunnyvale, California, USA",189.82,2026-12-18,116.28,83.83,160.23,-0.3874,Sell,81.33,dcf,139.5,-3.0,7.8,0.33,0.2933,0.187,0.0985,0.028
+ADSK,"Autodesk, Inc.",Software & Internet,"San Francisco, California, USA",222.76,2026-12-18,375.23,258.05,536.57,0.6845,Strong Buy,272.53,dcf,46.6,2.79,8.06,0.3,0.2733,0.1736,0.0935,0.028
+SYK,Stryker Corporation,Healthcare & Pharmaceuticals,"Kalamazoo, Michigan, USA",290.35,2026-12-18,264.53,162.37,414.61,-0.0889,Hold,229.31,dcf,110.5,12.0,26.03,0.17,0.17,0.0787,0.0835,0.027
+BSX,Boston Scientific Corporation,Healthcare & Pharmaceuticals,"Marlborough, Massachusetts, USA",45.01,2026-12-18,61.18,37.55,95.76,0.3592,Strong Buy,59.78,dcf,65.2,11.34,21.03,0.18,0.1767,0.0882,0.0835,0.027
+CI,The Cigna Group,Healthcare & Pharmaceuticals,"Bloomfield, Connecticut, USA",254.72,2026-12-18,592.14,101.93,1412.14,1.3247,Strong Buy,467.41,dcf,67.3,24.96,287.85,0.022,0.0297,0.068,0.0885,0.026
+CVS,CVS Health Corporation,Healthcare & Pharmaceuticals,"Woonsocket, Rhode Island, USA",79.01,2026-12-18,111.3,,313.34,0.4087,Strong Buy,99.83,dcf,101.1,48.94,416.7,0.018,0.024,0.0673,0.0935,0.024
+MCK,McKesson Corporation,Healthcare & Pharmaceuticals,"Irving, Texas, USA",1058.97,2026-12-18,1116.0,33.57,3605.54,0.0539,Hold,881.46,dcf,123.5,5.0,418.43,0.011,0.014,0.0819,0.0885,0.026
+HCA,"HCA Healthcare, Inc.",Healthcare & Pharmaceuticals,"Nashville, Tennessee, USA",490.26,2026-12-18,442.42,181.22,830.46,-0.0976,Hold,424.2,dcf,102.4,49.58,75.69,0.075,0.1012,0.0582,0.0935,0.026
+ZTS,Zoetis Inc.,Healthcare & Pharmaceuticals,"Parsippany, New Jersey, USA",80.33,2026-12-18,75.88,44.9,120.87,-0.0554,Hold,104.54,dcf,33.2,8.79,9.54,0.26,0.23,0.0159,0.0835,0.028
+MMC,"Marsh & McLennan Companies, Inc.",Financials,"New York, New York, USA",207.49,2026-12-18,288.37,181.26,443.11,0.3898,Strong Buy,237.68,dcf,98.7,18.0,28.25,0.21,0.22,0.0758,0.0835,0.027
+ICE,"Intercontinental Exchange, Inc.",Financials,"Atlanta, Georgia, USA",176.31,2026-12-18,172.41,106.4,265.9,-0.0221,Hold,147.74,dcf,98.5,22.37,13.95,0.32,0.2933,0.1043,0.0835,0.027
+CME,CME Group Inc.,Financials,"Chicago, Illinois, USA",312.28,2026-12-18,399.61,274.53,577.59,0.2796,Buy,320.3,dcf,111.8,1.23,12.65,0.42,0.36,0.105,0.0785,0.026
+COF,Capital One Financial Corporation,Financials,"McLean, Virginia, USA",170.95,2026-12-18,194.63,145.16,257.83,0.1385,Buy,272.64,excess_return,102.8,0.0,56.95,0.19,0.2067,0.1865,0.1085,0.026
+BX,Blackstone Inc.,Financials,"New York, New York, USA",113.67,2026-12-18,159.42,115.62,218.26,0.4025,Strong Buy,79.96,dcf,136.8,0.0,24.2,0.33,0.3,0.1532,0.1035,0.028
+MCO,Moody's Corporation,Financials,"New York, New York, USA",471.27,2026-12-18,350.95,231.89,520.42,-0.2553,Reduce,273.1,dcf,81.2,5.0,8.13,0.32,0.2933,0.0887,0.0835,0.028
+KKR,KKR & Co. Inc.,Financials,"New York, New York, USA",92.24,2026-12-18,150.68,109.68,205.56,0.6336,Strong Buy,82.96,dcf,82.8,0.0,20.51,0.3,0.28,0.142,0.1085,0.028
+CL,Colgate-Palmolive Company,"Consumer, Retail & Luxury","New York, New York, USA",95.2,2026-12-18,89.72,54.85,141.81,-0.0575,Hold,109.48,dcf,75.7,7.0,21.16,0.17,0.1533,0.0591,0.0785,0.024
+CMG,"Chipotle Mexican Grill, Inc.","Consumer, Retail & Luxury","Newport Beach, California, USA",35.73,2026-12-18,32.35,21.6,47.88,-0.0946,Hold,46.07,dcf,45.2,-0.63,12.69,0.16,0.1467,0.0762,0.0935,0.028
+MAR,"Marriott International, Inc.","Consumer, Retail & Luxury","Bethesda, Maryland, USA",402.97,2026-12-18,195.55,101.54,334.98,-0.5147,Sell,255.38,dcf,105.1,16.39,27.38,0.12,0.12,0.0577,0.0885,0.026
+ORLY,"O'Reilly Automotive, Inc.","Consumer, Retail & Luxury","Springfield, Missouri, USA",86.23,2026-12-18,69.47,40.89,112.06,-0.1944,Reduce,75.13,dcf,69.4,7.52,18.81,0.14,0.1333,0.0805,0.0835,0.026
+KR,The Kroger Co.,"Consumer, Retail & Luxury","Cincinnati, Ohio, USA",68.76,2026-12-18,104.59,13.67,257.28,0.521,Strong Buy,98.95,dcf,40.6,16.43,150.24,0.023,0.0311,0.0212,0.0835,0.022
+MNST,Monster Beverage Corporation,"Consumer, Retail & Luxury","Corona, California, USA",44.3,2026-12-18,30.53,21.04,44.03,-0.3109,Sell,31.48,dcf,86.7,-1.5,9.47,0.24,0.2,0.1369,0.0885,0.028
+YUM,"Yum! Brands, Inc.","Consumer, Retail & Luxury","Louisville, Kentucky, USA",165.65,2026-12-18,114.28,64.68,184.78,-0.3101,Sell,166.13,dcf,45.2,11.88,8.76,0.25,0.2067,0.0825,0.0885,0.026
+MPC,Marathon Petroleum Corporation,Energy & Materials,"Findlay, Ohio, USA",359.81,2026-12-18,299.5,102.95,605.06,-0.1676,Reduce,330.86,dcf,101.0,20.22,177.15,0.035,0.045,0.018,0.0985,0.02
+WMB,"The Williams Companies, Inc.",Energy & Materials,"Tulsa, Oklahoma, USA",72.11,2026-12-18,42.07,20.03,73.59,-0.4166,Sell,47.11,dcf,88.2,34.31,12.34,0.28,0.31,0.052,0.0785,0.024
+FCX,Freeport-McMoRan Inc.,Energy & Materials,"Phoenix, Arizona, USA",50.89,2026-12-18,45.2,30.05,66.27,-0.1117,Hold,60.1,dcf,71.2,6.02,25.67,0.14,0.18,0.05,0.1035,0.024
+APD,"Air Products and Chemicals, Inc.",Energy & Materials,"Allentown, Pennsylvania, USA",289.32,2026-12-18,250.29,147.24,397.57,-0.1349,Reduce,204.32,dcf,64.4,16.45,12.97,0.22,0.26,0.054,0.0835,0.026
+SHW,The Sherwin-Williams Company,Energy & Materials,"Cleveland, Ohio, USA",340.77,2026-12-18,291.95,175.32,464.1,-0.1433,Reduce,284.55,dcf,82.3,10.0,24.79,0.13,0.16,0.046,0.0835,0.026
+MMM,3M Company,Industrials & Defence,"St. Paul, Minnesota, USA",185.43,2026-12-18,84.13,47.63,137.56,-0.5463,Sell,160.77,dcf,95.8,12.0,24.96,0.15,0.1367,0.0185,0.0885,0.024
+ITW,Illinois Tool Works Inc.,Industrials & Defence,"Glenview, Illinois, USA",273.67,2026-12-18,198.67,124.24,306.94,-0.274,Reduce,349.59,dcf,77.8,8.0,16.58,0.22,0.1833,0.048,0.0835,0.025
+CSX,CSX Corporation,Industrials & Defence,"Jacksonville, Florida, USA",48.13,2026-12-18,26.43,14.88,43.14,-0.4508,Sell,49.47,dcf,88.7,17.0,14.86,0.24,0.1967,0.058,0.0835,0.025
+WM,"Waste Management, Inc.",Industrials & Defence,"Houston, Texas, USA",236.37,2026-12-18,185.09,91.5,328.86,-0.2169,Reduce,280.94,dcf,94.0,27.27,25.93,0.17,0.15,0.0519,0.0735,0.025
+TDG,TransDigm Group Incorporated,Industrials & Defence,"Cleveland, Ohio, USA",1268.5,2026-12-18,715.85,390.8,1162.42,-0.4357,Sell,1392.51,dcf,70.1,22.0,10.3,0.28,0.2233,0.1409,0.0985,0.026
+FDX,FedEx Corporation,Industrials & Defence,"Memphis, Tennessee, USA",301.16,2026-12-18,266.38,134.75,469.81,-0.1155,Hold,379.41,dcf,70.5,11.39,78.05,0.065,0.08,-0.0414,0.0885,0.024
+LHX,"L3Harris Technologies, Inc.",Industrials & Defence,"Melbourne, Florida, USA",264.01,2026-12-18,259.74,140.61,440.12,-0.0162,Hold,296.06,dcf,49.2,8.53,23.25,0.1,0.1033,0.0733,0.0835,0.024
+F,Ford Motor Company,Autos & Mobility,"Dearborn, Michigan, USA",11.86,2026-12-18,12.12,1.3,29.23,0.0221,Hold,14.25,dcf,47.4,20.0,183.17,0.03,0.0317,0.003,0.1035,0.02
+RIVN,"Rivian Automotive, Inc.",Autos & Mobility,"Irvine, California, USA",12.57,2026-12-18,,,1.73,,Sell,1.72,dcf,18.3,1.04,6.54,-0.3,0.05,0.1105,0.1385,0.032
+CHTR,"Charter Communications, Inc.",Telecom & Media,"Stamford, Connecticut, USA",183.91,2026-12-18,26.85,,497.99,-0.854,Sell,419.95,dcf,21.1,109.35,54.53,0.14,0.1383,0.015,0.0885,0.018
+HOOD,"Robinhood Markets, Inc.",Frontier & High-Momentum,"Menlo Park, California, USA",73.14,2026-12-18,41.82,31.76,55.26,-0.4282,Sell,82.12,dcf,65.9,-5.0,5.02,0.3,0.22,0.1944,0.1185,0.03
+AMKR,"Amkor Technology, Inc.",Semiconductors & AI Hardware,"Tempe, Arizona, USA",33.15,2026-12-18,71.72,45.85,108.27,1.1635,Strong Buy,116.17,dcf,8.2,0.91,7.41,0.09,0.1215,0.1234,0.1085,0.026
+ON,ON Semiconductor Corporation,Semiconductors & AI Hardware,"Scottsdale, Arizona, USA",71.8,2026-12-18,43.18,30.49,60.66,-0.3986,Sell,91.2,dcf,28.0,0.33,6.24,0.2,0.2033,0.0293,0.1085,0.028
+SWKS,"Skyworks Solutions, Inc.",Semiconductors & AI Hardware,"Irvine, California, USA",81.02,2026-12-18,77.66,56.75,106.3,-0.0415,Hold,184.08,dcf,19.1,-0.5,6.15,0.26,0.2433,-0.0057,0.1035,0.024
+ENTG,"Entegris, Inc.",Semiconductors & AI Hardware,"Billerica, Massachusetts, USA",159.95,2026-12-18,61.61,36.2,97.07,-0.6148,Sell,82.57,dcf,24.4,3.0,3.5,0.16,0.1767,0.092,0.1035,0.028
+STX,Seagate Technology Holdings plc,Semiconductors & AI Hardware,"Fremont, California, USA",613.57,2026-12-18,308.75,219.52,428.43,-0.4968,Sell,447.48,dcf,140.9,1.09,13.66,0.18,0.19,0.2119,0.1135,0.022
+WDC,Western Digital Corporation,Semiconductors & AI Hardware,"San Jose, California, USA",365.1,2026-12-18,165.96,113.34,236.9,-0.5454,Sell,307.94,dcf,136.7,5.5,14.12,0.16,0.1767,0.2071,0.1135,0.022
+NET,"Cloudflare, Inc.",Software & Internet,"San Francisco, California, USA",374.83,2026-12-18,32.54,19.67,50.22,-0.9132,Sell,27.05,dcf,133.5,2.47,2.72,0.1,0.14,0.2629,0.1185,0.032
+TEAM,Atlassian Corporation,Software & Internet,"Sydney, Australia",127.69,2026-12-18,198.63,139.37,279.15,0.5556,Strong Buy,156.53,dcf,32.2,-0.13,6.78,0.2,0.2067,0.2184,0.1085,0.03
+VEEV,Veeva Systems Inc.,Software & Internet,"Pleasanton, California, USA",270.53,2026-12-18,257.5,198.3,338.47,-0.0482,Hold,207.92,dcf,43.8,-9.35,3.48,0.3,0.2733,0.1688,0.0985,0.03
+ADP,"Automatic Data Processing, Inc.",Software & Internet,"Roseland, New Jersey, USA",311.02,2026-12-18,282.6,189.63,416.56,-0.0914,Hold,243.55,dcf,122.8,1.5,22.11,0.22,0.22,0.065,0.0835,0.026
+FISV,"Fiserv, Inc.",Software & Internet,"Milwaukee, Wisconsin, USA",48.97,2026-12-18,71.39,34.75,123.06,0.4579,Strong Buy,88.61,dcf,26.0,26.52,20.8,0.22,0.22,0.0014,0.0935,0.026
+TTD,"The Trade Desk, Inc.",Software & Internet,"Ventura, California, USA",15.5,2026-12-18,29.52,22.21,39.37,0.9047,Strong Buy,34.32,dcf,7.3,-1.23,3.0,0.28,0.26,0.0703,0.1135,0.03
+ROP,"Roper Technologies, Inc.",Software & Internet,"Sarasota, Florida, USA",455.39,2026-12-18,502.19,319.13,759.47,0.1028,Hold,379.28,dcf,45.1,9.41,8.4,0.3,0.2733,0.0924,0.0885,0.028
+SNY,Sanofi S.A.,Healthcare & Pharmaceuticals,"Paris, France",51.56,2026-12-18,110.33,72.27,165.08,1.1398,Strong Buy,107.55,dcf,124.5,12.0,51.2,0.2,0.19,0.1108,0.0835,0.024
+GSK,GSK plc,Healthcare & Pharmaceuticals,"London, United Kingdom",47.87,2026-12-18,72.47,46.37,109.95,0.5138,Strong Buy,92.45,dcf,96.8,18.0,42.6496,0.21,0.1967,0.0428,0.0835,0.022
+MRNA,"Moderna, Inc.",Healthcare & Pharmaceuticals,"Cambridge, Massachusetts, USA",240.76,2026-12-18,16.77,14.53,20.04,-0.9303,Sell,22.43,dcf,96.1,-6.0,2.34,-0.35,0.08,0.1094,0.1385,0.03
+BIIB,Biogen Inc.,Healthcare & Pharmaceuticals,"Cambridge, Massachusetts, USA",298.74,2026-12-18,193.24,126.88,284.43,-0.3531,Sell,289.92,dcf,44.2,6.39,10.3,0.27,0.2367,0.023,0.0985,0.022
+IDXX,"IDEXX Laboratories, Inc.",Healthcare & Pharmaceuticals,"Westbrook, Maine, USA",710.73,2026-12-18,337.11,227.88,492.52,-0.5257,Sell,448.43,dcf,56.0,0.5,4.65,0.24,0.2167,0.1031,0.0885,0.028
+A,"Agilent Technologies, Inc.",Healthcare & Pharmaceuticals,"Santa Clara, California, USA",184.58,2026-12-18,122.21,81.14,180.79,-0.3379,Sell,174.05,dcf,52.0,1.5,7.52,0.21,0.1967,0.0868,0.0885,0.026
+EW,Edwards Lifesciences Corporation,Healthcare & Pharmaceuticals,"Irvine, California, USA",105.9,2026-12-18,73.9,51.8,105.32,-0.3022,Sell,89.27,dcf,61.0,-2.51,6.66,0.24,0.2167,0.1109,0.0885,0.028
+CNC,Centene Corporation,Healthcare & Pharmaceuticals,"St. Louis, Missouri, USA",62.35,2026-12-18,118.69,9.77,297.99,0.9037,Strong Buy,127.36,dcf,30.6,12.0,165.0,0.02,0.026,0.044,0.095,0.024
+IQV,IQVIA Holdings Inc.,Healthcare & Pharmaceuticals,"Durham, North Carolina, USA",268.91,2026-12-18,300.93,175.86,479.39,0.1191,Hold,350.7,dcf,44.3,13.0,17.08,0.16,0.1633,0.0881,0.0935,0.026
+DXCM,"DexCom, Inc.",Healthcare & Pharmaceuticals,"San Diego, California, USA",79.15,2026-12-18,57.0,39.34,81.5,-0.2798,Reduce,94.95,dcf,29.5,0.5,4.96,0.21,0.1967,0.1089,0.1035,0.03
+HUM,Humana Inc.,Healthcare & Pharmaceuticals,"Louisville, Kentucky, USA",431.75,2026-12-18,954.26,251.3,2075.33,1.2102,Strong Buy,993.28,dcf,51.9,5.57,152.02,0.022,0.03,0.1531,0.0985,0.024
+AON,Aon plc,Financials,"Dublin, Ireland",320.01,2026-12-18,291.81,172.28,465.07,-0.0881,Hold,199.38,dcf,67.9,16.0,17.61,0.21,0.22,0.0383,0.0835,0.027
+USB,U.S. Bancorp,Financials,"Minneapolis, Minnesota, USA",52.4,2026-12-18,49.25,36.96,65.04,-0.0601,Hold,59.29,excess_return,81.6,0.0,28.14,0.26,0.2533,0.044,0.1035,0.025
+PNC,"The PNC Financial Services Group, Inc.",Financials,"Pittsburgh, Pennsylvania, USA",199.09,2026-12-18,165.54,123.75,219.24,-0.1685,Reduce,170.15,excess_return,79.1,0.0,21.62,0.27,0.26,0.044,0.1035,0.025
+TFC,Truist Financial Corporation,Financials,"Charlotte, North Carolina, USA",42.1,2026-12-18,38.54,28.94,50.41,-0.0845,Hold,55.5,excess_return,51.4,0.0,21.95,0.24,0.24,0.1576,0.1085,0.025
+AIG,"American International Group, Inc.",Financials,"New York, New York, USA",74.48,2026-12-18,76.58,57.14,100.93,0.0282,Hold,93.21,excess_return,38.9,8.0,27.5,0.13,0.1667,0.0159,0.0985,0.024
+MET,"MetLife, Inc.",Financials,"New York, New York, USA",89.32,2026-12-18,75.23,58.83,95.68,-0.1577,Reduce,143.71,excess_return,56.8,-0.05,81.87,0.075,0.1012,0.1159,0.0985,0.024
+APO,"Apollo Global Management, Inc.",Financials,"New York, New York, USA",114.12,2026-12-18,203.55,146.24,281.21,0.7836,Strong Buy,145.25,dcf,67.4,0.0,26.09,0.25,0.2467,0.0887,0.1085,0.028
+AJG,Arthur J. Gallagher & Co.,Financials,"Rolling Meadows, Illinois, USA",280.49,2026-12-18,433.39,275.84,660.03,0.5451,Strong Buy,170.12,dcf,71.9,11.76,15.68,0.21,0.22,0.1515,0.0835,0.028
+MELI,"MercadoLibre, Inc.",Global & Emerging Markets,"Montevideo, Uruguay",1456.64,2026-12-18,4437.63,3018.66,6363.3,2.0465,Strong Buy,2163.2,dcf,73.9,9.03,38.53,0.15,0.1517,0.2917,0.1185,0.03
+SE,Sea Limited,Global & Emerging Markets,Singapore,74.94,2026-12-18,254.6,174.62,363.97,2.3974,Strong Buy,139.32,dcf,42.5,-1.69,27.28,0.13,0.1383,0.2776,0.1185,0.03
+CPNG,"Coupang, Inc.",Global & Emerging Markets,"Seattle, Washington, USA / Seoul, South Korea",18.05,2026-12-18,16.66,8.23,29.88,-0.0773,Hold,9.64,dcf,32.4,-3.68,36.21,0.03,0.0405,0.0741,0.1035,0.028
+NU,Nu Holdings Ltd.,Global & Emerging Markets,"São Paulo, Brazil",12.76,2026-12-18,11.67,8.88,15.17,-0.0851,Hold,13.74,excess_return,61.6,0.0,20.77,0.16,0.1583,0.2917,0.1335,0.035
+JD,"JD.com, Inc.",Global & Emerging Markets,"Beijing, China",26.27,2026-12-18,68.89,36.74,118.25,1.6224,Strong Buy,54.2,dcf,37.2,-15.0,180.0,0.03,0.0405,0.0178,0.1135,0.025
+BIDU,"Baidu, Inc.",Global & Emerging Markets,"Beijing, China",62.15,2026-12-18,97.48,79.22,123.4,0.5685,Strong Buy,86.86,dcf,21.2,-15.0,18.0,0.08,0.105,-0.0036,0.1185,0.024
+NTES,"NetEase, Inc.",Global & Emerging Markets,"Hangzhou, China",107.13,2026-12-18,122.73,97.7,156.47,0.1457,Buy,112.17,dcf,68.6,-18.0,15.5,0.33,0.2717,0.0382,0.1085,0.026
+HDB,HDFC Bank Limited,Global & Emerging Markets,"Mumbai, India",28.64,2026-12-18,19.76,14.64,26.44,-0.3099,Sell,22.9,excess_return,146.3,0.0,21.0,0.36,0.2917,0.2297,0.1235,0.035
+IBN,ICICI Bank Limited,Global & Emerging Markets,"Mumbai, India",36.87,2026-12-18,20.96,15.37,28.28,-0.4315,Sell,22.93,excess_return,129.2,0.0,15.0,0.38,0.305,0.2297,0.1235,0.035
+SONY,Sony Group Corporation,Global & Emerging Markets,"Tokyo, Japan",25.47,2026-12-18,31.04,19.13,48.6,0.2185,Buy,15.45,dcf,151.9,5.0,78.0,0.09,0.1117,0.08,0.0885,0.022
+TCOM,Trip.com Group Limited,Global & Emerging Markets,"Shanghai, China",42.43,2026-12-18,77.72,59.21,102.46,0.8317,Strong Buy,62.04,dcf,27.6,-6.0,8.8,0.3,0.2517,0.1132,0.1135,0.026
+HMC,"Honda Motor Co., Ltd.",Autos & Mobility,"Tokyo, Japan",33.47,2026-12-18,49.37,,132.96,0.4751,Strong Buy,19.96,dcf,42.9,35.0,145.0,0.03,0.0317,0.0779,0.0885,0.02
+LI,Li Auto Inc.,Autos & Mobility,"Beijing, China",11.68,2026-12-18,11.52,9.79,14.19,-0.0136,Hold,11.5,dcf,13.6,-10.0,16.0,0.03,0.0317,-0.0669,0.1335,0.03
+NIO,NIO Inc.,Autos & Mobility,"Shanghai, China",2.67,2026-12-18,0.27,,2.16,-0.8977,Sell,2.33,dcf,6.1,1.0,11.0,-0.1,0.03,0.1627,0.1635,0.03
+XPEV,XPeng Inc.,Autos & Mobility,"Guangzhou, China",9.35,2026-12-18,4.93,3.13,9.27,-0.4724,Sell,9.18,dcf,9.0,-3.0,11.0,0.0,0.0117,0.1441,0.1535,0.03
+APTV,Aptiv PLC,Autos & Mobility,"Schaffhausen, Switzerland",36.25,2026-12-18,34.39,12.91,66.59,-0.0513,Hold,60.61,dcf,7.5,4.69,16.82,0.1,0.0783,-0.0722,0.1035,0.025
+CVNA,Carvana Co.,Autos & Mobility,"Tempe, Arizona, USA",79.66,2026-12-18,45.47,18.57,84.89,-0.4292,Sell,26.15,dcf,87.9,2.18,40.93,0.04,0.0383,0.2893,0.1335,0.03
+MBLY,Mobileye Global Inc.,Autos & Mobility,"Jerusalem, Israel",4.8,2026-12-18,5.98,4.71,7.73,0.2464,Buy,7.95,dcf,4.1,-1.3,2.07,0.2,0.145,0.0341,0.1235,0.03
+AMX,"América Movil, S.A.B. de C.V.",Telecom & Media,"Mexico City, Mexico",24.63,2026-12-18,20.39,10.27,34.78,-0.1721,Reduce,29.73,dcf,75.1,32.0,48.0,0.13,0.1317,0.0404,0.1035,0.025
+VOD,Vodafone Group Plc,Telecom & Media,"Newbury, England",15.89,2026-12-18,21.1,7.87,40.61,0.3278,Strong Buy,17.66,dcf,36.8,30.0,45.8709,0.07,0.0917,0.0726,0.0885,0.015
+BCE,BCE Inc.,Telecom & Media,"Verdun, Quebec, Canada",20.79,2026-12-18,10.2,,32.0,-0.5096,Sell,0.93,dcf,19.4,29.0,17.3125,0.088,0.136,0.0191,0.0785,0.015
+TU,TELUS Corporation,Telecom & Media,"Vancouver, British Columbia, Canada",9.79,2026-12-18,1.74,,10.68,-0.8222,Sell,1.22,dcf,15.6,21.0,14.0069,0.089,0.103,0.0029,0.0785,0.02
+LYV,"Live Nation Entertainment, Inc.",Telecom & Media,"Beverly Hills, California, USA",190.57,2026-12-18,156.56,90.74,253.91,-0.1785,Reduce,200.75,dcf,44.4,1.49,25.34,0.06,0.081,0.089,0.1035,0.028
+TTWO,"Take-Two Interactive Software, Inc.",Telecom & Media,"New York, New York, USA",210.01,2026-12-18,23.38,3.4,55.35,-0.8887,Sell,18.12,dcf,39.3,2.0,6.41,0.03,0.0405,0.1208,0.0935,0.028
+RBLX,Roblox Corporation,Telecom & Media,"San Mateo, California, USA",71.85,2026-12-18,39.95,28.68,55.22,-0.444,Sell,62.34,dcf,51.4,-0.08,5.9,0.22,0.1917,0.1787,0.1135,0.03
+OMC,Omnicom Group Inc.,Telecom & Media,"New York, New York, USA",86.29,2026-12-18,127.34,72.58,208.16,0.4758,Strong Buy,151.97,dcf,23.5,6.22,23.35,0.1,0.11,0.026,0.0885,0.02
+FOXA,Fox Corporation,Telecom & Media,"New York, New York, USA",68.42,2026-12-18,114.33,75.99,168.75,0.671,Strong Buy,166.6,dcf,28.9,2.0,17.69,0.16,0.15,0.0671,0.0885,0.015
+NBIS,Nebius Group N.V.,Frontier & High-Momentum,"Amsterdam, Netherlands",106.17,2026-12-18,45.41,24.09,73.05,-0.5723,Sell,240.17,dcf,28.9,6.77,2.0,-0.2,0.2,0.4342,0.1435,0.03
+CRCL,"Circle Internet Group, Inc.",Frontier & High-Momentum,"New York, New York, USA",45.58,2026-12-18,27.93,19.4,40.03,-0.3873,Sell,46.36,dcf,11.6,-1.7,2.89,0.08,0.07,0.218,0.1335,0.03
+SOFI,"SoFi Technologies, Inc.",Frontier & High-Momentum,"San Francisco, California, USA",13.13,2026-12-18,7.26,5.07,10.21,-0.4474,Sell,9.97,excess_return,17.0,3.86,2.72,0.15,0.1167,0.1751,0.1335,0.03
+SMCI,"Super Micro Computer, Inc.",Frontier & High-Momentum,"San Jose, California, USA",26.06,2026-12-18,34.51,7.38,76.17,0.3241,Strong Buy,63.81,dcf,17.1,1.75,47.34,0.02,0.027,0.1444,0.1235,0.028
+ALAB,"Astera Labs, Inc.",Frontier & High-Momentum,"Santa Clara, California, USA",240.62,2026-12-18,97.21,72.05,130.11,-0.596,Sell,148.01,dcf,41.7,-0.21,1.47,0.33,0.25,0.3213,0.1235,0.032
+RDDT,"Reddit, Inc.",Frontier & High-Momentum,"San Francisco, California, USA",107.84,2026-12-18,144.43,107.91,192.59,0.3393,Strong Buy,274.05,dcf,20.8,-1.36,2.95,0.33,0.25,0.253,0.1185,0.03
+AFRM,"Affirm Holdings, Inc.",Frontier & High-Momentum,"San Francisco, California, USA",68.31,2026-12-18,31.29,14.68,53.69,-0.5419,Sell,95.89,dcf,23.2,8.18,4.42,0.18,0.1367,0.2524,0.1335,0.03
+DASH,"DoorDash, Inc.",Software & Internet,"San Francisco, California, USA",171.67,2026-12-18,326.1,224.85,465.28,0.8996,Strong Buy,320.89,dcf,74.8,-1.0,16.89,0.17,0.1867,0.2595,0.1035,0.03
+APH,Amphenol Corporation,Semiconductors & AI Hardware,"Wallingford, Connecticut, USA",78.62,2026-12-18,100.18,67.38,145.74,0.2743,Buy,136.19,dcf,194.1,10.0,31.59,0.17,0.1833,0.2637,0.0985,0.03
+DELL,Dell Technologies Inc.,Semiconductors & AI Hardware,"Round Rock, Texas, USA",354.25,2026-12-18,303.73,158.71,520.12,-0.1426,Reduce,635.33,dcf,225.2,20.0,177.12,0.05,0.0675,0.0869,0.1035,0.025
+ZS,"Zscaler, Inc.",Software & Internet,"San Jose, California, USA",284.45,2026-12-18,190.17,138.21,260.09,-0.3314,Sell,147.78,dcf,46.4,-1.5,3.51,0.26,0.2467,0.2058,0.1085,0.03
+FICO,Fair Isaac Corporation,Software & Internet,"Bozeman, Montana, USA",633.16,2026-12-18,1353.16,878.67,2004.11,1.1372,Strong Buy,800.4,dcf,13.7,5.04,2.54,0.33,0.2933,0.222,0.0935,0.03
+PAYX,"Paychex, Inc.",Software & Internet,"Rochester, New York, USA",109.81,2026-12-18,159.44,107.1,232.69,0.452,Strong Buy,96.16,dcf,39.1,3.5,6.59,0.3,0.2733,0.1397,0.0885,0.028
+BDX,"Becton, Dickinson and Company",Healthcare & Pharmaceuticals,"Franklin Lakes, New Jersey, USA",207.93,2026-12-18,100.29,46.05,181.09,-0.5177,Sell,162.66,dcf,56.6,15.0,20.1,0.14,0.15,-0.0276,0.0835,0.025
+COR,"Cencora, Inc.",Healthcare & Pharmaceuticals,"Conshohocken, Pennsylvania, USA",351.93,2026-12-18,508.65,2.05,1628.12,0.4453,Strong Buy,454.36,dcf,67.1,6.39,335.74,0.011,0.015,0.05,0.0835,0.025
+ALNY,"Alnylam Pharmaceuticals, Inc.",Healthcare & Pharmaceuticals,"Cambridge, Massachusetts, USA",172.37,2026-12-18,183.81,116.24,280.35,0.0664,Hold,201.27,dcf,23.1,0.99,4.86,0.1,0.1233,0.2624,0.1035,0.035
+GEHC,GE HealthCare Technologies Inc.,Healthcare & Pharmaceuticals,"Chicago, Illinois, USA",77.92,2026-12-18,92.65,51.03,154.76,0.1891,Buy,87.54,dcf,35.2,7.2,21.59,0.08,0.108,0.0687,0.0885,0.025
+IBKR,"Interactive Brokers Group, Inc.",Financials,"Greenwich, Connecticut, USA",81.37,2026-12-18,34.7,25.43,47.09,-0.5736,Sell,32.94,dcf,138.6,0.0,6.5,0.45,0.38,0.123,0.1035,0.03
+BK,The Bank of New York Mellon Corporation,Financials,"New York, New York, USA",140.61,2026-12-18,88.11,68.72,112.28,-0.3733,Sell,91.36,excess_return,98.4,0.0,20.0,0.24,0.25,0.046,0.0935,0.025
+TRV,"The Travelers Companies, Inc.",Financials,"New York, New York, USA",380.27,2026-12-18,336.01,253.27,443.28,-0.1164,Hold,364.81,excess_return,77.9,0.0,47.61,0.12,0.16,0.0154,0.0885,0.025
+ALL,The Allstate Corporation,Financials,"Northbrook, Illinois, USA",256.24,2026-12-18,289.66,217.0,384.0,0.1304,Buy,315.93,excess_return,64.8,0.0,69.57,0.08,0.108,0.0506,0.0935,0.025
+MSCI,MSCI Inc.,Financials,"New York, New York, USA",635.79,2026-12-18,422.3,271.88,631.03,-0.3358,Sell,434.4,dcf,45.5,6.46,3.39,0.46,0.3867,0.1052,0.0885,0.03
+ARES,Ares Management Corporation,Financials,"New York, New York, USA",128.29,2026-12-18,109.07,62.71,172.16,-0.1498,Reduce,114.86,dcf,28.7,12.27,8.37,0.25,0.2467,0.0761,0.1085,0.03
+AZO,"AutoZone, Inc.","Consumer, Retail & Luxury","Memphis, Tennessee, USA",2929.2,2026-12-18,2756.25,1450.62,4754.81,-0.059,Hold,3180.48,dcf,47.2,9.0,20.27,0.1,0.1067,0.0717,0.0835,0.028
+HLT,Hilton Worldwide Holdings Inc.,"Consumer, Retail & Luxury","McLean, Virginia, USA",350.59,2026-12-18,161.29,86.82,270.33,-0.54,Sell,206.07,dcf,78.0,12.58,12.49,0.18,0.16,0.0776,0.0885,0.03
+RCL,Royal Caribbean Cruises Ltd.,"Consumer, Retail & Luxury","Miami, Florida, USA",325.23,2026-12-18,128.61,58.84,228.5,-0.6046,Sell,197.27,dcf,87.0,21.5,19.1,0.15,0.14,0.0856,0.0985,0.028
+ROST,"Ross Stores, Inc.","Consumer, Retail & Luxury","Dublin, California, USA",199.29,2026-12-18,220.49,138.15,344.6,0.1064,Hold,224.26,dcf,63.7,-3.5,25.27,0.09,0.1,0.1079,0.0885,0.028
+UL,Unilever PLC,"Consumer, Retail & Luxury","London, England",63.89,2026-12-18,20.17,7.71,39.19,-0.6843,Sell,37.98,dcf,137.6,28.0,48.5673,0.11,0.1133,-0.0443,0.0835,0.025
+CEG,Constellation Energy Corporation,Energy & Materials,"Baltimore, Maryland, USA",273.67,2026-12-18,278.53,158.1,453.12,0.0178,Hold,176.29,dcf,97.0,22.78,34.28,0.08,0.15,0.1009,0.0885,0.025
+VST,Vistra Corp.,Energy & Materials,"Irving, Texas, USA",139.86,2026-12-18,159.29,92.05,254.51,0.1389,Buy,243.94,dcf,46.9,17.0,20.06,0.15,0.18,0.0719,0.0935,0.025
+KMI,"Kinder Morgan, Inc.",Energy & Materials,"Houston, Texas, USA",32.53,2026-12-18,18.48,8.1,33.24,-0.432,Sell,26.51,dcf,72.5,32.0,18.35,0.2,0.21,0.044,0.0835,0.02
+NEM,Newmont Corporation,Energy & Materials,"Denver, Colorado, USA",106.12,2026-12-18,111.89,81.29,153.88,0.0543,Hold,167.84,dcf,110.3,-2.0,26.31,0.3,0.25,0.0529,0.0935,0.02
+ECL,Ecolab Inc.,Energy & Materials,"Saint Paul, Minnesota, USA",302.02,2026-12-18,160.67,87.12,270.36,-0.468,Sell,156.43,dcf,84.7,12.47,17.27,0.13,0.15,0.056,0.0835,0.028
+BP,BP p.l.c.,Energy & Materials,"London, England",41.86,2026-12-18,39.91,10.59,85.12,-0.0467,Hold,54.4,dcf,109.6,49.64,237.07,0.04,0.05,0.014,0.0935,0.015
+AEP,"American Electric Power Company, Inc.",Energy & Materials,"Columbus, Ohio, USA",124.0,2026-12-18,83.23,15.69,186.45,-0.3288,Sell,83.49,dcf,67.5,54.0,22.87,0.14,0.16,0.064,0.0735,0.025
+PH,Parker-Hannifin Corporation,Industrials & Defence,"Cleveland, Ohio, USA",939.69,2026-12-18,541.49,306.18,886.03,-0.4238,Sell,760.2,dcf,118.5,16.77,22.11,0.16,0.1433,0.103,0.0885,0.028
+TT,Trane Technologies plc,Industrials & Defence,"Swords, Ireland",396.3,2026-12-18,326.74,200.27,515.46,-0.1755,Reduce,455.47,dcf,86.8,3.5,22.96,0.13,0.1233,0.0954,0.0885,0.03
+PWR,"Quanta Services, Inc.",Industrials & Defence,"Houston, Texas, USA",658.01,2026-12-18,615.41,319.99,1066.94,-0.0647,Hold,711.27,dcf,99.2,4.5,36.8,0.05,0.0675,0.2151,0.0935,0.03
+CTAS,Cintas Corporation,Industrials & Defence,"Mason, Ohio, USA",224.49,2026-12-18,117.21,73.06,183.28,-0.4779,Sell,145.74,dcf,89.1,2.3,11.36,0.17,0.15,0.0912,0.0835,0.03
+HWM,Howmet Aerospace Inc.,Industrials & Defence,"Pittsburgh, Pennsylvania, USA",240.38,2026-12-18,96.91,60.84,149.16,-0.5969,Sell,149.52,dcf,95.6,2.8,9.68,0.15,0.1367,0.1528,0.0935,0.03
+AXON,"Axon Enterprise, Inc.",Industrials & Defence,"Scottsdale, Arizona, USA",440.81,2026-12-18,161.49,103.26,243.01,-0.6336,Sell,297.08,dcf,35.8,1.41,3.32,0.15,0.1367,0.2084,0.1085,0.032
+JCI,Johnson Controls International plc,Industrials & Defence,"Cork, Ireland",142.39,2026-12-18,93.85,51.6,157.53,-0.3409,Sell,108.67,dcf,86.2,9.0,25.72,0.1,0.1033,0.0875,0.0885,0.028
+SNDK,Sandisk Corporation,Semiconductors & AI Hardware,"Milpitas, California, USA",92.32,2026-12-18,132.3,102.18,171.76,0.4331,Strong Buy,444.65,dcf,105.1,-5.0,29.0,0.45,0.37,0.0393,0.1185,0.025
+GLW,Corning Incorporated,Semiconductors & AI Hardware,"Corning, New York, USA",111.62,2026-12-18,69.98,42.9,109.03,-0.3731,Sell,85.58,dcf,96.1,6.0,17.52,0.1,0.1367,0.1386,0.0935,0.027
+LITE,Lumentum Holdings Inc.,Semiconductors & AI Hardware,"San Jose, California, USA",691.19,2026-12-18,224.14,151.92,323.84,-0.6757,Sell,265.69,dcf,62.6,0.13,3.33,0.12,0.15,0.2746,0.1085,0.03
+HPE,Hewlett Packard Enterprise Company,Semiconductors & AI Hardware,"Spring, Texas, USA",48.32,2026-12-18,52.08,23.78,94.27,0.0778,Hold,77.15,dcf,64.1,12.0,42.94,0.045,0.0607,0.2024,0.0985,0.02
+ASX,"ASE Technology Holding Co., Ltd.",Semiconductors & AI Hardware,"Kaohsiung, Taiwan",33.46,2026-12-18,13.52,5.66,25.52,-0.5959,Sell,17.0,dcf,72.8,5.0,22.4,0.04,0.054,0.1684,0.0985,0.025
+TEL,TE Connectivity plc,Semiconductors & AI Hardware,"Galway, Ireland",214.4,2026-12-18,318.09,209.95,471.4,0.4836,Strong Buy,442.41,dcf,62.1,4.5,19.78,0.17,0.1833,0.1209,0.0915,0.026
+COHR,Coherent Corp.,Semiconductors & AI Hardware,"Saxonburg, Pennsylvania, USA",293.34,2026-12-18,78.03,41.6,130.88,-0.734,Sell,111.29,dcf,57.8,2.5,7.71,0.06,0.081,0.1968,0.1085,0.028
+KEYS,"Keysight Technologies, Inc.",Semiconductors & AI Hardware,"Santa Rosa, California, USA",332.78,2026-12-18,311.62,216.02,444.65,-0.0636,Hold,426.96,dcf,56.6,-0.41,7.08,0.21,0.21,0.1928,0.0935,0.027
+CIEN,Ciena Corporation,Semiconductors & AI Hardware,"Hanover, Maryland, USA",293.31,2026-12-18,226.65,151.27,331.41,-0.2273,Reduce,299.61,dcf,41.6,1.16,6.29,0.13,0.1567,0.2194,0.1035,0.028
+STM,STMicroelectronics N.V.,Semiconductors & AI Hardware,"Geneva, Switzerland",47.07,2026-12-18,9.23,1.92,20.76,-0.8039,Sell,15.64,dcf,42.9,3.04,13.42,0.03,0.0405,0.0975,0.0985,0.025
+CLS,Celestica Inc.,Semiconductors & AI Hardware,"Toronto, Canada",243.8,2026-12-18,160.36,85.88,271.23,-0.3422,Sell,253.98,dcf,43.6,0.3,18.87,0.045,0.06,0.1708,0.1085,0.028
+CRDO,Credo Technology Group Holding Ltd,Semiconductors & AI Hardware,"San Jose, California, USA",102.41,2026-12-18,105.33,77.11,142.81,0.0285,Hold,136.08,dcf,19.2,-0.55,1.79,0.27,0.25,0.2861,0.1135,0.032
+NTAP,"NetApp, Inc.",Semiconductors & AI Hardware,"San Jose, California, USA",198.07,2026-12-18,247.6,172.01,352.57,0.2501,Buy,335.42,dcf,38.9,0.0,7.84,0.22,0.2167,0.1461,0.0935,0.025
+EBAY,eBay Inc.,Software & Internet,"San Jose, California, USA",101.08,2026-12-18,159.4,103.19,238.62,0.5769,Strong Buy,88.88,dcf,44.4,5.57,12.01,0.17,0.1867,0.1568,0.0885,0.022
+XYZ,"Block, Inc.",Software & Internet,"Oakland, California, USA",73.85,2026-12-18,76.25,48.75,115.6,0.0325,Hold,61.97,dcf,44.4,1.25,25.06,0.085,0.1148,0.0698,0.1085,0.028
+RELX,RELX PLC,Software & Internet,"London, United Kingdom",41.18,2026-12-18,26.72,16.6,41.36,-0.3512,Sell,26.67,dcf,71.7,9.0,12.0704,0.26,0.2467,0.0198,0.0815,0.026
+TRI,Thomson Reuters Corporation,Software & Internet,"Toronto, Canada",100.23,2026-12-18,85.15,56.7,126.21,-0.1504,Reduce,62.03,dcf,62.1,1.5,7.91,0.26,0.2467,0.087,0.0815,0.027
+EXPE,"Expedia Group, Inc.",Software & Internet,"Seattle, Washington, USA",234.95,2026-12-18,560.37,377.01,817.58,1.3851,Strong Buy,392.04,dcf,28.2,0.5,15.92,0.14,0.1667,0.1292,0.0985,0.025
+TWLO,Twilio Inc.,Software & Internet,"San Francisco, California, USA",168.91,2026-12-18,217.15,149.34,310.72,0.2856,Buy,155.79,dcf,26.1,-0.07,5.58,0.17,0.1867,0.1814,0.1035,0.028
+MDB,"MongoDB, Inc.",Software & Internet,"New York, New York, USA",270.38,2026-12-18,242.76,170.16,342.62,-0.1021,Hold,165.71,dcf,21.8,-0.87,2.87,0.16,0.18,0.2191,0.1085,0.032
+FIG,"Figma, Inc.",Software & Internet,"San Francisco, California, USA",14.72,2026-12-18,21.2,15.44,28.92,0.44,Strong Buy,18.98,dcf,7.8,-0.51,1.4,0.24,0.2333,0.2169,0.1135,0.032
+PINS,"Pinterest, Inc.",Software & Internet,"San Francisco, California, USA",19.77,2026-12-18,40.43,28.47,56.6,1.0448,Strong Buy,35.46,dcf,11.3,0.33,4.61,0.2,0.2067,0.1538,0.1135,0.028
+ARGX,argenx SE,Healthcare & Pharmaceuticals,"Amsterdam, Netherlands",1124.52,2026-12-18,778.33,533.7,1119.54,-0.3079,Sell,820.02,dcf,70.7,0.92,5.64,0.25,0.2233,0.203,0.0935,0.03
+TAK,Takeda Pharmaceutical Company Limited,Healthcare & Pharmaceuticals,"Tokyo, Japan",20.92,2026-12-18,27.3,15.78,43.83,0.3052,Strong Buy,28.56,dcf,67.2,26.0,28.4,0.19,0.1833,0.0625,0.0785,0.015
+CAH,"Cardinal Health, Inc.",Healthcare & Pharmaceuticals,"Dublin, Ohio, USA",268.2,2026-12-18,338.78,8.94,1145.31,0.2632,Buy,359.31,dcf,62.1,3.55,256.2,0.011,0.013,0.0939,0.0885,0.026
+NTRA,"Natera, Inc.",Healthcare & Pharmaceuticals,"Austin, Texas, USA",313.08,2026-12-18,57.17,35.38,89.74,-0.8174,Sell,56.06,dcf,45.1,-1.2,2.91,0.05,0.0675,0.2268,0.1035,0.032
+MDLN,Medline Inc.,Healthcare & Pharmaceuticals,"Northfield, Illinois, USA",41.8,2026-12-18,37.56,17.98,67.44,-0.1013,Hold,27.98,dcf,55.0,11.0,30.65,0.06,0.081,0.0959,0.0885,0.025
+TEVA,Teva Pharmaceutical Industries Limited,Healthcare & Pharmaceuticals,"Tel Aviv, Israel",39.82,2026-12-18,19.57,9.33,34.21,-0.5086,Sell,33.46,dcf,46.4,13.5,16.97,0.13,0.1433,0.0271,0.0935,0.02
+RMD,ResMed Inc.,Healthcare & Pharmaceuticals,"San Diego, California, USA",240.82,2026-12-18,272.84,191.0,388.1,0.133,Buy,407.87,dcf,33.9,-0.8,5.62,0.31,0.2633,0.089,0.0885,0.028
+INSM,Insmed Incorporated,Healthcare & Pharmaceuticals,"Bridgewater, New Jersey, USA",170.4,2026-12-18,116.52,78.55,167.48,-0.3162,Sell,55.43,dcf,37.4,0.33,1.52,-0.3,0.25,0.3976,0.1035,0.03
+HIMS,"Hims & Hers Health, Inc.",Healthcare & Pharmaceuticals,"San Francisco, California, USA",13.31,2026-12-18,21.09,11.58,34.67,0.5844,Strong Buy,23.64,dcf,3.1,0.76,2.86,0.06,0.081,0.1905,0.1185,0.028
+TEM,"Tempus AI, Inc.",Healthcare & Pharmaceuticals,"Chicago, Illinois, USA",67.71,2026-12-18,,,5.64,,Sell,22.85,dcf,12.3,0.6,1.52,-0.06,0.0167,0.2227,0.1185,0.032
+MUFG,"Mitsubishi UFJ Financial Group, Inc.",Financials,"Tokyo, Japan",18.71,2026-12-18,14.13,10.24,19.24,-0.2447,Reduce,15.82,excess_return,222.0,0.0,44.7,0.27,0.26,0.0419,0.0935,0.02
+TD,The Toronto-Dominion Bank,Financials,"Toronto, Canada",107.59,2026-12-18,80.59,60.22,107.02,-0.2509,Reduce,117.67,excess_return,177.0,0.0,43.4,0.24,0.24,0.038,0.0915,0.024
+SAN,"Banco Santander, S.A.",Financials,"Madrid, Spain",10.83,2026-12-18,10.89,8.32,14.16,0.006,Hold,17.67,excess_return,157.6,0.0,63.986,0.29,0.2733,0.1624,0.1085,0.022
+UBS,UBS Group AG,Financials,"Zurich, Switzerland",42.62,2026-12-18,41.77,31.94,54.02,-0.0199,Hold,24.13,excess_return,110.9,0.0,35.64,0.17,0.1933,0.036,0.0985,0.022
+SMFG,"Sumitomo Mitsui Financial Group, Inc.",Financials,"Tokyo, Japan",21.67,2026-12-18,15.28,10.97,20.97,-0.2949,Reduce,18.88,excess_return,164.7,0.0,29.0,0.3,0.28,0.0419,0.0935,0.02
+BBVA,"Banco Bilbao Vizcaya Argentaria, S.A.",Financials,"Bilbao, Spain",22.25,2026-12-18,24.77,19.64,31.09,0.1131,Hold,27.83,excess_return,122.6,0.0,37.9422,0.3,0.28,0.042,0.1085,0.025
+ITUB,Itau Unibanco Holding S.A.,Financials,"Sao Paulo, Brazil",6.73,2026-12-18,6.36,5.22,7.73,-0.0545,Hold,9.14,excess_return,78.1,0.0,27.7,0.3,0.28,0.1817,0.1335,0.035
+BN,Brookfield Corporation,Financials,"Toronto, Canada",41.35,2026-12-18,51.31,29.31,83.59,0.2409,Buy,35.17,dcf,92.5,14.0,82.36,0.07,0.0945,0.06,0.1035,0.028
+MFC,Manulife Financial Corporation,Financials,"Toronto, Canada",39.83,2026-12-18,41.61,32.19,53.49,0.0448,Hold,38.21,excess_return,65.9,0.0,23.3,0.23,0.2333,0.0683,0.0985,0.025
+AFL,Aflac Incorporated,Financials,"Columbus, Georgia, USA",113.63,2026-12-18,97.18,73.72,127.28,-0.1447,Reduce,70.42,excess_return,57.0,3.0,16.7,0.2,0.2133,-0.0212,0.0835,0.02
+NDAQ,"Nasdaq, Inc.",Financials,"New York, New York, USA",112.26,2026-12-18,132.28,86.46,197.25,0.1784,Buy,126.72,dcf,62.3,8.5,9.05,0.34,0.3067,0.1048,0.0835,0.028
+KLAR,Klarna Group plc,Financials,"Stockholm, Sweden",15.39,2026-12-18,5.98,1.6,12.62,-0.6111,Sell,3.38,dcf,5.8,0.0,4.13,0.02,0.027,0.1732,0.1335,0.03
+CHYM,"Chime Financial, Inc.",Financials,"San Francisco, California, USA",33.98,2026-12-18,13.89,9.02,20.84,-0.5911,Sell,5.55,dcf,12.9,-0.54,2.49,0.06,0.081,0.1811,0.1235,0.03
+BUD,Anheuser-Busch InBev SA/NV,"Consumer, Retail & Luxury","Leuven, Belgium",74.76,2026-12-18,103.01,52.1,178.89,0.3778,Strong Buy,98.1,dcf,134.4,73.85,58.29,0.18,0.16,0.0829,0.0785,0.025
+BTI,British American Tobacco p.l.c.,"Consumer, Retail & Luxury","London, United Kingdom",56.66,2026-12-18,36.33,21.09,57.4,-0.3588,Sell,87.04,dcf,122.1,38.0,32.6784,0.3,0.24,0.0135,0.0885,0.015
+DEO,Diageo plc,"Consumer, Retail & Luxury","London, United Kingdom",98.12,2026-12-18,117.67,61.5,200.86,0.1992,Buy,95.77,dcf,54.6,21.0,19.6,0.14,0.1333,0.1409,0.0815,0.024
+KDP,Keurig Dr Pepper Inc.,"Consumer, Retail & Luxury","Burlington, Massachusetts and Frisco, Texas, USA",33.32,2026-12-18,59.74,28.89,105.98,0.793,Strong Buy,30.17,dcf,45.3,28.56,23.04,0.11,0.1133,0.1937,0.0785,0.022
+GRMN,Garmin Ltd.,"Consumer, Retail & Luxury","Olathe, Kansas, USA",274.54,2026-12-18,181.05,125.36,260.75,-0.3405,Sell,236.83,dcf,52.9,-2.04,7.85,0.19,0.1667,0.1046,0.0915,0.027
+EL,The Estee Lauder Companies Inc.,"Consumer, Retail & Luxury","New York, New York, USA",107.63,2026-12-18,55.06,26.86,98.27,-0.4884,Sell,52.16,dcf,39.0,4.05,15.12,0.06,0.08,0.0582,0.0885,0.025
+HSY,The Hershey Company,"Consumer, Retail & Luxury","Hershey, Pennsylvania, USA",168.76,2026-12-18,60.66,28.66,109.43,-0.6406,Sell,71.95,dcf,33.9,5.0,7.9,0.12,0.12,0.0122,0.0785,0.023
+CCL,Carnival Corporation Ltd.,"Consumer, Retail & Luxury","Miami, Florida, USA",31.25,2026-12-18,21.79,8.15,41.59,-0.3027,Sell,34.28,dcf,42.0,22.69,27.12,0.11,0.1133,0.052,0.0985,0.025
+DG,Dollar General Corporation,"Consumer, Retail & Luxury","Goodlettsville, Tennessee, USA",141.21,2026-12-18,202.36,91.55,380.69,0.433,Strong Buy,185.57,dcf,31.2,3.07,44.15,0.04,0.054,0.0476,0.0835,0.024
+LULU,lululemon athletica inc.,"Consumer, Retail & Luxury","Vancouver, Canada",90.66,2026-12-18,136.62,91.95,201.43,0.5069,Strong Buy,188.33,dcf,10.0,-1.0,10.93,0.1,0.1067,0.0008,0.1035,0.025
+DKNG,DraftKings Inc.,"Consumer, Retail & Luxury","Boston, Massachusetts, USA",17.05,2026-12-18,19.38,11.65,30.44,0.1367,Buy,23.52,dcf,8.5,0.6,6.38,0.07,0.0867,0.1233,0.1185,0.028
+SCCO,Southern Copper Corporation,Energy & Materials,"Phoenix, Arizona, USA",142.08,2026-12-18,107.11,75.71,150.29,-0.2461,Reduce,121.19,dcf,120.0,2.5,17.05,0.3,0.3,0.0537,0.0935,0.025
+PBR,Petroleo Brasileiro S.A. - Petrobras,Energy & Materials,"Rio de Janeiro, Brazil",16.13,2026-12-18,17.08,9.79,26.94,0.0591,Hold,64.64,dcf,100.3,60.0,105.9,0.17,0.16,0.014,0.1285,0.02
+VLO,Valero Energy Corporation,Energy & Materials,"San Antonio, Texas, USA",357.36,2026-12-18,366.47,199.69,631.0,0.0255,Hold,537.4,dcf,99.7,-16.34,150.05,0.05,0.04,0.0099,0.0935,0.02
+EQNR,Equinor ASA,Energy & Materials,"Stavanger, Norway",37.72,2026-12-18,44.55,24.68,74.23,0.1812,Buy,64.09,dcf,89.9,12.0,121.02,0.075,0.075,0.0059,0.0935,0.015
+ENB,Enbridge Inc.,Energy & Materials,"Calgary, Canada",47.49,2026-12-18,56.99,21.88,112.28,0.2001,Buy,52.5,dcf,105.8,72.0,63.3264,0.11,0.13,0.036,0.0685,0.022
+CNQ,Canadian Natural Resources Limited,Energy & Materials,"Calgary, Canada",44.43,2026-12-18,43.38,28.75,63.76,-0.0237,Hold,53.12,dcf,91.3,12.5,33.0278,0.21,0.21,0.022,0.0935,0.02
+AEM,Agnico Eagle Mines Limited,Energy & Materials,"Toronto, Canada",167.26,2026-12-18,116.25,85.1,159.06,-0.305,Sell,165.71,dcf,122.5,-3.0,15.0,0.36,0.3,0.0488,0.0885,0.02
+EPD,Enterprise Products Partners L.P.,Energy & Materials,"Houston, Texas, USA",36.99,2026-12-18,42.18,17.74,80.95,0.1404,Buy,36.54,dcf,79.9,33.0,63.76,0.075,0.09,0.034,0.0735,0.022
+ET,Energy Transfer LP,Energy & Materials,"Dallas, Texas, USA",19.05,2026-12-18,22.77,2.05,56.18,0.1953,Buy,26.26,dcf,65.6,67.92,123.69,0.05,0.06,0.034,0.0785,0.022
+B,Barrick Mining Corporation,Energy & Materials,"Toronto, Canada",34.64,2026-12-18,35.6,25.53,49.54,0.0277,Hold,54.0,dcf,80.9,-1.5,21.64,0.24,0.22,0.0529,0.0935,0.02
+VALE,Vale S.A.,Energy & Materials,"Rio de Janeiro, Brazil",9.66,2026-12-18,11.78,7.29,17.97,0.2192,Buy,27.87,dcf,41.4,14.0,42.1,0.13,0.14,0.022,0.1185,0.02
+CRH,CRH plc,Energy & Materials,"Dublin, Ireland",85.83,2026-12-18,93.64,49.18,160.19,0.091,Hold,112.62,dcf,57.1,15.15,38.86,0.085,0.105,0.052,0.0885,0.025
+NUE,Nucor Corporation,Energy & Materials,"Charlotte, North Carolina, USA",266.66,2026-12-18,244.64,149.57,383.26,-0.0826,Hold,347.95,dcf,60.5,3.63,38.86,0.085,0.1,0.0416,0.0985,0.022
+LNG,"Cheniere Energy, Inc.",Energy & Materials,"Houston, Texas, USA",306.63,2026-12-18,351.07,202.92,563.39,0.1449,Buy,492.36,dcf,62.6,22.0,22.92,0.17,0.2,0.0597,0.0835,0.022
+CCJ,Cameco Corporation,Energy & Materials,"Saskatoon, Canada",67.8,2026-12-18,59.54,41.29,84.83,-0.1219,Reduce,52.91,dcf,20.5,0.2,2.4167,0.22,0.3,0.1079,0.0935,0.03
+BE,Bloom Energy Corporation,Energy & Materials,"San Jose, California, USA",212.87,2026-12-18,122.94,84.3,174.83,-0.4224,Sell,20.79,dcf,62.9,1.0,3.49,0.05,0.2,0.3498,0.1135,0.032
+SU,Suncor Energy Inc.,Energy & Materials,"Calgary, Canada",66.05,2026-12-18,86.82,58.13,127.36,0.3145,Strong Buy,116.79,dcf,78.0,6.6,44.2292,0.17,0.17,0.02,0.0935,0.02
+CMI,Cummins Inc.,Industrials & Defence,"Columbus, Indiana, USA",433.24,2026-12-18,384.46,212.42,643.36,-0.1126,Hold,473.37,dcf,59.7,5.0,35.73,0.07,0.0833,0.0669,0.0935,0.025
+CP,Canadian Pacific Kansas City Limited,Industrials & Defence,"Calgary, Canada",88.42,2026-12-18,34.84,16.82,61.42,-0.606,Sell,54.96,dcf,76.9,15.5,11.0139,0.2,0.17,0.0651,0.0815,0.026
+RSG,"Republic Services, Inc.",Industrials & Defence,"Phoenix, Arizona, USA",242.76,2026-12-18,142.94,72.42,252.36,-0.4112,Sell,184.17,dcf,73.9,13.0,17.13,0.145,0.1333,0.0446,0.0735,0.025
+PCAR,PACCAR Inc,Industrials & Defence,"Bellevue, Washington, USA",103.61,2026-12-18,84.7,57.11,125.83,-0.1825,Reduce,111.99,dcf,54.6,-6.0,29.01,0.09,0.0967,0.0023,0.0935,0.024
+URI,"United Rentals, Inc.",Industrials & Defence,"Stamford, Connecticut, USA",1103.7,2026-12-18,703.7,398.38,1152.96,-0.3624,Sell,1161.31,dcf,68.3,8.85,17.39,0.13,0.1233,0.0909,0.0885,0.025
+GWW,"W.W. Grainger, Inc.",Industrials & Defence,"Lake Forest, Illinois, USA",1427.24,2026-12-18,923.73,541.83,1499.04,-0.3528,Sell,1051.16,dcf,67.2,2.0,19.37,0.09,0.0967,0.0893,0.0885,0.026
+FIX,"Comfort Systems USA, Inc.",Industrials & Defence,"Houston, Texas, USA",1217.38,2026-12-18,1653.69,1064.92,2502.72,0.3584,Strong Buy,2273.47,dcf,42.6,-2.11,12.49,0.1,0.1033,0.2621,0.0985,0.028
+FAST,Fastenal Company,Industrials & Defence,"Winona, Minnesota, USA",52.16,2026-12-18,27.84,17.5,43.25,-0.4663,Sell,33.71,dcf,59.8,0.2,9.06,0.13,0.1233,0.1112,0.0855,0.027
+AME,"AMETEK, Inc.",Industrials & Defence,"Berwyn, Pennsylvania, USA",240.0,2026-12-18,164.52,103.07,252.29,-0.3145,Sell,267.3,dcf,55.0,6.0,8.17,0.23,0.19,0.1152,0.0885,0.027
+DAL,"Delta Air Lines, Inc.",Industrials & Defence,"Atlanta, Georgia, USA",81.65,2026-12-18,147.71,82.4,242.79,0.809,Strong Buy,183.18,dcf,53.7,9.06,71.68,0.06,0.0767,0.1141,0.1085,0.022
+UAL,"United Airlines Holdings, Inc.",Industrials & Defence,"Chicago, Illinois, USA",106.82,2026-12-18,81.06,1.45,201.87,-0.2411,Reduce,111.49,dcf,34.7,19.6,65.05,0.03,0.0405,0.1051,0.1135,0.022
+ROK,"Rockwell Automation, Inc.",Industrials & Defence,"Milwaukee, Wisconsin, USA",398.15,2026-12-18,353.48,224.23,540.88,-0.1122,Hold,540.71,dcf,44.2,3.0,15.51,0.15,0.1367,0.066,0.0935,0.027
+CARR,Carrier Global Corporation,Industrials & Defence,"Palm Beach Gardens, Florida, USA",49.19,2026-12-18,34.7,16.19,62.72,-0.2946,Reduce,41.95,dcf,40.2,10.5,22.69,0.09,0.0967,0.0333,0.0885,0.026
+CPRT,"Copart, Inc.",Autos & Mobility,"Dallas, Texas, USA",32.31,2026-12-18,18.58,13.28,26.21,-0.4251,Sell,17.11,dcf,29.9,-1.48,4.7,0.27,0.1917,0.0172,0.0885,0.028
+JOBY,"Joby Aviation, Inc.",Autos & Mobility,"Santa Cruz, California, USA",3.78,2026-12-18,1.15,0.61,1.87,-0.6953,Sell,0.0,dcf,3.8,0.19,0.15,-0.5,0.12,0.5589,0.1535,0.035
+GRAB,Grab Holdings Limited,Global & Emerging Markets,Singapore,2.72,2026-12-18,2.5,1.63,3.75,-0.0794,Hold,1.18,dcf,11.1,-0.78,3.7,0.07,0.0945,0.1856,0.1185,0.035
+MSI,"Motorola Solutions, Inc.",Telecom & Media,"Chicago, Illinois, USA",558.38,2026-12-18,298.93,184.71,465.51,-0.4646,Sell,318.68,dcf,92.4,7.5,12.46,0.21,0.185,0.0789,0.0835,0.027
+NOK,Nokia Oyj,Telecom & Media,"Espoo, Finland",8.35,2026-12-18,5.67,3.56,8.85,-0.3206,Sell,5.49,dcf,47.9,-3.0,22.0206,0.06,0.081,0.0462,0.0935,0.022
+TKO,"TKO Group Holdings, Inc.",Telecom & Media,"New York, New York, USA",212.88,2026-12-18,175.47,110.23,270.29,-0.1757,Reduce,214.38,dcf,40.3,4.25,11.5,0.19,0.1717,0.038,0.0885,0.028
+ROKU,"Roku, Inc.",Telecom & Media,"San Jose, California, USA",160.52,2026-12-18,104.59,74.76,146.8,-0.3485,Sell,135.34,dcf,23.8,-2.4,5.35,0.11,0.1183,0.126,0.1085,0.028
+CBRS,Cerebras Systems Inc.,Frontier & High-Momentum,"Sunnyvale, California, USA",142.52,2026-12-18,46.05,35.12,60.25,-0.6769,Sell,92.95,dcf,33.9,-2.25,0.56,-0.2,0.22,0.4753,0.1335,0.035
+ASTS,"AST SpaceMobile, Inc.",Frontier & High-Momentum,"Midland, Texas, USA",28.12,2026-12-18,8.31,4.95,12.6,-0.7043,Sell,13.81,dcf,10.9,1.29,0.19,-0.5,0.25,0.5589,0.1435,0.035
+SYM,Symbotic Inc.,Frontier & High-Momentum,"Wilmington, Massachusetts, USA",34.06,2026-12-18,14.35,10.18,20.29,-0.5785,Sell,22.0,dcf,20.6,-2.03,2.65,0.1,0.0833,0.2139,0.1235,0.032
+IREN,IREN Limited,Frontier & High-Momentum,"Sydney, Australia",14.18,2026-12-18,,,,,Sell,31.23,dcf,5.7,6.69,0.71,-0.5,0.28,0.2876,0.1435,0.03
+QNT,Quantinuum Inc.,Frontier & High-Momentum,"Broomfield, Colorado, USA",67.7,2026-12-18,7.97,7.69,8.34,-0.8823,Sell,11.63,dcf,17.8,-1.94,0.029,-0.5,0.1,0.5589,0.1685,0.03
+RGTI,"Rigetti Computing, Inc.",Frontier & High-Momentum,"Berkeley, California, USA",13.21,2026-12-18,1.3,1.22,1.42,-0.9012,Sell,2.72,dcf,4.4,-0.39,0.0134,-0.5,0.08,0.5379,0.165,0.03
+QBTS,D-Wave Quantum Inc.,Frontier & High-Momentum,"Palo Alto, California, USA",10.42,2026-12-18,0.65,0.63,0.67,-0.938,Sell,1.12,dcf,4.0,-0.24,0.01,-0.5,0.1,0.2393,0.1685,0.03
+ING,ING Groep N.V.,Financials,"Amsterdam, Netherlands",28.08,2026-12-18,26.49,21.02,33.15,-0.0566,Hold,30.46,excess_return,80.7,0.0,26.7,0.26,0.2533,0.037,0.1035,0.022
+BCS,Barclays PLC,Financials,"London, United Kingdom",20.5,2026-12-18,27.01,20.46,35.31,0.3177,Strong Buy,22.16,excess_return,68.3,0.0,37.0,0.18,0.2,0.036,0.1085,0.022
+LYG,Lloyds Banking Group plc,Financials,"London, United Kingdom",4.62,2026-12-18,4.97,3.86,6.36,0.0767,Hold,4.96,excess_return,66.1,0.0,24.6,0.22,0.2267,0.1034,0.1035,0.022
+NWG,NatWest Group plc,Financials,"Edinburgh, United Kingdom",14.67,2026-12-18,18.53,14.53,23.47,0.2629,Buy,15.17,excess_return,58.0,0.0,21.0,0.24,0.24,0.035,0.1035,0.022
+DB,Deutsche Bank AG,Financials,"Frankfurt, Germany",31.18,2026-12-18,33.17,24.45,44.34,0.0639,Hold,38.18,excess_return,59.6,0.0,37.0,0.18,0.2,0.035,0.1135,0.022
+MFG,"Mizuho Financial Group, Inc.",Financials,"Tokyo, Japan",9.13,2026-12-18,6.8,4.85,9.39,-0.2553,Reduce,8.61,excess_return,107.9,0.0,27.0,0.3,0.28,0.035,0.0935,0.02
+KB,KB Financial Group Inc.,Financials,"Seoul, South Korea",103.86,2026-12-18,94.54,69.0,127.63,-0.0898,Hold,131.49,excess_return,38.4,0.0,11.0,0.33,0.3,0.1576,0.1135,0.02
+SHG,"Shinhan Financial Group Co., Ltd.",Financials,"Seoul, South Korea",61.34,2026-12-18,62.54,45.04,85.34,0.0196,Hold,97.32,excess_return,30.1,0.0,10.5,0.33,0.3,0.1576,0.1135,0.02
+BMO,Bank of Montreal,Financials,"Toronto, Canada",146.19,2026-12-18,115.71,86.55,153.25,-0.2085,Reduce,95.01,excess_return,101.6,0.0,23.0417,0.23,0.2333,0.036,0.0935,0.024
+BNS,The Bank of Nova Scotia,Financials,"Toronto, Canada",78.76,2026-12-18,59.17,44.25,78.36,-0.2488,Reduce,49.95,excess_return,96.0,0.0,22.2708,0.22,0.2267,0.035,0.0935,0.024
+BNP,BNP Paribas SA,Financials,"Paris, France",98.75,2026-12-18,97.21,72.0,129.54,-0.0156,Hold,121.46,excess_return,111.6,0.0,57.0,0.2,0.21,0.035,0.1085,0.022
+UCG,UniCredit S.p.A.,Financials,"Milan, Italy",84.77,2026-12-18,68.06,56.57,81.55,-0.1971,Reduce,85.26,excess_return,131.4,0.0,28.4,0.37,0.36,0.023,0.1135,0.022
+D05,DBS Group Holdings Ltd,Financials,Singapore,45.66,2026-12-18,38.25,29.18,49.9,-0.1622,Reduce,37.45,excess_return,129.7,0.0,17.3,0.5,0.5,0.04,0.0885,0.025
+CBA,Commonwealth Bank of Australia,Financials,"Sydney, Australia",101.78,2026-12-18,49.5,37.93,64.21,-0.5137,Sell,52.66,excess_return,170.0,0.0,18.2,0.36,0.36,0.038,0.0885,0.025
+1398,Industrial and Commercial Bank of China,Financials,"Beijing, China",0.99,2026-12-18,1.04,0.67,1.55,0.0483,Hold,1.81,excess_return,352.4,0.0,115.0,0.44,0.42,0.018,0.1035,0.025
+CS,AXA SA,Financials,"Paris, France",50.3,2026-12-18,51.12,40.21,64.65,0.0164,Hold,55.67,excess_return,108.1,0.0,128.0,0.07,0.07,0.036,0.0935,0.022
+ALV,Allianz SE,Financials,"Munich, Germany",495.52,2026-12-18,427.55,335.72,541.96,-0.1372,Reduce,364.87,excess_return,190.8,0.0,186.0,0.058,0.06,0.038,0.0885,0.022
+MUV2,Munich Re (Münchener Rückversicherungs-Gesellschaft),Financials,"Munich, Germany",618.67,2026-12-18,726.67,562.26,935.06,0.1746,Buy,607.67,excess_return,80.4,0.0,71.0,0.085,0.09,0.036,0.0835,0.022
+ZURN,Zurich Insurance Group AG,Financials,"Zurich, Switzerland",773.95,2026-12-18,580.92,474.16,709.28,-0.2494,Reduce,566.92,excess_return,110.7,0.0,72.0,0.086,0.09,0.04,0.0885,0.022
+PUK,Prudential plc,Financials,Hong Kong and London,23.63,2026-12-18,24.79,18.81,32.45,0.0491,Hold,26.14,excess_return,29.1,0.0,12.37,0.23,0.2333,-0.0036,0.1035,0.03
+SLF,Sun Life Financial Inc.,Financials,"Toronto, Canada",67.34,2026-12-18,72.72,56.54,93.05,0.0799,Hold,68.67,excess_return,37.5,0.0,24.4653,0.115,0.1567,0.0195,0.0935,0.025
+1299,AIA Group Limited,Financials,Hong Kong,9.06,2026-12-18,7.78,5.94,10.14,-0.141,Reduce,11.72,excess_return,96.0,0.0,20.0,0.34,0.36,0.086,0.0935,0.03
+2318,Ping An Insurance (Group) Company of China,Financials,"Shenzhen, China",6.45,2026-12-18,7.91,5.88,10.56,0.2271,Buy,12.64,excess_return,117.4,0.0,140.0,0.125,0.12,0.035,0.1135,0.025
+8766,"Tokio Marine Holdings, Inc.",Financials,"Tokyo, Japan",3.7,2026-12-18,2.92,2.2,3.83,-0.2118,Reduce,4.24,excess_return,103.6,0.0,53.0,0.19,0.17,0.038,0.0885,0.02
+LSEG,London Stock Exchange Group plc,Financials,"London, United Kingdom",135.87,2026-12-18,107.12,65.99,165.66,-0.2116,Reduce,90.18,dcf,70.7,12.0,12.0,0.22,0.26,0.062,0.0885,0.03
+ADYEN,Adyen N.V.,Financials,"Amsterdam, Netherlands",874.3,2026-12-18,2032.2,1575.78,2640.38,1.3244,Strong Buy,814.46,dcf,27.5,-12.0,3.1,0.45,0.47,0.1859,0.0985,0.03
+ROG,Roche Holding AG,Healthcare & Pharmaceuticals,"Basel, Switzerland",337.0,,510.78,339.63,756.37,0.5157,Strong Buy,545.13,dcf,269.6,22.0,77.5,0.24,0.26,0.047,0.0785,0.022
+ALC,Alcon Inc.,Healthcare & Pharmaceuticals,"Geneva, Switzerland",75.5,2026-12-18,82.59,48.68,131.93,0.0939,Hold,74.57,dcf,37.7,8.82,11.11,0.18,0.1767,0.0834,0.0835,0.025
+HLN,Haleon plc,Healthcare & Pharmaceuticals,"Weybridge, United Kingdom",9.19,2026-12-18,7.93,4.53,12.91,-0.1369,Reduce,10.12,dcf,40.4,10.0,14.08,0.1734,0.18,0.0161,0.0785,0.02
+PHG,Koninklijke Philips N.V.,Healthcare & Pharmaceuticals,"Amsterdam, Netherlands",28.43,2026-12-18,17.5,7.66,32.27,-0.3846,Sell,27.0,dcf,27.9,7.5,18.8641,0.078,0.09,0.0093,0.0885,0.02
+CSL,CSL Limited,Healthcare & Pharmaceuticals,"Melbourne, Australia",128.01,2026-12-18,130.48,80.02,203.06,0.0193,Hold,107.26,dcf,62.0,11.5,15.5,0.18,0.22,0.0599,0.0835,0.025
+4568,"Daiichi Sankyo Company, Limited",Healthcare & Pharmaceuticals,"Tokyo, Japan",19.64,2026-12-18,35.86,24.68,51.78,0.826,Strong Buy,31.81,dcf,36.5,-4.0,13.3,0.11,0.2,0.09,0.0835,0.02
+LONN,Lonza Group AG,Healthcare & Pharmaceuticals,"Basel, Switzerland",810.75,2026-12-18,478.48,287.83,758.01,-0.4098,Sell,207.46,dcf,58.4,3.75,9.25,0.07,0.16,0.0979,0.0835,0.025
+ONC,BeOne Medicines Ltd.,Healthcare & Pharmaceuticals,"Basel, Switzerland",447.92,2026-12-18,219.18,147.32,323.74,-0.5107,Sell,224.82,dcf,50.0,-3.0,6.3,0.08,0.108,0.1814,0.0985,0.03
+EL.PA,EssilorLuxottica SA,Healthcare & Pharmaceuticals,"Charenton-le-Pont, France",168.42,2026-12-18,193.64,110.24,320.39,0.1497,Buy,192.65,dcf,76.6,12.8,33.0,0.115,0.13,0.057,0.0785,0.025
+AIR,Airbus SE,Industrials & Defence,"Leiden, Netherlands (operations in Toulouse)",213.44,2026-12-18,201.48,123.77,319.8,-0.056,Hold,195.31,dcf,168.6,-12.8,85.0,0.053,0.085,0.0679,0.0885,0.025
+SAF,Safran SA,Industrials & Defence,"Paris, France",335.12,2026-12-18,319.0,209.64,480.06,-0.0481,Hold,355.34,dcf,140.8,-3.5,36.0,0.135,0.15,0.0799,0.0835,0.025
+SU.PA,Schneider Electric SE,Industrials & Defence,"Rueil-Malmaison, France",246.96,2026-12-18,222.07,133.34,354.3,-0.1008,Hold,276.97,dcf,139.5,11.6,45.0,0.118,0.13,0.073,0.0835,0.025
+DG.PA,Vinci SA,Industrials & Defence,"Nanterre, France",125.62,2026-12-18,199.88,97.96,359.83,0.5911,Strong Buy,238.77,dcf,73.5,22.0,86.0,0.075,0.08,0.037,0.0785,0.022
+RR,Rolls-Royce Holdings plc,Industrials & Defence,"London, United Kingdom",18.25,2026-12-18,9.98,6.59,14.9,-0.4531,Sell,11.4,dcf,154.2,-1.3,26.6,0.12,0.15,0.0699,0.0885,0.025
+BA.L,BAE Systems plc,Industrials & Defence,"Farnborough, United Kingdom",26.11,2026-12-18,21.2,10.43,38.37,-0.188,Reduce,19.77,dcf,78.3,8.0,40.0,0.063,0.075,0.061,0.0785,0.025
+RHM,Rheinmetall AG,Industrials & Defence,"Düsseldorf, Germany",830.75,2026-12-18,1265.93,795.21,1937.98,0.5238,Strong Buy,1208.15,dcf,38.2,1.7,15.7,0.06,0.12,0.1979,0.0985,0.025
+ABBN,ABB Ltd,Industrials & Defence,"Zurich, Switzerland",79.58,2026-12-18,52.46,33.11,81.18,-0.3408,Sell,62.52,dcf,146.4,3.0,33.0,0.127,0.14,0.057,0.0835,0.025
+ENR,Siemens Energy AG,Industrials & Defence,"Munich, Germany",140.21,2026-12-18,137.8,90.39,207.35,-0.0172,Hold,174.16,dcf,119.9,-7.7,47.6,0.095,0.11,0.0859,0.0935,0.025
+6501,"Hitachi, Ltd.",Industrials & Defence,"Tokyo, Japan",37.55,2026-12-18,25.42,14.8,41.55,-0.3229,Sell,31.52,dcf,172.0,4.0,70.0,0.075,0.09,0.047,0.0835,0.02
+8058,Mitsubishi Corporation,Industrials & Defence,"Tokyo, Japan",32.74,2026-12-18,18.33,5.04,39.12,-0.4403,Sell,28.5,dcf,129.3,37.0,123.0,0.055,0.055,0.023,0.0835,0.015
+ATCO-A,Atlas Copco AB,Industrials & Defence,"Nacka, Sweden",17.31,2026-12-18,14.17,9.32,21.23,-0.1815,Reduce,18.43,dcf,84.3,1.0,18.4,0.17,0.18,0.0509,0.0835,0.025
+DSV,DSV A/S,Industrials & Defence,"Hedehusene, Denmark",196.07,2026-12-18,190.33,84.34,355.64,-0.0293,Hold,200.49,dcf,47.1,9.3,43.0,0.05,0.065,0.058,0.0885,0.025
+RYAAY,Ryanair Holdings plc,Industrials & Defence,"Dublin, Ireland",57.32,2026-12-18,52.52,33.52,80.52,-0.0838,Hold,73.56,dcf,29.7,-1.2,16.7562,0.086,0.094,0.0487,0.0985,0.025
+ERJ,Embraer S.A.,Industrials & Defence,"São José dos Campos, Brazil",19.51,2026-12-18,14.4,8.38,23.14,-0.2618,Reduce,25.78,dcf,14.4,1.0,7.6,0.0824,0.085,0.0926,0.1135,0.03
+CNI,Canadian National Railway Company,Industrials & Defence,"Montreal, Canada",118.79,2026-12-18,56.46,28.79,96.98,-0.5247,Sell,90.64,dcf,71.2,15.0,12.6389,0.19,0.1633,0.068,0.0835,0.025
+6861,Keyence Corporation,Industrials & Defence,"Osaka, Japan",101.51,2026-12-18,58.51,44.06,78.81,-0.4236,Sell,65.37,dcf,123.1,-13.3,7.3,0.32,0.33,0.074,0.0835,0.025
+IFX,Infineon Technologies AG,Semiconductors & AI Hardware,"Neubiberg, Germany",53.5,2026-12-18,35.61,22.22,54.83,-0.3343,Sell,35.69,dcf,69.5,4.6,17.4,0.1,0.15,0.0759,0.0985,0.03
+8035,Tokyo Electron Limited,Semiconductors & AI Hardware,"Tokyo, Japan",56.8,2026-12-18,36.88,26.07,51.93,-0.3507,Sell,58.56,dcf,128.9,-3.3,16.7,0.21,0.23,0.0838,0.0985,0.03
+6857,Advantest Corporation,Semiconductors & AI Hardware,"Tokyo, Japan",193.28,2026-12-18,58.94,42.6,81.11,-0.6951,Sell,94.43,dcf,141.1,-1.0,6.3,0.26,0.28,0.1292,0.1035,0.03
+000660,SK hynix Inc.,Semiconductors & AI Hardware,"Icheon, South Korea",909.43,2026-12-18,565.87,415.92,765.36,-0.3778,Sell,1184.95,dcf,662.1,0.0,70.0,0.25,0.3,0.1222,0.1135,0.03
+2454,MediaTek Inc.,Semiconductors & AI Hardware,"Hsinchu, Taiwan",108.9,2026-12-18,55.82,40.14,77.82,-0.4875,Sell,80.02,dcf,174.2,-9.3,18.6,0.18,0.2,0.09,0.0985,0.03
+2317,"Hon Hai Precision Industry Co., Ltd. (Foxconn)",Semiconductors & AI Hardware,"New Taipei City, Taiwan",6.67,2026-12-18,8.62,1.87,19.62,0.2927,Buy,15.22,dcf,92.7,0.0,248.0,0.019,0.025,0.0874,0.0985,0.025
+UMC,United Microelectronics Corporation,Semiconductors & AI Hardware,"Hsinchu, Taiwan",13.38,2026-12-18,12.22,8.79,16.96,-0.0867,Hold,19.25,dcf,33.5,-2.5,7.3,0.17,0.1833,0.1079,0.1035,0.025
+4063,"Shin-Etsu Chemical Co., Ltd.",Semiconductors & AI Hardware,"Tokyo, Japan",37.21,2026-12-18,34.7,24.3,50.0,-0.0675,Hold,36.69,dcf,71.4,-9.3,17.3,0.135,0.16,0.0499,0.0835,0.025
+DSY,Dassault Systèmes SE,Software & Internet,"Vélizy-Villacoublay, France",25.07,2026-12-18,32.23,22.13,46.61,0.2857,Buy,22.13,dcf,33.1,-0.5,7.3,0.22,0.26,0.064,0.0885,0.03
+CSU,Constellation Software Inc.,Software & Internet,"Toronto, Canada",1978.0,2026-12-18,3325.96,2216.91,4914.68,0.6815,Strong Buy,2324.34,dcf,41.9,1.5,11.5,0.21,0.21,0.1199,0.0885,0.03
+CHKP,Check Point Software Technologies Ltd.,Software & Internet,"Tel Aviv, Israel",176.25,2026-12-18,141.83,97.19,203.77,-0.1953,Reduce,164.38,dcf,18.0,1.48,2.76,0.39,0.3333,0.027,0.0885,0.025
+NICE,NICE Ltd.,Software & Internet,"Ra'anana, Israel",90.22,2026-12-18,246.94,178.54,341.28,1.7371,Strong Buy,212.01,dcf,5.6,-1.0,3.08,0.23,0.2267,0.086,0.0985,0.025
+WIT,Wipro Limited,Software & Internet,"Bengaluru, India",2.1,2026-12-18,4.59,3.28,6.45,1.188,Strong Buy,3.02,dcf,20.8,-4.5,10.5,0.17,0.1867,0.0822,0.0985,0.03
+TCS,Tata Consultancy Services Limited,Software & Internet,"Mumbai, India",25.4,2026-12-18,29.0,20.32,41.25,0.1416,Buy,34.98,dcf,91.9,-5.0,29.4,0.18,0.19,0.056,0.1035,0.035
+1810,Xiaomi Corporation,Software & Internet,"Beijing, China",3.15,2026-12-18,5.19,3.43,7.81,0.6488,Strong Buy,4.66,dcf,81.9,-21.0,67.0,0.08,0.08,0.1036,0.1035,0.03
+3690,Meituan,Software & Internet,"Beijing, China",8.76,2026-12-18,13.31,8.24,20.74,0.5194,Strong Buy,17.96,dcf,53.4,-12.6,53.0,-0.03,0.08,0.104,0.1135,0.03
+MNDY,monday.com Ltd.,Software & Internet,"Tel Aviv, Israel",65.01,2026-12-18,280.2,205.71,382.41,3.3101,Strong Buy,164.77,dcf,3.4,-1.6,1.3,0.26,0.3,0.1678,0.1,0.035
+6098,"Recruit Holdings Co., Ltd.",Software & Internet,"Tokyo, Japan",109.56,2026-12-18,55.94,38.36,81.5,-0.4894,Sell,51.27,dcf,156.7,-6.7,24.0,0.14,0.15,0.0599,0.0885,0.025
+RMS,Hermès International,"Consumer, Retail & Luxury","Paris, France",1254.04,2026-12-18,1666.77,1160.06,2409.62,0.3291,Strong Buy,1708.94,dcf,132.3,-14.0,18.8,0.29,0.3,0.077,0.0785,0.03
+CFR,Compagnie Financière Richemont SA,"Consumer, Retail & Luxury","Bellevue, Switzerland",192.45,2026-12-18,161.26,109.34,237.56,-0.1621,Reduce,164.99,dcf,113.5,-7.0,25.5,0.14,0.16,0.057,0.0835,0.025
+ITX,"Industria de Diseño Textil, S.A. (Inditex)","Consumer, Retail & Luxury","Arteixo, Spain",63.3,2026-12-18,59.17,39.56,88.49,-0.0653,Hold,56.55,dcf,197.2,-12.8,45.8,0.15,0.16,0.055,0.0785,0.025
+ADS,adidas AG,"Consumer, Retail & Luxury","Herzogenaurach, Germany",174.09,2026-12-18,203.39,102.42,359.86,0.1683,Buy,173.89,dcf,31.3,3.5,29.0,0.045,0.07,0.062,0.0885,0.025
+7974,"Nintendo Co., Ltd.","Consumer, Retail & Luxury","Kyoto, Japan",59.4,2026-12-18,55.54,41.05,76.26,-0.065,Hold,62.76,dcf,69.2,-12.0,15.3,0.17,0.2,0.0289,0.0885,0.025
+9983,"Fast Retailing Co., Ltd.","Consumer, Retail & Luxury","Yamaguchi, Japan",505.23,2026-12-18,285.46,192.48,423.08,-0.435,Sell,282.99,dcf,154.6,-8.0,22.7,0.13,0.14,0.084,0.0835,0.025
+YUMC,"Yum China Holdings, Inc.","Consumer, Retail & Luxury","Shanghai, China",51.6,2026-12-18,55.06,28.72,94.62,0.0671,Hold,56.82,dcf,17.7,3.11,12.69,0.065,0.0833,0.0861,0.0985,0.03
+FMX,"Fomento Económico Mexicano, S.A.B. de C.V. (FEMSA)","Consumer, Retail & Luxury","Monterrey, Mexico",122.39,2026-12-18,80.08,25.16,167.81,-0.3457,Sell,80.73,dcf,43.8,5.0,43.0,0.03,0.0405,0.0756,0.1035,0.035
+600519,"Kweichow Moutai Co., Ltd.","Consumer, Retail & Luxury","Renhuai, Guizhou, China",227.47,2026-12-18,174.08,128.09,238.09,-0.2347,Reduce,227.02,dcf,284.3,-21.0,23.8,0.45,0.45,0.0255,0.0885,0.03
+9992,Pop Mart International Group Limited,"Consumer, Retail & Luxury","Beijing, China",17.81,2026-12-18,25.26,19.11,33.38,0.4185,Strong Buy,36.73,dcf,23.9,-2.1,5.8,0.28,0.26,0.1526,0.1235,0.03
+HEIA,Heineken N.V.,"Consumer, Retail & Luxury","Amsterdam, Netherlands",87.65,2026-12-18,82.41,36.08,153.25,-0.0597,Hold,85.57,dcf,49.5,19.7,33.6,0.09,0.1,0.037,0.0785,0.02
+VOW3,Volkswagen AG,Autos & Mobility,"Wolfsburg, Germany",69.74,2026-12-18,164.18,14.91,401.85,1.3541,Strong Buy,120.26,dcf,35.0,0.0,374.0,0.012,0.02,0.02,0.1085,0.015
+BMW,Bayerische Motoren Werke AG,Autos & Mobility,"Munich, Germany",62.64,2026-12-18,142.51,69.72,256.01,1.275,Strong Buy,118.66,dcf,38.5,-10.0,162.0,0.031,0.038,0.018,0.0985,0.015
+MBG,Mercedes-Benz Group AG,Autos & Mobility,"Stuttgart, Germany",39.45,2026-12-18,107.53,59.95,180.8,1.7256,Strong Buy,89.07,dcf,37.9,-15.0,157.0,0.04,0.045,0.0139,0.0985,0.015
+005380,Hyundai Motor Company,Autos & Mobility,"Seoul, South Korea",202.3,2026-12-18,230.23,92.81,445.2,0.1381,Buy,212.12,dcf,51.6,0.0,126.0,0.033,0.035,0.029,0.1035,0.02
+300750,"Contemporary Amperex Technology Co., Limited (CATL)",Autos & Mobility,"Ningde, China",30.8,2026-12-18,53.6,39.24,73.69,0.7402,Strong Buy,41.52,dcf,140.4,-35.0,54.6,0.18,0.17,0.1137,0.1035,0.03
+E,Eni S.p.A.,Energy & Materials,"Rome, Italy",50.5,2026-12-18,28.86,8.62,59.77,-0.4286,Sell,43.04,dcf,76.5,20.0,102.0,0.049,0.05,0.008,0.0935,0.01
+WDS,Woodside Energy Group Ltd,Energy & Materials,"Perth, Australia",20.54,2026-12-18,16.97,9.63,26.89,-0.1738,Reduce,6.08,dcf,39.0,15.0,13.74,0.06,0.25,0.0539,0.0985,0.01
+2222,Saudi Arabian Oil Company (Saudi Aramco),Energy & Materials,"Dhahran, Saudi Arabia",7.06,2026-12-20,5.32,3.63,7.72,-0.2458,Reduce,5.94,dcf,1708.5,25.0,440.0,0.19,0.19,0.018,0.0835,0.015
+NGG,National Grid plc,Energy & Materials,"London, United Kingdom",79.55,2026-12-18,39.28,4.11,91.97,-0.5062,Sell,37.56,dcf,80.0,60.0,24.0,0.14,0.18,0.046,0.0735,0.022
+IBE,"Iberdrola, S.A.",Energy & Materials,"Bilbao, Spain",25.12,2026-12-18,18.82,8.73,34.08,-0.2507,Reduce,17.72,dcf,165.8,60.0,52.0,0.14,0.16,0.037,0.0735,0.022
+ENEL,Enel S.p.A.,Energy & Materials,"Rome, Italy",10.53,2026-12-18,9.26,2.87,19.11,-0.1211,Reduce,9.28,dcf,107.1,66.0,90.5,0.08,0.095,0.023,0.0755,0.018
+NTR,Nutrien Ltd.,Energy & Materials,"Saskatoon, Canada",65.89,2026-12-18,43.75,20.17,79.13,-0.336,Sell,55.38,dcf,44.2,11.0,28.28,0.078,0.09,0.027,0.0885,0.02
+FNV,Franco-Nevada Corporation,Energy & Materials,"Toronto, Canada",250.27,2026-12-18,114.43,82.23,159.57,-0.5428,Sell,120.11,dcf,70.0,-1.5,2.37,0.55,0.55,0.0558,0.0785,0.025
+GLEN,Glencore plc,Energy & Materials,"Baar, Switzerland",6.04,2026-12-18,3.59,,10.48,-0.4055,Sell,4.51,dcf,71.3,14.0,230.0,0.015,0.02,0.022,0.0985,0.01
+ERIC,Telefonaktiebolaget LM Ericsson,Telecom & Media,"Stockholm, Sweden",10.29,2026-12-18,11.12,7.5,16.42,0.0809,Hold,15.64,dcf,34.7,-3.2,25.0,0.1,0.11,-0.01,0.0935,0.02
+DTE,Deutsche Telekom AG,Telecom & Media,"Bonn, Germany",29.91,2026-12-18,35.98,1.99,86.75,0.203,Buy,20.34,dcf,146.6,300.0,136.0,0.16,0.17,0.029,0.0735,0.02
+CHT,"Chunghwa Telecom Co., Ltd.",Telecom & Media,"Taipei, Taiwan",52.4,2026-12-18,39.38,25.98,59.42,-0.2485,Reduce,40.47,dcf,40.7,-1.2,7.3,0.17,0.1583,0.062,0.0685,0.015
+BHARTIARTL,Bharti Airtel Limited,Telecom & Media,"New Delhi, India",20.02,2026-12-18,14.97,9.19,23.07,-0.2524,Reduce,12.01,dcf,122.1,22.6,21.5,0.2,0.24,0.0919,0.1035,0.04
+0941,China Mobile Limited,Telecom & Media,"Hong Kong and Beijing, China",10.14,2026-12-18,15.6,11.13,22.16,0.5384,Strong Buy,18.04,dcf,219.0,-63.0,146.0,0.115,0.12,0.018,0.0835,0.015
+ISP,Intesa Sanpaolo S.p.A.,Financials,"Turin, Italy",6.0,2026-12-18,5.76,4.67,7.06,-0.0404,Hold,6.56,excess_return,106.8,0.0,31.0,0.3,0.29,0.028,0.1085,0.02
+NDA,Nordea Bank Abp,Financials,"Helsinki, Finland",16.69,2026-12-18,18.05,14.59,22.23,0.0813,Hold,21.57,excess_return,57.9,0.0,13.9,0.42,0.4,0.028,0.0985,0.02
+GLE,Société Générale S.A.,Financials,"Paris, France",72.09,2026-12-18,78.96,57.96,105.96,0.0954,Hold,81.67,excess_return,56.2,0.0,31.0,0.2,0.22,0.028,0.1135,0.02
+ACA,Crédit Agricole S.A.,Financials,"Montrouge, France",16.3,2026-12-18,26.99,19.97,36.06,0.6557,Strong Buy,30.86,excess_return,49.4,0.0,32.5,0.25,0.24,0.03,0.1035,0.02
+CBK,Commerzbank AG,Financials,"Frankfurt, Germany",34.13,2026-12-18,31.84,25.09,39.99,-0.067,Hold,32.76,excess_return,38.9,0.0,13.3,0.24,0.27,0.034,0.1085,0.02
+CABK,"CaixaBank, S.A.",Financials,"Valencia, Spain",11.2,2026-12-18,9.53,7.74,11.67,-0.1494,Reduce,12.11,excess_return,79.5,0.0,18.6,0.36,0.34,0.028,0.1035,0.02
+KBC,KBC Group NV,Financials,"Brussels, Belgium",110.96,2026-12-18,112.14,87.67,142.54,0.0106,Hold,107.25,excess_return,44.4,0.0,14.0,0.27,0.27,0.03,0.0985,0.02
+DNB,DNB Bank ASA,Financials,"Oslo, Norway",31.61,2026-12-18,26.11,20.64,32.87,-0.1739,Reduce,29.26,excess_return,46.8,0.0,7.9,0.45,0.43,0.028,0.0985,0.02
+STAN,Standard Chartered PLC,Financials,"London, United Kingdom",23.97,2026-12-18,23.21,18.43,28.99,-0.0318,Hold,25.06,excess_return,55.1,0.0,21.0,0.23,0.26,0.044,0.1085,0.025
+SEB-A,Skandinaviska Enskilda Banken AB (SEB),Financials,"Stockholm, Sweden",18.11,2026-12-18,18.07,14.36,22.61,-0.0022,Hold,24.25,excess_return,37.1,0.0,8.4,0.45,0.42,0.028,0.0985,0.02
+EBS,Erste Group Bank AG,Financials,"Vienna, Austria",110.85,2026-12-18,114.98,87.45,150.08,0.0373,Hold,120.96,excess_return,45.4,0.0,14.0,0.3,0.3,0.0537,0.1085,0.025
+G.MI,Assicurazioni Generali S.p.A.,Financials,"Trieste, Italy",47.74,2026-12-18,36.43,27.93,47.17,-0.2369,Reduce,43.68,excess_return,73.0,0.0,110.0,0.045,0.05,0.039,0.0935,0.02
+SREN,Swiss Re AG,Financials,"Zurich, Switzerland",169.68,2026-12-18,170.63,129.4,223.51,0.0056,Hold,181.73,excess_return,49.7,0.0,46.0,0.085,0.09,0.037,0.0935,0.02
+HNR1,Hannover Rück SE,Financials,"Hanover, Germany",311.58,2026-12-18,335.51,257.47,434.63,0.0768,Hold,312.33,excess_return,37.6,0.0,31.0,0.09,0.09,0.044,0.0885,0.02
+SAMPO,Sampo plc,Financials,"Helsinki, Finland",11.02,2026-12-18,8.5,6.95,10.36,-0.2286,Reduce,7.45,excess_return,29.6,0.0,11.0,0.14,0.15,0.048,0.0885,0.022
+LGEN,Legal & General Group plc,Financials,"London, United Kingdom",3.77,2026-12-18,2.64,2.24,3.09,-0.3001,Sell,3.67,excess_return,21.9,0.0,16.0,0.1,0.1,0.038,0.0985,0.02
+AV.L,Aviva plc,Financials,"London, United Kingdom",9.46,2026-12-18,7.84,6.22,9.83,-0.171,Reduce,8.97,excess_return,28.4,0.0,33.0,0.06,0.065,0.043,0.0935,0.02
+DB1,Deutsche Börse AG,Financials,"Eschborn, Germany",334.27,2026-12-18,319.11,217.48,461.0,-0.0454,Hold,243.49,dcf,61.5,4.0,7.3,0.36,0.38,0.064,0.0835,0.025
+ENX,Euronext N.V.,Financials,"Amsterdam, Netherlands",185.43,2026-12-18,190.53,129.65,274.79,0.0275,Hold,137.77,dcf,18.7,2.0,2.03,0.47,0.48,0.058,0.0835,0.025
+PGHN,Partners Group Holding AG,Financials,"Baar, Switzerland",674.13,2026-12-18,931.43,672.77,1276.65,0.3817,Strong Buy,1001.46,dcf,17.6,1.0,2.9,0.45,0.46,0.0739,0.0985,0.025
+EQT,EQT AB,Financials,"Stockholm, Sweden",26.62,2026-12-18,21.29,15.35,29.11,-0.2004,Reduce,23.53,dcf,31.4,2.0,3.0,0.45,0.48,0.0879,0.1035,0.025
+MRK.DE,Merck KGaA,Healthcare & Pharmaceuticals,"Darmstadt, Germany",164.19,2026-12-18,139.45,83.34,221.67,-0.1507,Reduce,150.58,dcf,71.4,9.3,24.4,0.12,0.15,0.044,0.0835,0.022
+BAYN,Bayer AG,Healthcare & Pharmaceuticals,"Leverkusen, Germany",58.21,2026-12-18,27.09,1.65,64.58,-0.5346,Sell,21.55,dcf,57.2,37.0,53.0,0.05,0.09,0.0219,0.0935,0.015
+SHL,Siemens Healthineers AG,Healthcare & Pharmaceuticals,"Erlangen, Germany",47.21,2026-12-18,48.33,25.37,82.85,0.0236,Hold,44.9,dcf,53.3,14.0,27.3,0.09,0.12,0.054,0.0835,0.025
+SDZ,Sandoz Group AG,Healthcare & Pharmaceuticals,"Basel, Switzerland",93.95,2026-12-18,46.2,26.4,75.18,-0.5082,Sell,44.95,dcf,40.5,3.5,10.8,0.08,0.12,0.054,0.0885,0.02
+COLO-B,Coloplast A/S,Healthcare & Pharmaceuticals,"Humlebæk, Denmark",66.01,2026-12-18,73.18,40.52,121.25,0.1087,Hold,54.46,dcf,14.9,5.0,4.3,0.17,0.2,0.068,0.0785,0.025
+FRE,Fresenius SE & Co. KGaA,Healthcare & Pharmaceuticals,"Bad Homburg, Germany",53.61,2026-12-18,45.29,15.8,90.52,-0.1551,Reduce,57.21,dcf,30.2,14.0,26.0,0.07,0.08,0.046,0.0835,0.02
+STMN,Straumann Holding AG,Healthcare & Pharmaceuticals,"Basel, Switzerland",134.26,2026-12-18,92.12,61.43,136.75,-0.3139,Sell,87.41,dcf,21.3,-0.3,3.25,0.15,0.18,0.082,0.0835,0.025
+UCB,UCB S.A.,Healthcare & Pharmaceuticals,"Brussels, Belgium",310.94,2026-12-18,355.53,239.8,518.98,0.1434,Buy,294.51,dcf,59.1,2.0,8.7,0.2,0.27,0.1235,0.0835,0.025
+SN.L,Smith & Nephew plc,Healthcare & Pharmaceuticals,"Watford, United Kingdom",15.69,2026-12-18,15.57,8.94,25.32,-0.0079,Hold,14.61,dcf,13.7,2.6,6.0,0.1,0.14,0.048,0.0835,0.022
+GMAB,Genmab A/S,Healthcare & Pharmaceuticals,"Copenhagen, Denmark",509.04,2026-12-18,322.44,218.34,463.62,-0.3666,Sell,361.18,dcf,32.6,3.0,3.9,0.25,0.32,0.0778,0.0935,0.02
+GALD,Galderma Group AG,Healthcare & Pharmaceuticals,"Zug, Switzerland",207.29,2026-12-18,138.11,88.24,209.18,-0.3337,Sell,93.54,dcf,49.7,3.5,5.5,0.15,0.24,0.1079,0.0835,0.025
+HO.PA,Thales S.A.,Industrials & Defence,"Meudon, France",287.51,2026-12-18,242.11,142.93,390.88,-0.1579,Reduce,293.59,dcf,58.9,3.0,25.5,0.09,0.1,0.066,0.0885,0.025
+LDO,Leonardo S.p.A.,Industrials & Defence,"Rome, Italy",60.93,2026-12-18,45.72,23.66,79.44,-0.2496,Reduce,39.17,dcf,35.2,2.0,22.0,0.04,0.07,0.066,0.0935,0.025
+SGO,Compagnie de Saint-Gobain S.A.,Industrials & Defence,"Courbevoie, France",76.1,2026-12-18,117.28,57.15,208.82,0.5412,Strong Buy,159.87,dcf,38.0,14.0,54.5,0.07,0.08,0.032,0.0885,0.022
+LR,Legrand S.A.,Industrials & Defence,"Limoges, France",145.36,2026-12-18,134.72,82.05,212.32,-0.0732,Hold,141.61,dcf,38.1,4.0,11.0,0.14,0.15,0.0759,0.0835,0.025
+VOLV-B,AB Volvo,Industrials & Defence,"Gothenburg, Sweden",30.16,2026-12-18,27.91,16.04,45.7,-0.0745,Hold,42.4,dcf,61.2,3.0,50.0,0.07,0.08,0.0279,0.0935,0.02
+DTG,Daimler Truck Holding AG,Industrials & Defence,"Leinfelden-Echterdingen, Germany",47.12,2026-12-18,82.71,47.04,136.45,0.7553,Strong Buy,110.71,dcf,36.8,2.0,60.0,0.06,0.075,0.0279,0.0935,0.02
+KNEBV,KONE Oyj,Industrials & Defence,"Espoo, Finland",63.17,2026-12-18,73.8,47.24,114.22,0.1682,Buy,72.07,dcf,32.7,-1.5,13.0,0.12,0.13,0.042,0.0785,0.025
+ASSA-B,ASSA ABLOY AB,Industrials & Defence,"Stockholm, Sweden",35.19,2026-12-18,42.36,25.6,67.09,0.2037,Buy,48.79,dcf,39.1,6.0,16.3,0.14,0.15,0.058,0.0835,0.025
+SAND,Sandvik AB,Industrials & Defence,"Stockholm, Sweden",30.77,2026-12-18,21.99,13.37,34.53,-0.2852,Reduce,27.68,dcf,38.6,4.0,12.6,0.13,0.14,0.044,0.0885,0.022
+DHL,DHL Group,Industrials & Defence,"Bonn, Germany",60.93,2026-12-18,46.49,11.42,101.83,-0.237,Reduce,55.34,dcf,70.1,25.0,97.0,0.04,0.05,0.032,0.0885,0.02
+MAERSK-B,A.P. Møller - Mærsk A/S,Industrials & Defence,"Copenhagen, Denmark",2987.6,2026-12-18,2949.42,1837.08,4623.62,-0.0128,Hold,5712.16,dcf,45.7,-5.0,52.0,0.08,0.06,0.0055,0.0985,0.015
+VWS,Vestas Wind Systems A/S,Industrials & Defence,"Aarhus, Denmark",23.14,2026-12-18,22.6,11.9,39.07,-0.0231,Hold,23.58,dcf,23.4,0.0,22.0,0.04,0.06,0.056,0.0935,0.022
+FER,Ferrovial SE,Industrials & Defence,"Amsterdam, Netherlands",59.94,2026-12-18,66.51,42.12,101.56,0.1095,Hold,66.98,dcf,43.8,6.0,11.0,0.18,0.22,0.066,0.0835,0.025
+MTX,MTU Aero Engines AG,Industrials & Defence,"Munich, Germany",323.25,2026-12-18,292.62,155.75,501.99,-0.0948,Hold,189.85,dcf,17.4,1.2,9.9,0.04,0.08,0.0799,0.0885,0.025
+SAAB-B,Saab AB,Industrials & Defence,"Linköping, Sweden",63.98,2026-12-18,50.11,30.61,78.96,-0.2168,Reduce,33.73,dcf,34.2,0.0,8.0,0.05,0.11,0.1494,0.0885,0.025
+PRY,Prysmian S.p.A.,Industrials & Defence,"Milan, Italy",111.76,2026-12-18,106.62,54.71,186.0,-0.046,Hold,125.79,dcf,33.1,5.0,22.0,0.07,0.08,0.0679,0.0885,0.025
+EPI-A,Epiroc AB,Industrials & Defence,"Nacka, Sweden",21.0,2026-12-18,14.93,9.46,22.88,-0.2893,Reduce,17.83,dcf,25.4,1.3,6.7,0.14,0.15,0.05,0.0885,0.025
+SCHP,Schindler Holding AG,Industrials & Defence,"Ebikon, Switzerland",345.46,2026-12-18,351.08,227.33,540.84,0.0163,Hold,327.34,dcf,37.0,-3.0,13.75,0.11,0.12,0.034,0.0785,0.025
+GEBN,Geberit AG,Industrials & Defence,"Rapperswil-Jona, Switzerland",659.87,2026-12-18,555.74,362.03,839.05,-0.1578,Reduce,617.52,dcf,21.6,1.0,3.94,0.22,0.23,0.036,0.0785,0.025
+KOG,Kongsberg Gruppen ASA,Industrials & Defence,"Kongsberg, Norway",38.28,2026-12-18,15.63,10.28,23.39,-0.5916,Sell,16.43,dcf,33.7,-0.5,3.0,0.1,0.14,0.1532,0.0885,0.025
+AENA,"Aena S.M.E., S.A.",Industrials & Defence,"Madrid, Spain",29.87,2026-12-18,27.26,17.49,41.16,-0.0875,Hold,33.82,dcf,44.8,6.5,7.3,0.3,0.3,0.048,0.0785,0.022
+AI.PA,L'Air Liquide S.A.,Energy & Materials,"Paris, France",194.93,2026-12-18,170.29,102.1,272.4,-0.1264,Reduce,148.9,dcf,112.7,12.0,31.3,0.14,0.16,0.046,0.0785,0.025
+BAS,BASF SE,Energy & Materials,"Ludwigshafen, Germany",52.9,2026-12-18,39.99,9.45,86.5,-0.2441,Reduce,34.88,dcf,47.2,22.0,72.0,0.03,0.06,0.0239,0.0935,0.015
+HOLN,Holcim AG,Energy & Materials,"Zug, Switzerland",81.14,2026-12-18,71.43,40.06,117.93,-0.1196,Hold,88.03,dcf,45.4,9.0,20.0,0.12,0.13,0.038,0.0835,0.022
+SIKA,Sika AG,Energy & Materials,"Baar, Switzerland",218.96,2026-12-18,218.68,126.6,355.53,-0.0013,Hold,260.12,dcf,35.1,6.0,14.4,0.12,0.14,0.046,0.0835,0.025
+HEI.DE,Heidelberg Materials AG,Energy & Materials,"Heidelberg, Germany",174.84,2026-12-18,199.81,108.97,335.4,0.1428,Buy,266.78,dcf,31.1,7.0,25.0,0.09,0.1,0.036,0.0885,0.022
+GIVN,Givaudan SA,Energy & Materials,"Vernier, Switzerland",4853.0,2026-12-18,2971.65,1695.5,4891.36,-0.3877,Sell,3015.99,dcf,44.8,5.0,9.5,0.13,0.15,0.05,0.0785,0.025
+NSIS-B,Novonesis A/S,Energy & Materials,"Bagsværd, Denmark",65.06,2026-12-18,52.71,31.34,83.96,-0.1898,Reduce,44.13,dcf,30.3,5.0,5.3,0.18,0.22,0.072,0.0785,0.025
+AAL.L,Anglo American plc,Energy & Materials,"London, United Kingdom",43.39,2026-12-18,30.06,16.9,48.64,-0.3072,Sell,36.72,dcf,46.4,11.0,20.0,0.1,0.15,0.04,0.0985,0.02
+ENGI,Engie S.A.,Energy & Materials,"Courbevoie, France",27.76,2026-12-18,29.48,7.34,65.19,0.062,Hold,29.28,dcf,67.7,45.0,84.0,0.06,0.07,0.0219,0.0735,0.02
+EOAN,E.ON SE,Energy & Materials,"Essen, Germany",20.15,2026-12-18,13.35,,44.46,-0.3373,Sell,9.63,dcf,52.6,50.0,93.0,0.035,0.045,0.0279,0.0735,0.02
+RWE,RWE AG,Energy & Materials,"Essen, Germany",63.17,2026-12-18,65.88,31.51,117.72,0.0429,Hold,56.72,dcf,47.0,18.0,29.0,0.08,0.12,0.0358,0.0785,0.02
+SSE,SSE plc,Energy & Materials,"Perth, United Kingdom",33.89,2026-12-18,24.72,10.91,45.78,-0.2706,Reduce,20.36,dcf,41.0,14.6,13.3,0.12,0.14,0.0499,0.0735,0.022
+ORSTED,Ørsted A/S,Energy & Materials,"Fredericia, Denmark",21.58,2026-12-18,19.65,9.48,34.23,-0.0896,Hold,12.05,dcf,28.1,14.0,11.6,0.1,0.2,0.0291,0.0835,0.02
+REP,"Repsol, S.A.",Energy & Materials,"Madrid, Spain",29.18,2026-12-18,27.05,10.79,51.92,-0.0731,Hold,37.88,dcf,32.7,7.0,60.0,0.045,0.05,0.0079,0.0935,0.01
+KER,Kering S.A.,"Consumer, Retail & Luxury","Paris, France",160.46,2026-12-18,281.36,166.54,450.84,0.7535,Strong Buy,225.06,dcf,19.7,4.0,16.8,0.08,0.13,0.0378,0.0885,0.025
+RI.PA,Pernod Ricard S.A.,"Consumer, Retail & Luxury","Paris, France",73.19,2026-12-18,71.25,26.74,136.66,-0.0264,Hold,73.37,dcf,18.3,14.0,12.2,0.12,0.15,0.0237,0.0835,0.022
+BN.PA,Danone S.A.,"Consumer, Retail & Luxury","Paris, France",70.3,2026-12-18,100.8,53.91,173.18,0.4339,Strong Buy,97.1,dcf,45.3,12.0,32.5,0.1,0.11,0.04,0.0785,0.025
+RKT,Reckitt Benckiser Group plc,"Consumer, Retail & Luxury","Slough, United Kingdom",69.45,2026-12-18,57.88,33.82,92.7,-0.1666,Reduce,71.03,dcf,47.2,10.0,14.6,0.16,0.18,0.038,0.0835,0.022
+TSCO.L,Tesco PLC,"Consumer, Retail & Luxury","Welwyn Garden City, United Kingdom",6.83,2026-12-18,4.86,,13.37,-0.2887,Reduce,5.17,dcf,44.4,14.0,93.0,0.025,0.028,0.03,0.0835,0.02
+AD.AS,Koninklijke Ahold Delhaize N.V.,"Consumer, Retail & Luxury","Zaandam, Netherlands",38.17,2026-12-18,43.68,,123.57,0.1444,Buy,43.6,dcf,34.0,18.0,107.0,0.025,0.028,0.03,0.0785,0.02
+MONC,Moncler S.p.A.,"Consumer, Retail & Luxury","Milan, Italy",38.1,2026-12-18,74.19,51.88,106.22,0.9473,Strong Buy,70.46,dcf,10.3,-1.5,3.7,0.2,0.22,0.0699,0.0885,0.03
+HEN3,Henkel AG & Co. KGaA,"Consumer, Retail & Luxury","Düsseldorf, Germany",91.68,2026-12-18,112.9,68.38,180.48,0.2314,Buy,118.94,dcf,39.4,1.5,24.4,0.1,0.11,0.026,0.0785,0.02
+BEI,Beiersdorf AG,"Consumer, Retail & Luxury","Hamburg, Germany",82.6,2026-12-18,149.67,98.63,227.97,0.812,Strong Buy,116.67,dcf,18.7,-4.0,11.6,0.1,0.12,0.0379,0.0785,0.025
+HM-B,H & M Hennes & Mauritz AB,"Consumer, Retail & Luxury","Stockholm, Sweden",15.33,2026-12-18,16.81,9.49,28.04,0.0965,Hold,19.93,dcf,24.5,0.0,24.7,0.06,0.07,0.0219,0.0885,0.02
+IMB,Imperial Brands PLC,"Consumer, Retail & Luxury","Bristol, United Kingdom",45.81,2026-12-18,29.67,17.73,45.92,-0.3523,Sell,69.4,dcf,36.6,11.0,10.6,0.26,0.24,0.018,0.0885,0.005
+CPG,Compass Group PLC,"Consumer, Retail & Luxury","Chertsey, United Kingdom",36.33,2026-12-18,25.67,9.97,51.15,-0.2933,Reduce,29.53,dcf,61.8,7.0,46.0,0.045,0.05,0.062,0.0835,0.025
+CARL-B,Carlsberg A/S,"Consumer, Retail & Luxury","Copenhagen, Denmark",144.06,2026-12-18,167.85,76.29,306.43,0.1651,Buy,148.91,dcf,21.2,11.0,14.0,0.1,0.12,0.0497,0.0785,0.022
+NXT.L,Next plc,"Consumer, Retail & Luxury","Enderby, United Kingdom",190.78,2026-12-18,158.19,96.82,249.04,-0.1708,Reduce,186.43,dcf,22.5,1.4,8.6,0.12,0.12,0.048,0.0835,0.02
+LISP,Chocoladefabriken Lindt & Sprüngli AG,"Consumer, Retail & Luxury","Kilchberg, Switzerland",9516.25,2026-12-18,9969.91,6161.67,15892.34,0.0477,Hold,7396.85,dcf,21.9,-0.3,6.9,0.12,0.13,0.05,0.0735,0.025
+CAP,Capgemini SE,Software & Internet,"Paris, France",136.85,2026-12-18,215.94,117.84,363.43,0.5779,Strong Buy,213.91,dcf,23.5,6.0,26.0,0.09,0.09,0.0479,0.0885,0.022
+WKL,Wolters Kluwer N.V.,Software & Internet,"Alphen aan den Rijn, Netherlands",101.74,2026-12-18,171.31,110.04,260.09,0.6838,Strong Buy,136.11,dcf,23.6,4.0,7.1,0.24,0.26,0.058,0.0785,0.025
+EXPN,Experian plc,Software & Internet,"Dublin, Ireland",40.14,2026-12-18,39.27,24.55,60.41,-0.0217,Hold,26.93,dcf,36.7,5.5,7.9,0.2,0.22,0.074,0.0835,0.025
+AMS,"Amadeus IT Group, S.A.",Software & Internet,"Madrid, Spain",66.15,2026-12-18,89.38,59.01,132.79,0.3512,Strong Buy,73.61,dcf,28.4,2.5,7.5,0.22,0.24,0.066,0.0835,0.025
+SGE,The Sage Group plc,Software & Internet,"Newcastle upon Tyne, United Kingdom",14.87,2026-12-18,17.61,11.39,26.52,0.1845,Buy,10.63,dcf,14.4,1.6,3.3,0.2,0.23,0.082,0.0835,0.025
+NEM.DE,Nemetschek SE,Software & Internet,"Munich, Germany",57.25,2026-12-18,102.79,70.24,148.54,0.7955,Strong Buy,56.62,dcf,6.6,0.3,1.45,0.27,0.3,0.1099,0.0885,0.03
+LOGI,Logitech International S.A.,Software & Internet,"Lausanne, Switzerland",97.23,2026-12-18,172.39,119.97,245.32,0.773,Strong Buy,174.66,dcf,11.1,0.16,5.38,0.2,0.2067,0.0574,0.0935,0.02
+ASM,ASM International N.V.,Semiconductors & AI Hardware,"Almere, Netherlands",696.78,2026-12-18,530.96,372.48,753.02,-0.238,Reduce,535.82,dcf,34.1,-1.2,3.8,0.2,0.24,0.1219,0.0935,0.03
+BESI,BE Semiconductor Industries N.V.,Semiconductors & AI Hardware,"Duiven, Netherlands",156.01,2026-12-18,107.94,78.06,148.38,-0.3081,Sell,115.35,dcf,12.4,-0.3,0.75,0.3,0.33,0.1831,0.0985,0.03
+ORA,Orange S.A.,Telecom & Media,"Issy-les-Moulineaux, France",18.06,2026-12-18,18.49,6.01,37.6,0.0236,Hold,17.23,dcf,48.0,35.0,46.4,0.09,0.1,0.018,0.0735,0.015
+TEF,"Telefónica, S.A.",Telecom & Media,"Madrid, Spain",3.89,2026-12-18,3.38,,9.12,-0.1322,Reduce,4.33,dcf,22.1,33.0,42.0,0.07,0.08,0.014,0.0785,0.01
+SCMN,Swisscom AG,Telecom & Media,"Ittigen, Switzerland",808.45,2026-12-18,595.5,275.72,1072.54,-0.2634,Reduce,590.36,dcf,41.9,16.0,18.75,0.14,0.14,0.01,0.0685,0.01
+BT-A,BT Group plc,Telecom & Media,"London, United Kingdom",2.81,2026-12-18,2.19,0.48,4.65,-0.2215,Reduce,1.07,dcf,27.5,27.0,26.6,0.07,0.14,0.004,0.0835,0.01
+CLNX,"Cellnex Telecom, S.A.",Telecom & Media,"Barcelona, Spain",28.44,2026-12-18,38.05,17.34,66.77,0.3377,Strong Buy,26.58,dcf,20.1,23.0,5.1,0.4,0.48,0.044,0.0785,0.02
+UMG,Universal Music Group N.V.,Telecom & Media,"Hilversum, Netherlands",18.83,2026-12-18,27.04,17.12,41.62,0.4363,Strong Buy,24.55,dcf,34.6,2.8,14.5,0.14,0.16,0.066,0.0835,0.025
+RNO,Renault S.A.,Autos & Mobility,"Boulogne-Billancourt, France",28.95,2026-12-18,72.95,31.67,136.39,1.52,Strong Buy,57.03,dcf,8.5,-5.0,65.0,0.02,0.025,0.0199,0.1135,0.005
+P911,Dr. Ing. h.c. F. Porsche AG,Autos & Mobility,"Stuttgart, Germany",48.28,2026-12-18,64.02,40.65,98.8,0.326,Strong Buy,34.03,dcf,44.0,-5.0,43.0,0.05,0.09,0.0197,0.0935,0.02
+ML,Compagnie Générale des Établissements Michelin,Autos & Mobility,"Clermont-Ferrand, France",34.11,2026-12-18,47.93,25.34,82.2,0.4052,Strong Buy,36.55,dcf,24.2,5.0,31.3,0.07,0.08,0.0219,0.0885,0.02
