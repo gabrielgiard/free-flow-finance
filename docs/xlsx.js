@@ -10,6 +10,7 @@
 
    Sheets
      DCF        the model, with the sensitivity tables at the bottom
+     LBO        the leveraged-buyout check: what a private-equity buyer could pay
      WACC       a CAPM cross-check of the discount rate (switchable)
      Comps      the peer set with operating metrics, multiples and quartiles
      Workings   the cash-flow paths the sensitivity tables discount
@@ -24,6 +25,8 @@
    loaded from the CDN only when someone clicks the download button. */
 
 const FF_XLSX = (() => {
+  // The LBO sheet reuses lbo.js's defaults and its test of whether a buyout is meaningful.
+  const FF_LBO_REF = typeof FF_LBO !== 'undefined' ? FF_LBO : (typeof require === 'function' ? (() => { try { return require('./lbo.js'); } catch (e) { return undefined; } })() : undefined);
   const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
   const RF = 0.0515, RF_NOTE = 'Source: 10-year US Treasury constant-maturity yield, 5.15% on 13 Nov 2026 (ycharts.com, I:10YTCMR). Update to today\'s yield.';
   const ERP = 0.055;
@@ -623,7 +626,7 @@ const FF_XLSX = (() => {
     const lines = [
       ['h', 'ABOUT THIS WORKBOOK'],
       ['', `${c.n} (${c.t}). Built from FreeFlow Finance on ${stamp(ctx)}. Prices as of ${c.pd || 'the last close in the data file'}.`],
-      ['', 'It rebuilds the website\'s DCF in live formulas: change any blue cell and the value per share, rating and sensitivity tables update.'],
+      ['', 'It rebuilds the website\'s DCF and LBO check in live formulas: change any blue cell and the value per share, sensitivity tables and buyout returns update.'],
       ['h', 'HOW THE MODEL WORKS'],
       ['', '1. Revenue grows at the five yearly rates in the selected case. In years 6–10 growth fades in a straight line from the year-5 rate to the terminal rate.'],
       ['', '2. Free cash flow = revenue × free cash flow margin. The margin glides from today\'s level to the year-5 target, then holds.'],
@@ -636,6 +639,11 @@ const FF_XLSX = (() => {
       ['', 'Share prices: daily closes collected by the FreeFlow update job. Revenue, shares and net debt: company filings via Finnhub, refreshed weekly.'],
       ['', 'Growth, margins, discount rates and terminal growth: FreeFlow model assumptions, documented on the website\'s Methodology page.'],
       ['', RF_NOTE.replace('Source: ', 'Risk-free rate: ')],
+      ...(lboOK(c) ? [
+        ['h', 'THE LBO SHEET'],
+        ['', 'A leveraged-buyout check, as on the website\'s LBO tab: a buyer pays a premium, borrows part of the price (capped at 8x next year\'s free cash flow), repays debt with the free cash flow from the DCF sheet for five years, then sells at the lower of today\'s market multiple and the DCF\'s year-5 multiple.'],
+        ['', 'The LBO value is the highest offer price that still gives the target IRR. Rows 59-100 find it by bisection in plain formulas, so it updates when any input changes. It follows the DCF sheet\'s scenario; the website uses the base case.'],
+      ] : []),
       ...(c.ri ? [
         ['h', `BANKS AND INSURERS`],
         ['', `For a ${c.ri.kind} the website's rating comes from the Bank model sheet (the first sheet): book value plus the present value of the return on equity above the cost of equity. The DCF sheet is kept as a cross-check, as on the website.`],
@@ -657,6 +665,142 @@ const FF_XLSX = (() => {
     return ws;
   }
 
+
+  // ================================================================ LBO ===
+  // The website's LBO check (docs/lbo.js) in live formulas. Free cash flow
+  // comes straight from the DCF sheet, so the buyout follows the scenario
+  // chosen there; the website uses the base case. The LBO value (the most a
+  // buyer could pay for the target IRR) is found by a 40-step bisection laid
+  // out in rows at the bottom: no macros, no circular references.
+  function lboOK(c) {
+    if (c.ri || !(c.shares > 0) || !(c.price > 0) || typeof FF_LBO_REF === 'undefined') return false;
+    return FF_LBO_REF.applicable(c).ok;
+  }
+  function sheetLBO(wb, c) {
+    const ws = wb.addWorksheet('LBO', { views: [{ showGridLines: false }] });
+    const { put, header, sub, box } = S(ws);
+    const M = money(c.rev);
+    const D = FF_LBO_REF.DEF, FX = FF_LBO_REF.FIXED;
+    ws.getColumn('A').width = 52;
+    'BCDEFGHIJKLMNO'.split('').forEach(k => { ws.getColumn(k).width = 13; });
+    put('A1', `${c.n} (${c.t}) — Leveraged Buyout Check`, { kind: 'text', bold: true, color: WHITE, fill: F_HDR });
+    ws.mergeCells('A1:H1'); ws.getRow(1).height = 24; ws.getCell('A1').font = { name: 'Calibri', size: 14, bold: true, color: { argb: WHITE } };
+    put('A2', 'What would a private-equity buyer pay? US$ billions except per-share figures. Free cash flow links to the DCF sheet and follows its scenario (cell DCF!B5); the website uses the base case.', { kind: 'text', italic: true });
+    ws.mergeCells('A2:H2');
+    put('A3', 'Blue = input you can change · Black = formula · Green = link to another sheet · Mid-blue = the answer', { kind: 'text', italic: true, color: 'FF595959' });
+    ws.mergeCells('A3:H3');
+
+    header(5, 'DEAL ASSUMPTIONS', 'A', 'C');
+    const ins = [
+      [6, 'Takeover premium over today\'s price', D.prem, PCT, 'Public-company buyouts typically pay 20–40% over the undisturbed share price. Same default as the website.'],
+      [7, 'Debt as a share of the total cost', D.debt, PCT, 'Private-equity deals are typically financed 40–70% with debt.'],
+      [8, 'Debt cap (times next year\'s free cash flow)', FX.cap, X, 'Lenders limit debt to what the cash flow can carry. Same cap as the website.'],
+      [9, 'Interest rate on the debt', D.rate, PCT2, 'Leveraged loans: a floating base rate plus a credit spread.'],
+      [10, 'Tax rate (interest is tax-deductible)', FX.tax, PCT, 'The free cash flow is after tax and before interest; interest saves tax at this rate.'],
+      [11, 'Fees, % of enterprise value paid', FX.fees, PCT, 'Advisory and financing fees.'],
+      [12, 'Exit multiple change', D.exit, PCT, '0% = exit at the lower of today\'s market multiple and the DCF\'s year-5 multiple (rows 40-43).'],
+      [13, 'Target return (IRR)', D.target, PCT, 'The buyout firm\'s hurdle rate. 20% a year is the usual figure.'],
+    ];
+    for (const [r, l, v, fmt, note] of ins) { put(`A${r}`, l, { kind: 'text' }); put(`B${r}`, v, { fmt, note }); }
+    put('A14', 'Holding period (years)', { kind: 'text' }); put('B14', 5, { fmt: '0', kind: 'text', note: 'Fixed at five years: the debt schedule below has five columns.' });
+    box(5, 14, 'A', 'C');
+
+    header(16, 'PURCHASE & FINANCING', 'A', 'C');
+    const pr = [
+      [17, 'Share price today ($)', '=DCF!B9', PS],
+      [18, 'Offer price per share ($)', '=B17*(1+B6)', PS],
+      [19, 'Diluted shares (billions)', '=DCF!B10', '#,##0.000'],
+      [20, 'Equity purchase price', '=B18*B19', M],
+      [21, 'Plus: net debt refinanced (negative = cash)', '=DCF!B12', M],
+      [22, 'Enterprise value paid', '=B20+B21', M],
+      [23, 'Fees', '=B11*B22', M],
+      [24, 'Total cost', '=B22+B23', M, true],
+      [25, 'Free cash flow, year 1', '=DCF!C55', M],
+      [26, 'Debt raised', '=MAX(0,MIN(B7*B24,B8*B25))', M],
+      [27, 'Equity from the buyer', '=B24-B26', M, true],
+      [28, 'Entry multiple (enterprise value paid ÷ year-1 FCF)', '=B22/B25', X],
+      [29, 'Debt ÷ year-1 free cash flow', '=B26/B25', X],
+    ];
+    for (const [r, l, f, fmt, b] of pr) { put(`A${r}`, l, { kind: 'text', bold: !!b }); put(`B${r}`, f, { fmt, bold: !!b }); }
+    box(16, 29, 'A', 'C');
+
+    header(31, 'DEBT PAYDOWN (every spare dollar repays debt)', 'A', 'G');
+    sub(32, ['', 'At close', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5']);
+    put('A33', 'Free cash flow', { kind: 'text' });
+    put('A34', 'Debt at the start of the year', { kind: 'text' });
+    put('A35', 'Interest after tax', { kind: 'text' });
+    put('A36', 'Cash available to repay debt', { kind: 'text' });
+    put('A37', 'Debt at year end (negative = cash built up)', { kind: 'text', bold: true });
+    put('B37', '=B26', { fmt: M, bold: true });
+    for (let n = 1; n <= 5; n++) {
+      const k = YR(n), p = YR(n - 1);
+      put(`${k}33`, `=DCF!${k}55`, { fmt: M });
+      put(`${k}34`, `=${p}37`, { fmt: M });
+      put(`${k}35`, `=$B$9*MAX(${k}34,0)*(1-$B$10)`, { fmt: M });
+      put(`${k}36`, `=${k}33-${k}35`, { fmt: M });
+      put(`${k}37`, `=${k}34-${k}36`, { fmt: M, bold: true });
+    }
+    box(31, 37, 'A', 'G');
+
+    header(39, 'EXIT AFTER FIVE YEARS & RETURNS', 'A', 'C');
+    const ex = [
+      [40, 'Market multiple today (EV at market ÷ year-1 FCF)', '=DCF!B13/DCF!C55', X],
+      [41, 'DCF value of the business at the end of year 5', '=(SUM(DCF!H58:L58)+DCF!B64)*(1+DCF!C47)^5', M],
+      [42, 'Free cash flow, year 6', '=DCF!H55', M],
+      [43, 'DCF multiple at year 5 (row 41 ÷ row 42)', '=B41/B42', X],
+      [44, 'Exit multiple (lower of rows 40 and 43, then the change in B12)', '=MIN(B40,B43)*(1+B12)', X],
+      [45, 'Enterprise value at exit', '=B44*B42', M],
+      [46, 'Less: debt at exit', '=G37', M],
+      [47, 'Buyer\'s equity at exit', '=B45-B46', M, true],
+      [48, 'Money multiple (equity out ÷ equity in)', '=IF(B27>0,B47/B27,"n/m")', '0.00"x"'],
+    ];
+    for (const [r, l, f, fmt, b] of ex) { put(`A${r}`, l, { kind: 'text', bold: !!b }); put(`B${r}`, f, { fmt, bold: !!b }); }
+    put('A49', 'IRR at this offer price', { kind: 'text', bold: true, fill: F_OUT });
+    put('B49', '=IF(B27<=0,"n/m",IF(B47<=0,-1,(B47/B27)^(1/B14)-1))', { fmt: PCT, bold: true, fill: F_OUT });
+    box(39, 49, 'A', 'C');
+
+    header(51, 'LBO VALUE: THE MOST A BUYER COULD PAY FOR THE TARGET IRR', 'A', 'C');
+    const last = 60 + 40;
+    put('A52', 'LBO VALUE PER SHARE', { kind: 'text', bold: true, fill: F_OUT });
+    put('B52', `=IF(B${last}<=B60*1.000001,"n/m",D${last})`, { fmt: PS, bold: true, fill: F_OUT, note: 'The offer price at which the IRR equals the target in B13, from the bisection in rows 59-100. "n/m" means no price works.' });
+    ws.getCell('B52').font = { name: 'Calibri', size: 13, bold: true, color: { argb: BLACK } };
+    put('A53', 'Versus today\'s share price', { kind: 'text' }); put('B53', '=IF(ISNUMBER(B52),B52/B17-1,"n/m")', { fmt: PCT });
+    put('A54', 'Versus the DCF value per share (DCF sheet)', { kind: 'text' }); put('B54', '=IF(ISNUMBER(B52),B52/DCF!B74-1,"n/m")', { fmt: PCT });
+    put('A55', 'The DCF discounts at the cost of capital; a buyout firm wants its target IRR, so the LBO value is usually lower. It works as a floor: a price far below it would attract a bid.', { kind: 'text', italic: true, wrap: true, color: 'FF595959' });
+    ws.mergeCells('A55:H55'); ws.getRow(55).height = 30;
+    box(51, 54, 'A', 'C');
+
+    header(57, 'SOLVER: 40-STEP BISECTION ON THE OFFER PRICE (each row reruns the whole buyout)', 'A', 'O');
+    sub(58, ['Step', 'Low price', 'High price', 'Try price', 'Total cost', 'Debt', 'Equity in', 'Debt yr 1', 'Debt yr 2', 'Debt yr 3', 'Debt yr 4', 'Debt yr 5', 'Equity out', 'IRR', 'Meets target'], 0, true);
+    put('A59', 'Start: low = just above the price where the cost turns positive, high = 20x today', { kind: 'text', italic: true, color: 'FF595959' });
+    ws.mergeCells('A59:O59');
+    for (let i = 0; i <= 40; i++) {
+      const r = 60 + i;
+      put(`A${r}`, i, { fmt: '0', kind: 'text', align: 'center' });
+      if (i === 0) {
+        put(`B${r}`, '=MAX(0.01*$B$17,-$B$21/$B$19+0.01*$B$17)', { fmt: PS });
+        put(`C${r}`, '=20*$B$17', { fmt: PS });
+      } else {
+        put(`B${r}`, `=IF(O${r - 1},D${r - 1},B${r - 1})`, { fmt: PS });
+        put(`C${r}`, `=IF(O${r - 1},C${r - 1},D${r - 1})`, { fmt: PS });
+      }
+      put(`D${r}`, `=(B${r}+C${r})/2`, { fmt: PS });
+      put(`E${r}`, `=(D${r}*$B$19+$B$21)*(1+$B$11)`, { fmt: M });
+      put(`F${r}`, `=MAX(0,MIN($B$7*E${r},$B$8*$B$25))`, { fmt: M });
+      put(`G${r}`, `=E${r}-F${r}`, { fmt: M });
+      const dcols = ['H', 'I', 'J', 'K', 'L'], fcols = ['C', 'D', 'E', 'F', 'G'];
+      dcols.forEach((k, j) => {
+        const prev = j ? `${dcols[j - 1]}${r}` : `F${r}`;
+        put(`${k}${r}`, `=${prev}-($${fcols[j]}$33-$B$9*MAX(${prev},0)*(1-$B$10))`, { fmt: M });
+      });
+      put(`M${r}`, `=$B$45-L${r}`, { fmt: M });
+      put(`N${r}`, `=IF(G${r}<=0,"n/m",IF(M${r}<=0,-1,(M${r}/G${r})^(1/$B$14)-1))`, { fmt: PCT });
+      put(`O${r}`, `=IF(G${r}<=0,TRUE,IF(M${r}<=0,FALSE,N${r}>=$B$13))`, { kind: 'calc', align: 'center' });
+    }
+    box(57, last, 'A', 'O');
+    return ws;
+  }
+
   // ============================================================== build ===
   function build(ExcelJS, c, peers, ctx = {}) {
     const wb = new ExcelJS.Workbook();
@@ -665,6 +809,7 @@ const FF_XLSX = (() => {
     wb.calcProperties.fullCalcOnLoad = true;
     if (c.ri) sheetBank(wb, c, ctx);
     sheetDCF(wb, c, ctx);
+    if (lboOK(c)) sheetLBO(wb, c);
     sheetWACC(wb, c);
     sheetComps(wb, c, peers, ctx);
     sheetWorkings(wb);
