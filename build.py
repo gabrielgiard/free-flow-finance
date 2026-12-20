@@ -336,6 +336,8 @@ def apply_fundamentals(companies):
               f"— ignoring it")
         return
 
+    import feed_currency
+    fx = feed_currency.rates()
     applied = {"rev": 0, "shares": 0, "netdebt": 0}
     out_of_range, share_fixes = [], []
     hist_px = prices_from_history()
@@ -343,6 +345,8 @@ def apply_fundamentals(companies):
         got = fund.get(c["t"])
         if not isinstance(got, dict):
             continue
+        # Home currency to dollars, home shares to US-listed shares.
+        got = feed_currency.fix(c["t"], got, c, fx)
         ref = hist_px.get(c["t"])
         ref_px = ref[0] if ref else c.get("price")
 
@@ -737,6 +741,18 @@ def recalibrate_forecasts(companies):
         if isinstance(got, dict):
             c["_growth_long"] = got.get("growth_long")
 
+    # Energy and materials companies sell at a world price. Their growth in a
+    # boom year says where the price went, not how fast the business grows, and
+    # fading it over five years had Exxon growing 19% falling to 11%. They keep
+    # the forecast written in companies/*.py, which assumes prices normalise,
+    # as the sector note on the site says.
+    written = {c["t"]: ORIGINAL_ASSUMPTIONS.get(c["t"]) for c in companies
+               if c["sec"] == "energy"}
+    for t, o in written.items():
+        if o:
+            c = next(x for x in companies if x["t"] == t)
+            c["growth"], c["m1"] = list(o["growth"]), o["m1"]
+
     sector_g = sector_long_growth(companies)
 
     # sector median current margin, for the year-five target
@@ -754,7 +770,7 @@ def recalibrate_forecasts(companies):
 
     for c in companies:
         got = fund.get(c["t"])
-        if not isinstance(got, dict):
+        if not isinstance(got, dict) or written.get(c["t"]):
             continue
 
         # ---- growth path -------------------------------------------------
@@ -1088,7 +1104,7 @@ def load_site_data(docs=None):
     return data
 
 
-def log_rating_changes(old_data_path, new_companies):
+def log_rating_changes(old_data_path, new_companies, revision=False):
     """Compare new ratings against the currently-live data.js and log any
     that changed to track-record.json, with today's date and both prices.
 
@@ -1129,11 +1145,14 @@ def log_rating_changes(old_data_path, new_companies):
             "from": prev[0], "to": c["rating"],
             "price_then": prev[1], "price_now": c["price"],
             "fv": c["fv"],
+            # The day the model itself is revised, a new rating is a correction
+            # and not a call on the market. The site labels it as one.
+            **({"rev": 1} if revision else {}),
         })
         added += 1
 
     if added:
-        log = log[-500:]   # cap growth; oldest entries are the least useful
+        log = log[-3000:]   # cap growth; oldest entries are the least useful
         # Written as `var X = [...]`, not bare JSON. A <script src> tag runs
         # its contents as JavaScript -- a bare JSON array is technically
         # legal JS (an unused expression) and loads with no error, but never
@@ -1174,6 +1193,12 @@ def main():
     apply_fundamentals(companies)
     recalibrate_model(companies)
     recalibrate_forecasts(companies)
+    from feed_currency import MARGIN_PIN, MERGER
+    for c in companies:
+        if c["t"] in MERGER:
+            c["growth"] = list(ORIGINAL_ASSUMPTIONS[c["t"]]["growth"])
+        if c["t"] in MARGIN_PIN:
+            c["m0"], c["m1"] = MARGIN_PIN[c["t"]]
     apply_live_prices(companies)
     check_price_chart_agreement(companies)
     meta = dict(META)
@@ -1340,7 +1365,13 @@ def main():
     # honest way to build a track record — there is no stored history of
     # past ratings to backfill, so the log starts empty today and grows one
     # real entry at a time from here on. Never invent a past entry.
-    log_rating_changes(target, out)
+    try:
+        import fv_history as _fvh
+        seen = len((_fvh.load() or {}).get("updates", []))
+        revision = 0 < seen < len(_fvh.MODEL_UPDATES)
+    except Exception:
+        revision = False
+    log_rating_changes(target, out, revision)
 
     # Fair value over time, for the step line on the price charts. Read from
     # the data.js about to be replaced, then carried inside the new one.
@@ -1354,6 +1385,11 @@ def main():
               f"charts show today's fair value only")
 
     write_site_data(docs, data)
+    try:
+        import open_data
+        open_data.write(docs, data)
+    except Exception as e:
+        print(f"Open data files skipped ({type(e).__name__}: {e})")
 
     ratings = {}
     for c in out:

@@ -54,6 +54,12 @@ function renderRoute(opts) {
   else if (route === 'earnings' && typeof viewEarnings === 'function') { html = viewEarnings(); navKey = 'earnings'; }
   else if (route === 'expectations' && typeof viewExpectations === 'function') { html = viewExpectations(); navKey = 'expectations'; }
   else if (route === 'terminal' && typeof viewTerminal === 'function') { html = viewTerminal(); navKey = 'terminal'; }
+  else if (route === 'stress' && typeof viewStress === 'function') { html = viewStress(); navKey = 'stress'; }
+  else if (route === 'factors' && typeof viewFactors === 'function') { html = viewFactors(); navKey = 'factors'; }
+  else if (route === 'returns' && typeof viewReturns === 'function') { html = viewReturns(); navKey = 'returns'; }
+  else if (route === 'data' && typeof viewData === 'function') { html = viewData(); navKey = 'data'; }
+  else if (route === 'start' && typeof viewStart === 'function') { html = viewStart(); navKey = 'start'; }
+  else if (route === 'tearsheet' && arg && typeof viewTearsheet === 'function') { html = viewTearsheet(decodeURIComponent(arg)); navKey = 'tearsheet'; }
   else { html = view404(); }
 
   APP.innerHTML = html;
@@ -84,6 +90,11 @@ function renderRoute(opts) {
   if (typeof mountPlay === 'function') mountPlay(APP);
   if (typeof mountCompare === 'function') mountCompare(APP);
   if (typeof mountTerminal === 'function') mountTerminal(APP);
+  if (typeof mountLab === 'function') { mountLab(APP); labPageTitle(route, arg ? decodeURIComponent(arg) : null); }
+  if (typeof mountFactors === 'function') mountFactors(APP);
+  if (typeof mountStart === 'function') mountStart(APP);
+  if (typeof mountReturns === 'function') mountReturns(APP);
+  if (typeof mountData === 'function') mountData(APP);
   if (typeof mountLearn === 'function') mountLearn(APP);
   if (typeof glossAnnotate === 'function') glossAnnotate(APP);   // last: after every panel has drawn its text
   updateCanonical(navKey, arg);
@@ -106,7 +117,7 @@ function markScrollRegions() {
 /* Which company detail a page needs before it can draw (see detail.js). The
    lists, map, screener and charts work from data.js alone. */
 function routeNeeds(route, arg) {
-  if (route === 'company' && arg) return [decodeURIComponent(arg)];
+  if ((route === 'company' || route === 'tearsheet') && arg) return [decodeURIComponent(arg)];
   if (route === 'terminal' || route === 'play' || route === 'compare') return 'all';
   // The portfolio simulation reads each holding's price history.
   if (route === 'portfolio' && typeof pfLoad === 'function') { pfLoad(); return PF.positions.map(p => p.t); }
@@ -532,7 +543,7 @@ backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'sm
   const n = FF_DATA.companies.length;
   const search = document.getElementById('search-input');
   // On a phone the full prompt gets cut off mid-word; keep it short there.
-  const setPh = () => { if (search) search.placeholder = matchMedia('(max-width: 480px)').matches ? 'Search…' : `Search ${n} companies…`; };
+  const setPh = () => { if (search) search.placeholder = 'Search…'; };
   setPh();
   matchMedia('(max-width: 480px)').addEventListener?.('change', setPh);
   const foot = document.getElementById('footer-count');

@@ -287,7 +287,7 @@ function viewHome() {
           <p class="lede">A discounted cash flow and a peer-multiples valuation for ${cov.n} of the world's largest and most-talked-about companies, each with its comparables, thesis and target price. One consistent method, so you can actually compare them.</p>
           <div class="hero-cta">
             <button class="btn btn-violet" data-route="screener">${ICN.arrow.replace('currentColor', '#fff')} Screen all ${cov.n}</button>
-            <button class="btn btn-ghost" data-route="methodology">How the models work</button>
+            <a class="btn btn-ghost" href="#/start">Value one yourself</a>
           </div>
           <div class="hero-kpis">
             <div><b>${cov.n}</b><span>companies</span></div>
@@ -302,7 +302,9 @@ function viewHome() {
 
   ${typeof homeMapHTML === 'function' ? homeMapHTML() : ''}
 
-  ${typeof homeExpectHTML === 'function' ? homeExpectHTML() : ''}
+  ${typeof homeStartHTML === 'function' ? homeStartHTML() : ''}
+
+  ${typeof homeQuestionsHTML === 'function' ? homeQuestionsHTML() : ''}
 
   ${typeof homePlayHTML === 'function' ? homePlayHTML() : ''}
 
@@ -687,6 +689,9 @@ function panelOverview(c) {
   return `
   <div style="margin-bottom:32px">${priceChartSVG(c.t, c.fv, c.price)}</div>
   ${typeof trustPanelHTML === 'function' ? trustPanelHTML(c) : ''}
+  ${typeof rtPanelHTML === 'function' ? rtPanelHTML(c) : ''}
+  ${typeof labPanelHTML === 'function' ? labPanelHTML(c) : ''}
+  ${typeof fxPanelHTML === 'function' ? fxPanelHTML(c) : ''}
   <div class="two-col">
     <div class="prose">
       <h4>Company Overview</h4>
@@ -1220,7 +1225,7 @@ function viewTrackRecord() {
         <td class="tk nw" data-route="company" data-ticker="${r.ticker}" style="cursor:pointer">${r.ticker}</td>
         <td>${r.name}</td>
         <td class="num nw">${r.from}</td>
-        <td class="num nw">${r.to}</td>
+        <td class="num nw">${r.to}${r.rev ? '<span class="trk-fix">Correction</span>' : ''}</td>
         <td class="num nw">${FMT.usd(r.price_then)} &rarr; ${FMT.usd(r.price_now)}</td>
         <td class="num ${actual!==null && actual>=0 ? 'up':'down'}">${actual!==null ? FMT.pct(actual) : '—'}</td>
       </tr>`;
@@ -1234,7 +1239,7 @@ function viewTrackRecord() {
       <h1 style="font-size:32px;max-width:700px;">What the model has changed its mind about, and when.</h1>
       <p style="max-width:640px;font-size:14.5px;">Ratings move when the recalibration engine updates on real data — a
         price move, a margin change, a rate shift. Every change is logged here automatically, with the price at the
-        time. There is no backfilled history: this only records what happens from the day it was switched on.</p>
+        time. There is no backfilled history: this only records what happens from the day it was switched on. A rating marked Correction moved because we fixed the model or its data, and it says nothing about the company.</p>
       ${MODEL.cur === 'mx' ? `<p class="mx-trk-note">You are viewing peer multiples. The track record always follows the DCF, the site's official model, so every rating on this page is a DCF rating.</p>` : ''}
     </div>
   </section>
@@ -1269,6 +1274,10 @@ function viewMethodology() {
     ['4', 'Add a terminal value for everything after year 10', 'No company can be forecast forever, so after year 10 we assume cash flow grows at a modest, permanent rate (the "terminal growth rate," typically close to long-run GDP growth) and capitalize it into a single terminal value using the Gordon Growth formula.'],
     ['5', 'Subtract net debt, divide by shares outstanding', 'Enterprise value belongs to both lenders and shareholders. We subtract net debt (or add back net cash) to isolate the equity value, then divide by diluted shares outstanding to get a fair value per share we can compare to the market price.'],
     ['6', 'Stress-test it — and rate it mechanically', 'We rebuild the entire model with more optimistic (bull) and more pessimistic (bear) assumptions, and generate a 5×5 grid showing fair value across a range of discount rates and terminal growth rates. The rating itself is not a judgment call: it is assigned purely from the upside or downside the base-case fair value implies versus the current price.'],
+    ['7', 'Check it against a company that never grows', 'The no-growth value takes today\'s free cash flow, holds it flat forever, divides it by the discount rate and subtracts net debt. For banks and insurers it is today\'s profit divided by the cost of equity. The gap between that and the share price is what you are paying for growth. It is a reference point and never sets a rating.'],
+    ['8', 'Shock the whole library at once', 'The <a href="#/stress" style="color:var(--lilac)">Stress Lab</a> reruns every model with a different discount rate, growth path or margin, and keeps share prices still. Its scenarios are our own round numbers, chosen to show which values depend on the world staying kind.'],
+    ['9', 'Score the company, not just the price', 'The <a href="#/factors" style="color:var(--lilac)">Scorecard</a> ranks every company on value, quality, growth, momentum and safety. Each score is the share of the library that a company beats. The weights are yours to choose. Scores never change a fair value or a rating, and they are not a forecast of returns.'],
+    ['10', 'Ask what a buyer would earn', 'The <a href="#/returns" style="color:var(--lilac)">Five-Year Return</a> takes the same five-year forecast, collects the cash, then sells at a multiple you choose. It needs no discount rate, so it is a useful second opinion on the DCF. The return splits into growth, margins, cash and the multiple, and the parts add up exactly.'],
   ];
   const stepsHTML = steps.map(([n, t, p]) => `
     <div class="method-step"><div class="method-num">${n}</div><div><h3>${t}</h3><p>${p}</p></div></div>`).join('');

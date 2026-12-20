@@ -747,7 +747,9 @@ check("terminal.js loads after earnings.js and before app.js, in the page and th
       _idx.index('src="earnings.js"') < _idx.index('src="terminal.js"') < _idx.index('src="app.js"')
       and _msf.SCRIPTS.index("earnings.js") < _msf.SCRIPTS.index("terminal.js") < _msf.SCRIPTS.index("app.js"))
 check("the terminal has a route and is mounted", "route === 'terminal'" in open(os.path.join(_repo, "docs", "app.js")).read() and "mountTerminal(APP)" in open(os.path.join(_repo, "docs", "app.js")).read())
-check("the daily workflow fetches and commits the earnings calendar", "python fetch_earnings.py" in _wf and "earnings.json" in _wf)
+check("the daily run fetches the earnings calendar (its own step, or from fetch_prices.py)",
+      "python fetch_prices.py" in _wf and ("python fetch_earnings.py" in _wf
+      or "fetch_earnings.main()" in open(os.path.join(_repo, "fetch_prices.py")).read()))
 check("the setup guide's copy of the workflow matches", "python fetch_earnings.py" in open(os.path.join(_repo, "SETUP-auto-price-updates.txt")).read())
 
 

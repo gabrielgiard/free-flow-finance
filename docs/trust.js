@@ -3,7 +3,7 @@
    Three things, all computed in the browser from the published model, so they
    follow every daily update without extra data:
 
-     confidence   High / Medium / Low for each DCF, from six plain checks.
+     confidence   High / Medium / Low for each DCF, from seven plain checks.
                   Low-confidence names are left out of the homepage ideas.
      odds         the DCF run 3,000 times with its four main inputs moved at
                   random, to show the range behind the single number.
@@ -35,8 +35,10 @@ const FF_TRUST = (() => {
       else if (w > 0.75) hit(10, 'The gap between the bear and bull cases is wide.');
     }
     if (!c.ri) {
+      if (c.dcf && c.dcf.ev > 0 && d.fv > 0 && c.netdebt / c.dcf.ev > 0.6) hit(25, 'Debt takes most of what the business is worth, so a small change in the forecast moves the share value a lot.');
       if (c.m0 <= 0) hit(20, 'The company does not generate cash yet, so the value rests on a turnaround.');
       else if (c.m0 < 0.04) hit(10, 'Cash margins are very thin, so a one-point error matters a lot.');
+      if (c.sec === 'energy' && c.growth[0] >= 0.12 && c.growth[c.growth.length - 1] >= 0.08) hit(25, 'Recent revenue growth comes with a commodity upswing, and the forecast carries much of it forward for five years. Upswings rarely last that long.');
       if (c.growth[0] > 0.35) hit(10, 'Growth is so fast that any forecast is a guess.');
     }
     if (!c.pd) hit(15, 'We have no live market price for this company.');

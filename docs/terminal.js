@@ -510,7 +510,7 @@ function termSave() {
 
 /* ------------------------------------------------------------ helpers --- */
 const tEsc = s => escapeHtml(String(s == null ? '' : s));
-const tCo = t => TERM.ix.byT.get(t);
+const tCo = t => (TERM.ix || (TERM.ix = FF_TERM_CORE.index(FF_DATA.companies))).byT.get(t);
 function tHist() { return typeof FF_HISTORY !== 'undefined' ? FF_HISTORY : null; }
 function tChg(c, n = 1) { return FF_TERM_CORE.changeOver(tHist(), c, n); }
 function tPct(v, d = 1) { return v == null || isNaN(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(d) + '%'; }
@@ -1788,7 +1788,7 @@ TFN.DCF = {
           ['= Fair value per share', fvStr(d.fv), 'sum gold'],
           ['Fair price / book', `${FMT.x(e.pb_fair, 2)} <span class="tdim">today ${FMT.x(c.pb, 2)}</span>`],
         ])}
-        ${c.grid ? tH('Sensitivity', 'value per share') + tGridHTML(c.grid, c.price, ['Cost of equity', 'Long-term growth']) : ''}
+        ${e.grid ? tH('Sensitivity', 'value per share') + tGridHTML({ waccs: e.grid.kes, tgs: e.grid.roes, values: e.grid.values }, c.price, ['Cost of equity', 'Return on equity']) : ''}
       </div>`;
     }
     const m = c.model || [], k = c.dcf || {};

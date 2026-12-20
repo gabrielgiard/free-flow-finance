@@ -256,6 +256,20 @@ def main():
         print(f"\nWARNING: {len(failures)} of {len(companies)} failed. "
               f"A source may have started blocking. Run --test to check each one.")
     print(f"Wrote {OUT}")
+
+    # The earnings calendar runs from here so it needs no extra step in the
+    # workflow file. It takes about 20 seconds and can never fail the prices.
+    try:
+        import fetch_earnings
+        path = fetch_earnings.OUT
+        if not os.path.exists(path) or time.time() - os.path.getmtime(path) > 3600:
+            args_, sys.argv = sys.argv, sys.argv[:1]
+            try:
+                fetch_earnings.main()
+            finally:
+                sys.argv = args_
+    except Exception as e:
+        print(f"Earnings calendar skipped ({type(e).__name__}: {e})")
     return 0
 
 

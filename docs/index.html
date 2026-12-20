@@ -55,12 +55,17 @@
           <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="sector-menu more-menu" id="more-menu">
+          <a href="#/start" data-nav="start"><span class="sm-name">Your first valuation</span><span class="sm-meta">learn by doing, in three minutes</span></a>
+          <a href="#/returns" data-nav="returns"><span class="sm-name">Five-Year Return</span><span class="sm-meta">what a buyer today would earn</span></a>
+          <a href="#/factors" data-nav="factors"><span class="sm-name">Scorecard</span><span class="sm-meta">rank companies by what you care about</span></a>
           <a href="#/terminal" data-nav="terminal"><span class="sm-name">Terminal</span><span class="sm-meta">a trading screen for every company</span></a>
+          <a href="#/stress" data-nav="stress"><span class="sm-name">Stress Lab</span><span class="sm-meta">reprice everything under a shock</span></a>
           <a href="#/expectations" data-nav="expectations"><span class="sm-name">Expectations</span><span class="sm-meta">the growth each price is betting on</span></a>
           <a href="#/earnings" data-nav="earnings"><span class="sm-name">Earnings calendar</span><span class="sm-meta">who reports when, and how it went</span></a>
           <a href="#/track-record" data-nav="track-record"><span class="sm-name">Track record</span><span class="sm-meta">how past calls turned out</span></a>
           <a href="#/methodology" data-nav="methodology"><span class="sm-name">Methodology</span><span class="sm-meta">how both models work</span></a>
           <a href="#/learn" data-nav="learn"><span class="sm-name">Glossary</span><span class="sm-meta">the jargon, in plain English</span></a>
+          <a href="#/data" data-nav="data"><span class="sm-name">Use our data</span><span class="sm-meta">spreadsheet, JSON and cards for your site</span></a>
           <a href="#/about" data-nav="about"><span class="sm-name">About</span><span class="sm-meta">who built this, and why</span></a>
         </div>
       </div>
@@ -70,7 +75,8 @@
       <div class="hdr-model" id="hdr-model" title="Switch every fair value and rating on the site between the two models"></div>
       <div class="search-box">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input class="search-input" id="search-input" type="text" placeholder="Search companies…" autocomplete="off">
+        <input class="search-input" id="search-input" type="text" aria-label="Search companies" placeholder="Search companies…" autocomplete="off">
+        <button type="button" class="qf-key" onclick="qfOpen()" aria-label="Open the quick finder (Control or Command K)">Ctrl K</button>
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Menu">
@@ -127,6 +133,10 @@
         <h2>Site</h2>
         <a href="#/map">Market Map</a>
         <a href="#/screener">Stock Screener</a>
+        <a href="#/start">Your First Valuation</a>
+        <a href="#/returns">Five-Year Return</a>
+        <a href="#/factors">Scorecard</a>
+        <a href="#/stress">Stress Lab</a>
         <a href="#/expectations">Expectations</a>
         <a href="#/compare">Compare Two Companies</a>
         <a href="#/portfolio">Portfolio Tracker</a>
@@ -135,6 +145,7 @@
         <a href="#/terminal">FreeFlow Terminal</a>
         <a href="#/methodology">Methodology</a>
         <a href="#/track-record">Track Record</a>
+        <a href="#/data">Use Our Data</a>
         <a href="#/learn">Glossary</a>
         <a href="#/about">About the Analyst</a>
         <a href="#/privacy">Privacy</a>
@@ -179,6 +190,11 @@ document.write(FF_DATA.meta && FF_DATA.meta.split
 <script src="account.js"></script>
 <script src="earnings.js"></script>
 <script src="terminal.js"></script>
+<script src="stress.js"></script>
+<script src="factors.js"></script>
+<script src="start.js"></script>
+<script src="returns.js"></script>
+<script src="data-page.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

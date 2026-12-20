@@ -92,6 +92,9 @@ def fundamentals_for(symbol, key):
     shares_m = first_of(prof, "shareOutstanding")
     if shares_m:
         out["shares"] = round(shares_m / 1000.0, 4)
+    # The feed quotes market value in the home currency. Keep which one it is.
+    if isinstance(prof.get("currency"), str) and len(prof["currency"]) == 3:
+        out["cur"] = prof["currency"]
     mcap_m = first_of(prof, "marketCapitalization")   # also millions
     if mcap_m:
         # Saved so build.py can derive the share count on the same basis as
@@ -130,8 +133,9 @@ def fundamentals_for(symbol, key):
             break
 
     # Free cash flow, same approach. Used to rebase the starting margin.
-    fcfps = first_of(m, "freeCashFlowPerShareTTM", "cashFlowPerShareTTM",
-                     "freeCashFlowPerShareAnnual")
+    # Free cash flow only. "cashFlowPerShareTTM" is operating cash flow, before
+    # the network or factory is paid for, and it doubled Verizon's margin.
+    fcfps = first_of(m, "freeCashFlowPerShareTTM", "freeCashFlowPerShareAnnual")
     if fcfps and out.get("shares"):
         out["fcf"] = round(fcfps * out["shares"], 2)          # same units logic as revenue
 
