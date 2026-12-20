@@ -29,3 +29,13 @@
 
 /sector/*
   Cache-Control: no-cache
+
+# Open data: any website may read these.
+/data.json
+  Access-Control-Allow-Origin: *
+
+/data.csv
+  Access-Control-Allow-Origin: *
+
+/company/_data/freeflow.json
+  Access-Control-Allow-Origin: *

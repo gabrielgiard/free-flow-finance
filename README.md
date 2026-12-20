@@ -110,7 +110,15 @@ workflow**. A manual run always does the full update.
    chart beside it always agree, and dates the site by those closes.
 4. `check_freshness.py` confirms the site shows the latest market close.
 
-**Tests:** `python pipeline_test.py` (update pipeline, no network needed) and
+**Currencies:** the fundamentals feed quotes foreign companies in their home
+currency. `feed_currency.py` turns those figures into dollars and into US-listed
+shares. When you add a foreign company, check it there.
+
+**Open data:** `open_data.py` writes the whole library as `/data.csv` and
+`/data.json`.
+
+**Tests:** `python feed_currency_test.py`, `node returns_test.js`,
+`python pipeline_test.py` (update pipeline, no network needed) and
 `python crash_test.py` (valuation engine).
 
 ### Why prices aren't fetched in the browser
