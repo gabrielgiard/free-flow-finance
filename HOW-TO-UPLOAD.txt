@@ -1,35 +1,38 @@
-FreeFlow update: right numbers, and what you would earn (20 December 2026)
+FreeFlow update: the LBO model (20 December 2026)
 
-This one includes everything from the private betas since 17 December, so it
-is the only package you need to upload.
+Combined with the earlier 20 December update (currency fix, Five-Year Return,
+open data). The original LBO zip was built on an older copy of the site and
+would have undone that update, so only its LBO changes were merged in.
 
 What's new
-  About 85 companies corrected. The data feed gives foreign companies in their
-  own currency, and the site read it as dollars. TELUS showed +98%, BCE +162%
-  and Haleon -94%. Oil, gas and mining forecasts no longer extend a boom year.
-  Five-Year Return: what a buyer today would earn, and where it comes from.
-  Use our data: the whole library as a spreadsheet, as JSON, and as cards that
-  other websites can show.
-  From the betas: Your First Valuation, Scorecard, Stress Lab, tear sheets and
-  the quick finder (Ctrl K).
-  The earnings calendar fills itself. You no longer need to edit the workflow.
+  A third valuation model: the leveraged buyout (LBO).
+  - Every company page has a new "LBO" tab: what would a private-equity firm pay
+    for the whole company and still earn 20% a year? It shows the LBO value per
+    share, the IRR and money multiple, sources & uses, the five-year debt
+    paydown, the exit, and an IRR table. Five sliders (premium, debt, interest
+    rate, exit multiple, target return) update everything live.
+  - The Excel download gets a new "LBO" sheet with the same buyout in live
+    formulas, including a debt schedule and a formula-only solver for the LBO
+    value. It matches the website to the cent.
+  - Screener: new "LBO vs Price" column and a "Priced below its LBO value" filter.
+  - Home page: new "Buyout targets" list (companies a buyout firm could buy at
+    today's price and still earn 20%).
+  - Methodology page: a new section explaining the LBO check. Glossary: LBO, IRR.
+  Banks and insurers skip the LBO (it isn't a meaningful test for them).
+  News is labelled as of 15 December.
 
-Step 1. Upload the files
+How to upload (about 5 minutes)
   1. Unzip this file. You get a folder called "freeflow-update".
-  2. Open your free-flow-finance repository on github.com.
+  2. Open your FreeFlow Finance repository on github.com.
   3. Click "Add file", then "Upload files".
-  4. Open the "freeflow-update" folder, select EVERYTHING inside it (not the
-     folder itself) and drag it onto the GitHub page.
-  5. Click "Commit changes".
+  4. Open the "freeflow-update" folder on your computer, select EVERYTHING inside it
+     (not the folder itself) and drag it onto the GitHub page.
+     If the .github folder doesn't drag across (it's hidden on Mac), skip it: it
+     hasn't changed.
+  5. Scroll down, write "LBO model" in the box, click "Commit changes".
+  6. Rebuild the site once: click the "Actions" tab, click "Update prices and rebuild
+     site" on the left, then "Run workflow" on the right, then the green "Run
+     workflow". When it shows a green tick (a few minutes), everything is live.
+     (If you skip this, the next weekday evening run does it.)
 
-Step 2. Rebuild the site
-  Click "Actions", then "Update prices and rebuild site", then "Run workflow",
-  then the green "Run workflow". It can take 35 minutes.
-  Don't skip this: the corrected numbers only appear after it runs.
-
-Step 3. Check three things
-  1. TELUS (TU) shows a Sell, not a Buy.
-  2. More > Earnings calendar lists dates.
-  3. free-flow-finance.pages.dev/data.csv downloads a file.
-
-To undo everything: open the commit on GitHub and click "Revert".
+You don't need to upload HOW-TO-UPLOAD.txt (it does no harm if you do).

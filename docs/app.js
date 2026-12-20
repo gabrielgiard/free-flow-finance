@@ -77,6 +77,7 @@ function renderRoute(opts) {
   markScrollRegions();
   mountPriceCharts(APP);
   mountCasePanels(APP);
+  if (typeof FF_LBO !== 'undefined') FF_LBO.mount(APP);
   mountPortfolio(APP);
   mountHomeHero(APP);
   mountTabInk(APP);
@@ -493,7 +494,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-screen-reset]')) {
     SCREEN.sectors.clear(); SCREEN.ratings.clear();
     SCREEN.upsideMin = SCREEN.mcapMin = SCREEN.evsMax = SCREEN.fcfyMin = null;
-    SCREEN.netCashOnly = SCREEN.hideLow = false;
+    SCREEN.netCashOnly = SCREEN.hideLow = SCREEN.belowLbo = false;
     renderRoute();
     return;
   }

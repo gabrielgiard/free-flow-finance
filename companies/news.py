@@ -1,12 +1,13 @@
 """Recent developments shown on each company's Thesis tab.
 
 From a source-checked news review covering 1 August to 30 October 2026,
-including the Q3 2026 earnings season (Model update 3).
+including the Q3 2026 earnings season (Model update 3), with further passes
+to 15 December 2026 covering about 40 of the largest companies.
 Each item: d = date, h = one-line summary in our words, u = source.
 Refresh by re-running the review; keep at most four items a company.
 """
 
-NEWS_ASOF = "2026-10-30"
+NEWS_ASOF = "2026-12-15"
 
 NEWS = {
  "NVDA": [
@@ -3879,18 +3880,18 @@ NEWS = {
    "u": "https://www.indexbox.io/blog/howmet-aerospace-q3-2026-revenue-jumps-29-to-270-billion/"
   }
  ],
- "SONY": [
-  {
-   "d": "2026-11-05",
-   "h": "Record first-half results; full-year forecasts raised to records of ¥13tn sales, ¥1.87tn operating profit and ¥1.33tn net profit on games, film and music",
-   "u": "https://www.nippon.com/en/articles/-/56959"
-  }
- ],
  "2222": [
   {
    "d": "2026-11-03",
    "h": "Q3 adjusted net income $31.2bn, up 9%, as downstream earnings more than tripled on refining margins; base dividend of $21.9bn declared",
    "u": "https://www.aramco.com/en/news-media/news/2026/Aramco-announces-third-quarter-2026-results"
+  }
+ ],
+ "SONY": [
+  {
+   "d": "2026-11-05",
+   "h": "Record first-half results; full-year forecasts raised to records of ¥13tn sales, ¥1.87tn operating profit and ¥1.33tn net profit on games, film and music",
+   "u": "https://www.nippon.com/en/articles/-/56959"
   }
  ]
 }

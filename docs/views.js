@@ -192,20 +192,27 @@ function mountMarkets(root) {
   });
 }
 
-const IDEA_TABS = [['up', 'Most upside'], ['down', 'Most downside'], ['big', 'Largest companies']];
+const IDEA_TABS = [['up', 'Most upside'], ['down', 'Most downside'], ['big', 'Largest companies'],
+  ...(typeof FF_LBO !== 'undefined' ? [['lbo', 'Buyout targets']] : [])];
 function ideaRows(kind) {
+  if (kind === 'lbo' && typeof FF_LBO === 'undefined') kind = 'up';
   // Fair values we have little confidence in stay on their own pages, and out
   // of the lists that say "look at this one first".
   const sure = c => typeof trustOf !== 'function' || trustOf(c).conf.level !== 'Low';
-  const all = FF_DATA.companies.filter(c => kind === 'big' || (c.fv > 0 && sure(c)));
+  const all = FF_DATA.companies.filter(c => kind === 'big' || (kind === 'lbo' ? lboGap(c) > 0 : (c.fv > 0 && sure(c))));
   const list = kind === 'up' ? [...all].sort((a, b) => b.upside - a.upside)
     : kind === 'down' ? [...all].sort((a, b) => a.upside - b.upside)
+    : kind === 'lbo' ? [...all].sort((a, b) => lboGap(b) - lboGap(a))
     : [...all].sort((a, b) => b.mcap - a.mcap);
+  // Buyout targets: a private-equity firm could pay more than today's price and still earn 20% a year.
+  const sub = c => kind === 'lbo'
+    ? `<span title="The most a buyout firm could pay for a 20% return, versus today's price">LBO value ${FMT.pct(lboGap(c), 0)} vs price</span>`
+    : fmtSector(c.sec);
   return list.slice(0, 8).map((c, i) => `
     <tr data-route="company" data-ticker="${c.t}">
       <td class="idx hide-sm">${i + 1}</td>
       <td class="tk">${c.t}</td>
-      <td title="${escapeHtml(c.n)}">${escapeHtml(shortName(c))}<div class="row-name">${fmtSector(c.sec)}</div></td>
+      <td title="${escapeHtml(c.n)}">${escapeHtml(shortName(c))}<div class="row-name">${sub(c)}</div></td>
       <td class="num hide-sm">${FMT.usd(c.price)}</td>
       <td class="num hide-sm" style="color:var(--gold-soft)">${fvStr(c.fv)}</td>
       ${upCellHTML(c)}
@@ -581,6 +588,7 @@ const TABS = [
   ['financials', 'Financial Analysis'],
   ['dcf', 'DCF & Valuation'],
   ['comps', 'Comparables'],
+  ['lbo', 'LBO'],
   ['thesis', 'Thesis & Ratings'],
   ['case', 'Your Case'],
 ];
@@ -606,6 +614,7 @@ function viewCompany(ticker) {
     financials: panelFinancials(c),
     dcf: mx ? panelMxValuation(c) : panelDCF(c),
     comps: panelComps(c),
+    lbo: typeof FF_LBO !== 'undefined' ? FF_LBO.panelHTML(c) : '',
     thesis: panelThesis(c),
     case: mx ? panelMxCase(c) : panelCase(c),
   };
@@ -1004,12 +1013,13 @@ function dcfChecksHTML(c) {
       </div>`;
 }
 
+function xlLbo(c) { return typeof FF_LBO !== 'undefined' && FF_LBO.applicable(c).ok; }
 function xlsxCardHTML(c) {
   if (typeof FF_XLSX === 'undefined') return '';
   return `
       <div class="card xl-card">
-        <div class="xl-h"><b>Take the model with you</b><span>Excel · ${c.ri ? 6 : 5} sheets</span></div>
-        <p>${c.ri ? `The bank model in live formulas (book value, return on equity, the excess-return projection and a sensitivity table), plus the cash-flow DCF cross-check, ` : 'The same DCF in live formulas: '} bear, base and bull cases with a switch, the ten-year projection, sensitivity tables, a CAPM check on the discount rate and the peer comparison with quartiles. Change any blue cell and everything updates.</p>
+        <div class="xl-h"><b>Take the model with you</b><span>Excel · ${c.ri ? 6 : 5 + (xlLbo(c) ? 1 : 0)} sheets</span></div>
+        <p>${c.ri ? `The bank model in live formulas (book value, return on equity, the excess-return projection and a sensitivity table), plus the cash-flow DCF cross-check, ` : 'The same DCF in live formulas: '} bear, base and bull cases with a switch, the ten-year projection, sensitivity tables, a CAPM check on the discount rate${xlLbo(c) ? ', a leveraged-buyout model with a debt schedule and IRR,' : ''} and the peer comparison with quartiles. Change any blue cell and everything updates.</p>
         <button type="button" class="btn btn-violet" data-xlsx="${c.t}"><span>Download ${escapeHtml(c.t)} model (.xlsx)</span></button>
       </div>`;
 }
@@ -1349,6 +1359,21 @@ function viewMethodology() {
         </div>
         <p style="max-width:720px;font-size:13px;color:var(--text-dim);">The limit to keep in mind: if a whole sector is expensive, every company in it can look fairly valued next to its peers. When the two models disagree, that gap is usually the most interesting thing on the page.</p>
       </div>
+      <div style="margin-top:50px;" id="lbo">
+        <h2 style="font-size:22px;margin-bottom:14px;">The third check: a leveraged buyout</h2>
+        <p style="max-width:720px;font-size:14px;">Every non-financial company page has an LBO tab. It asks what a private-equity firm could pay for the whole company and still earn its usual target return of 20% a year, using the DCF's own base-case free cash flow. That price is the <strong style="color:var(--text)">LBO value</strong>. Because a buyout firm wants more than the cost of capital, it usually sits below the DCF value, and it works best as a floor: a share price well under it would invite a bid.</p>
+        <div class="card" style="margin:18px 0 10px;">
+          <ul class="bullets cat">
+            <li><strong style="color:var(--text)">Purchase</strong>: today's price plus a 30% takeover premium, plus the company's net debt (refinanced), plus 2% fees.</li>
+            <li><strong style="color:var(--text)">Debt</strong>: 60% of the cost, but never more than 8 times next year's free cash flow, at 9% interest. Interest is tax-deductible at 25%.</li>
+            <li><strong style="color:var(--text)">Five years</strong>: all free cash flow left after interest repays debt. No dividends are paid before the sale.</li>
+            <li><strong style="color:var(--text)">Exit</strong>: at the lower of what the market pays today (enterprise value over next year's free cash flow) and what the DCF says the business is worth at year five. A buyer gets no free lift from a richer valuation.</li>
+            <li><strong style="color:var(--text)">LBO value</strong>: the offer price at which the buyer's return is exactly 20% a year, found by bisection. Sliders on the tab change the premium, debt, interest rate, exit multiple and target.</li>
+            <li><strong style="color:var(--text)">Left out</strong>: banks and insurers, whose debt is their raw material, and companies with no free cash flow next year, which could not borrow against it.</li>
+          </ul>
+        </div>
+        <p style="max-width:720px;font-size:13px;color:var(--text-dim);">The Excel download rebuilds the same buyout in live formulas on its LBO sheet. Most companies here are far larger than any buyout ever done, so for them the LBO value is a lens on the price, not a prediction of a deal. It does not change any rating.</p>
+      </div>
       <div style="margin-top:50px;">
         <h2 style="font-size:22px;margin-bottom:14px;">How the model stays current</h2>
         <p style="max-width:720px;font-size:14px;margin-bottom:22px;">A valuation library that never revises its inputs goes stale. Some of that updating can be done mechanically, and some cannot. This is the line between them.</p>
@@ -1423,8 +1448,23 @@ const SCREEN = {
   fcfyMin: null,
   netCashOnly: false,
   hideLow: false,
+  belowLbo: false,
   sort: { col: 'upside', dir: -1 },
 };
+
+/* LBO value vs today's price, from lbo.js: positive means a buyout firm
+   could pay more than the market does and still earn its 20% target.
+   Memoised per company and price; null where a buyout is not meaningful. */
+const LBO_GAP = new Map();
+function lboGap(c) {
+  if (typeof FF_LBO === 'undefined') return null;
+  const key = c.t + '|' + c.price;
+  if (!LBO_GAP.has(key)) {
+    const r = FF_LBO.run(c);
+    LBO_GAP.set(key, r.ok && r.value != null && r.value < c.price * 19.9 ? r.vsPrice : null);
+  }
+  return LBO_GAP.get(key);
+}
 
 function screenerMatches(c) {
   if (SCREEN.sectors.size && !SCREEN.sectors.has(c.sec)) return false;
@@ -1435,6 +1475,7 @@ function screenerMatches(c) {
   if (SCREEN.fcfyMin !== null && c.fcf_yield * 100 < SCREEN.fcfyMin) return false;
   if (SCREEN.netCashOnly && c.netdebt >= 0) return false;
   if (SCREEN.hideLow && typeof trustOf === 'function' && trustOf(c).conf.level === 'Low') return false;
+  if (SCREEN.belowLbo && !(lboGap(c) > 0)) return false;
   return true;
 }
 
@@ -1442,7 +1483,7 @@ function screenerResults() {
   const rows = FF_DATA.companies.filter(screenerMatches);
   const k = SCREEN.sort.col, dir = SCREEN.sort.dir;
   rows.sort((a, b) => {
-    const av = a[k], bv = b[k];
+    const av = k === 'lbo_gap' ? lboGap(a) : a[k], bv = k === 'lbo_gap' ? lboGap(b) : b[k];
     if (typeof av === 'string') return av.localeCompare(bv) * dir;
     return ((av ?? -Infinity) > (bv ?? -Infinity) ? 1 : -1) * dir;
   });
@@ -1463,6 +1504,7 @@ function screenerTableHTML() {
   const cols = [
     ['t', 'Ticker', ''], ['n', 'Company', ''], ['sec', 'Sector', ''],
     ['price', 'Price', 'num'], ['fv', 'Fair Value', 'num'], ['upside', 'Upside', 'num'],
+    ...(typeof FF_LBO !== 'undefined' ? [['lbo_gap', 'LBO vs Price', 'num']] : []),
     ['mcap', 'Mkt Cap', 'num'], ['ev_sales', 'EV/Sales', 'num'],
     ['fcf_yield', 'FCF Yield', 'num'], ['rule40', 'Rule of 40', 'num'],
   ];
@@ -1477,6 +1519,7 @@ function screenerTableHTML() {
       <td class="num">${FMT.usd(c.price)}</td>
       <td class="num" style="color:var(--gold-soft)">${fvStr(c.fv)}</td>
       ${upCellHTML(c)}
+      ${typeof FF_LBO !== 'undefined' ? (g => `<td class="num ${g == null ? '' : upClass(g)}" title="${g == null ? 'A leveraged buyout is not a meaningful test for this company' : 'The most a private-equity buyer could pay for a 20% return, versus today\'s price'}">${g == null ? '—' : FMT.pct(g, 0)}</td>`)(lboGap(c)) : ''}
       <td class="num">${FMT.usdB(c.mcap)}</td>
       <td class="num">${FMT.x(c.ev_sales)}</td>
       <td class="num">${FMT.pctPlain(c.fcf_yield)}</td>
@@ -1525,6 +1568,7 @@ function viewScreener() {
         <div style="display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap;">
           <span class="filter-pill ${SCREEN.netCashOnly ? 'active' : ''}" data-screen-toggle="netCashOnly">Net cash only</span>
           <span class="filter-pill ${SCREEN.hideLow ? 'active' : ''}" data-screen-toggle="hideLow">Hide low confidence</span>
+          ${typeof FF_LBO !== 'undefined' ? `<span class="filter-pill ${SCREEN.belowLbo ? 'active' : ''}" data-screen-toggle="belowLbo" title="Companies a buyout firm could buy at today's price and still earn 20% a year">Priced below its LBO value</span>` : ''}
           <button class="btn btn-ghost" data-screen-reset style="padding:8px 16px;font-size:12.5px;">Reset all filters</button>
           <span id="screen-count" style="font-size:12.5px;color:var(--text-dim);margin-left:auto;font-family:var(--font-mono);"></span>
         </div>

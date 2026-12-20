@@ -637,6 +637,20 @@ check("xlsx_test.py: workbooks recompute the site's values in LibreOffice (or sk
 
 
 # ------------------------------------------------------------------------
+section("LBO check (docs/lbo.js)")
+check("lbo.js loads before views.js and xlsx.js (the LBO tab and the LBO sheet both use it)",
+      'src="lbo.js"' in _idx and _idx.index('src="lbo.js"') < _idx.index('src="views.js"') < _idx.index('src="xlsx.js"'))
+check("the single-file build includes lbo.js in the same place",
+      "lbo.js" in _msf.SCRIPTS and _msf.SCRIPTS.index("lbo.js") < _msf.SCRIPTS.index("views.js") < _msf.SCRIPTS.index("xlsx.js"))
+check("the LBO tab, screener column and workbook sheet are all guarded, so a missed upload of lbo.js cannot break a page",
+      "typeof FF_LBO !== 'undefined' ? FF_LBO.panelHTML(c)" in _views and "if (typeof FF_LBO === 'undefined') return null;" in _views
+      and "typeof FF_LBO_REF === 'undefined'" in _xl and "if (typeof FF_LBO !== 'undefined') FF_LBO.mount(APP);" in _app)
+_lr = subprocess.run([sys.executable, os.path.join(_repo, "lbo_test.py")], capture_output=True, text=True, timeout=900, cwd=_repo)
+check("lbo_test.py: the buyout model and its Excel sheet agree (Excel part skips without the tools)", _lr.returncode == 0,
+      (_lr.stdout.strip().splitlines() or [_lr.stderr[-300:]])[-1])
+
+
+# ------------------------------------------------------------------------
 section("Optional accounts, watchlist and saved cases")
 import re  # noqa: E402
 _acct = open(os.path.join(_repo, "docs/account.js")).read()
