@@ -418,7 +418,7 @@ const FF_XLSX = (() => {
       put(`B${r}`, p.t, { kind: 'text', bold: b });
       put(`C${r}`, p.rev, { fmt: money(p.rev), note: i === 0 ? 'Source: FreeFlow data file; trailing twelve months, refreshed weekly from company filings via Finnhub. Same source for every row.' : undefined });
       put(`D${r}`, p.cagr5, { fmt: PCT, note: i === 0 ? 'Five-year compound growth in the FreeFlow model\'s forecast (not history), so every company is measured on the same forward basis.' : undefined });
-      put(`E${r}`, p.m0, { fmt: PCT, note: i === 0 ? 'Free cash flow (operating cash flow less capital spending) over revenue, last twelve months.' : undefined });
+      put(`E${r}`, p.nf ? p.m1 : p.m0, { fmt: PCT, note: p.nf ? `Cash margin in a normal year. In the last twelve months it was ${(p.m0 * 100).toFixed(1)}%, which is unusual for this company.` : i === 0 ? 'Free cash flow over revenue, last twelve months, before interest and after pay in shares.' : undefined });
       put(`F${r}`, `=C${r}*E${r}`, { fmt: money(p.rev) });
       if (soft) put(`G${r}`, `=D${r}+E${r}`, { fmt: PCT });
     });
@@ -464,7 +464,7 @@ const FF_XLSX = (() => {
 
     // implied value from the peer multiples, at the 25th / median / 75th percentile
     const i0 = s0 + 7;
-    const useFcf = c.ttm_fcf > 0;
+    const useFcf = (c.nf || c.ttm_fcf) > 0;
     header(i0, `IMPLIED VALUE OF ${c.t} AT PEER MULTIPLES (trailing ${useFcf ? (eq ? 'price / FCF' : 'EV / FCF') : 'EV / sales, because free cash flow is not positive'})`, 'A', 'J');
     sub(i0 + 1, ['', '', '25th percentile', 'Median', '75th percentile']);
     const mc = useFcf ? 'I' : 'H', base = useFcf ? `F${first}` : `C${first}`;

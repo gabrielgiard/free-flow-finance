@@ -233,7 +233,7 @@ def main():
                 n = 1 + len(peers)
                 med_row = 7 + n - 1 + 2 + 2
                 got_med = cp.cell(row=med_row, column=5).value
-                check(f"{tag}: comps median FCF margin = Python median", near(got_med, statistics.median(p["m0"] for p in peers), 1e-9), (got_med,))
+                check(f"{tag}: comps median FCF margin = Python median", near(got_med, statistics.median(p["m1"] if p.get("nf") else p["m0"] for p in peers), 1e-9), (got_med,))
     check(f"no formula errors in any workbook ({len(jobs)} files)", errs_total == 0, errs_total)
     print(f"  largest gap to the engine: ${worst:.4f}")
 

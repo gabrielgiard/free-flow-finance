@@ -94,7 +94,7 @@ YAHOO_ONLY = tuple(s for s in MARKET if s.startswith("^") or "=" in s or "-" in 
 # exchange suffixes. Each entry is (Yahoo symbol, rough FX rate to USD):
 # Yahoo quotes each listing in its LOCAL currency, so Samsung comes back in
 # won at ~76,500, which fed in as dollars is a $451 trillion market cap.
-from foreign_listings import (FOREIGN_LISTINGS, fetch_rates, to_usd,   # noqa: E402
+from foreign_listings import (FOREIGN_LISTINGS, live_rates, to_usd,   # noqa: E402
                               us_symbol, yahoo_symbol)
 
 # Home-exchange listings (see foreign_listings.py): ticker -> (Yahoo symbol,
@@ -106,7 +106,7 @@ FOREIGN.update({"TCEHY": ("TCEHY", 1.0), "BYDDY": ("BYDDY", 1.0)})
 
 
 def use_live_rates(price_fn):
-    rates = fetch_rates(price_fn)
+    rates = live_rates(price_fn)
     for t, (ysym, _cur) in FOREIGN_LISTINGS.items():
         FOREIGN[t] = (ysym, to_usd(t, rates))
     shown = ", ".join(f"{k} {v:.4g}" for k, v in sorted(rates.items()) if k != "USD")
@@ -132,6 +132,11 @@ def _get(url, headers=None, timeout=25):
         return None, type(e).__name__
 
 
+def tidy(v):
+    """Cents are enough for a share price, not for an exchange rate."""
+    return round(v, 2) if v >= 10 else round(v, 4) if v >= 1 else round(v, 6)
+
+
 def _clean(dates, vals):
     """Pair up dates and closes, drop junk, de-duplicate dates (last wins),
     sort oldest-first, keep the last MAX_POINTS."""
@@ -147,7 +152,7 @@ def _clean(dates, vals):
             continue
         if not (v > 0 and v != float("inf")):
             continue
-        by_date[d[:10]] = round(v, 2)
+        by_date[d[:10]] = tidy(v)
     keys = sorted(by_date)[-MAX_POINTS:]
     return keys, [by_date[k] for k in keys]
 
@@ -446,7 +451,7 @@ def main():
             if res:
                 dates, vals = res
                 if fx != 1.0:
-                    vals = [round(v * fx, 2) for v in vals]
+                    vals = [tidy(v * fx) for v in vals]
                 hist[sym] = encode(dates, vals)
                 got.add(sym)
             else:

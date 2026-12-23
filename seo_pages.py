@@ -578,6 +578,14 @@ def generate(data):
         extra.append(f"{SITE_URL}/sector/sp-500/")
         written += 1
 
+    if data.get("_brief"):
+        try:
+            import brief
+            extra += brief.write_pages(data["_brief"], companies, cards)
+            written += 2
+        except Exception as e:
+            print(f"SEO: news pages skipped ({type(e).__name__}: {e})")
+
     # ---- 404 ----------------------------------------------------------
     # Without a 404.html, Cloudflare Pages treats the site as a single-page
     # app and answers every unknown address with the homepage and a 200, so a

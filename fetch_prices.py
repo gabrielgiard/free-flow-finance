@@ -54,7 +54,7 @@ OUT = os.path.join(HERE, "prices.json")
 
 # Foreign primaries Finnhub does not cover on the free tier. Yahoo does, using
 # exchange suffixes, with an approximate FX rate to convert to USD.
-from foreign_listings import (FOREIGN_LISTINGS, fetch_rates, to_usd,   # noqa: E402
+from foreign_listings import (FOREIGN_LISTINGS, live_rates, to_usd,   # noqa: E402
                               us_symbol, yahoo_symbol)
 
 # Home-exchange listings (see foreign_listings.py): ticker -> (Yahoo symbol,
@@ -66,7 +66,7 @@ FOREIGN.update({"TCEHY": ("TCEHY", 1.0), "BYDDY": ("BYDDY", 1.0)})
 
 
 def use_live_rates(price_fn):
-    rates = fetch_rates(price_fn)
+    rates = live_rates(price_fn)
     for t, (ysym, _cur) in FOREIGN_LISTINGS.items():
         FOREIGN[t] = (ysym, to_usd(t, rates))
     shown = ", ".join(f"{k} {v:.4g}" for k, v in sorted(rates.items()) if k != "USD")
@@ -323,6 +323,18 @@ def main():
                 sys.argv = args_
     except Exception as e:
         print(f"Earnings calendar skipped ({type(e).__name__}: {e})")
+    # Company announcements from the SEC, for the News page (about 3 minutes).
+    try:
+        import fetch_filings
+        path = fetch_filings.OUT
+        if not os.path.exists(path) or time.time() - os.path.getmtime(path) > 3600:
+            args_, sys.argv = sys.argv, sys.argv[:1]
+            try:
+                fetch_filings.main()
+            finally:
+                sys.argv = args_
+    except Exception as e:
+        print(f"Announcements skipped ({type(e).__name__}: {e})")
     top_up_fundamentals(fh_key)
     return 0
 

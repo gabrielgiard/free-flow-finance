@@ -280,36 +280,15 @@ function viewHome() {
     <button type="button" class="rb-key" data-screen-rating="${r}"><i style="background:${ratingColor(r)}"></i>${r}<b>${counts[r]}</b></button>`).join('');
 
   return `
+  ${heroFieldHTML()}
+  ${(m.price_lag ?? ((m.price_age_days ?? 0) > 3 ? 2 : 0)) >= 2 ? `
+  <div class="wrap"><div class="comp-note" style="border-left-color:var(--red);margin-bottom:22px">
+    <b>Prices are from the ${m.asof} close.</b> The daily update has missed
+    ${m.price_lag ?? 'several'} market sessions since then &mdash; every
+    valuation below uses those closing prices rather than the latest ones.
+  </div></div>` : ''}
   ${marketStripHTML()}
-
-  <section class="hero hero-split home-hero">
-    ${heroFlowSVG()}
-    <div class="wrap">
-      ${(m.price_lag ?? ((m.price_age_days ?? 0) > 3 ? 2 : 0)) >= 2 ? `
-      <div class="comp-note" style="border-left-color:var(--red);margin-bottom:22px">
-        <b>Prices are from the ${m.asof} close.</b> The daily update has missed
-        ${m.price_lag ?? 'several'} market sessions since then &mdash; every
-        valuation below uses those closing prices rather than the latest ones.
-      </div>` : ''}
-      <div class="hsplit">
-        <div class="hero-inner">
-          <div class="eyebrow">FreeFlow Finance · Independent Equity Research</div>
-          <h1>Two models. ${cov.n} companies. Every fair value built the same way.</h1>
-          <p class="lede">A discounted cash flow and a peer-multiples valuation for ${cov.n} of the world's largest and most-talked-about companies, each with its comparables, thesis and target price. One consistent method, so you can actually compare them.</p>
-          <div class="hero-cta">
-            <button class="btn btn-violet" data-route="screener">${ICN.arrow.replace('currentColor', '#fff')} Screen all ${cov.n}</button>
-            <a class="btn btn-ghost" href="#/start">Value one yourself</a>
-          </div>
-          <div class="hero-kpis">
-            <div><b>${cov.n}</b><span>companies</span></div>
-            <div><b>$${cov.mcap}T</b><span>market value covered</span></div>
-            <div data-kpi="median"><b class="${cov.medianUpside >= 0 ? 'upside-pos' : 'upside-neg'}" data-num="kpi-med" data-val="${cov.medianUpside}" data-fmt="pct">${FMT.pct(cov.medianUpside)}</b><span>median upside</span></div>
-          </div>
-        </div>
-        ${heroFindHTML()}
-      </div>
-    </div>
-  </section>
+  ${typeof homeNewsHTML === 'function' ? homeNewsHTML() : ''}
 
   ${typeof homeMapHTML === 'function' ? homeMapHTML() : ''}
 
@@ -1099,6 +1078,7 @@ function multiplesHTML(c) {
     </div>`;
 }
 
+const ffList = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
 function panelComps(c) {
   const s = sectorMeta(c.sec);
   const peers = c.peers.map(t => byT(t)).filter(Boolean);
@@ -1106,12 +1086,13 @@ function panelComps(c) {
   // Following standard comps practice: size, growth and margin first, then the
   // multiples, then the peers' quartiles so the subject can be placed among them.
   const sales = p => eq ? (p.rev > 0 ? p.mcap / p.rev : null) : (p.ev_sales > 0 ? p.ev_sales : null);
-  const cash = p => eq ? (p.ttm_fcf > 0 ? p.mcap / p.ttm_fcf : null) : (p.ev_fcf > 0 && p.ev_fcf < 999 ? p.ev_fcf : null);
+  const cash = p => { const f = FF_MX.cashOf(p), x = f > 0 ? (eq ? p.mcap : p.ev_now) / f : 0; return x > 0 && x < 999 ? x : null; };
+  const unusual = [c, ...peers].filter(p => p.nf);
   const cols = [
     { h: 'Market value', f: p => p.mcap, fmt: v => FMT.usdB(v), stat: false },
     { h: '5-yr growth', f: p => p.cagr5, fmt: v => FMT.pct(v), stat: true },
-    { h: 'Cash margin', f: p => p.m0, fmt: v => FMT.pctPlain(v), stat: true },
-    ...(soft ? [{ h: 'Rule of 40', f: p => p.cagr5 + p.m0, fmt: v => FMT.pctPlain(v), stat: true }] : []),
+    { h: 'Cash margin', f: p => p.nf ? p.m1 : p.m0, fmt: v => FMT.pctPlain(v), stat: true },
+    ...(soft ? [{ h: 'Rule of 40', f: p => p.cagr5 + (p.nf ? p.m1 : p.m0), fmt: v => FMT.pctPlain(v), stat: true }] : []),
     { h: eq ? 'P/Sales' : 'EV/Sales', f: sales, fmt: v => FMT.x(v), stat: true },
     { h: eq ? 'P/FCF' : 'EV/FCF', f: cash, fmt: v => FMT.x(v), stat: true },
     { h: 'FCF yield', f: p => p.fcf_yield, fmt: v => FMT.pctPlain(v), stat: true },
@@ -1161,7 +1142,7 @@ function panelComps(c) {
         </tbody>
       </table>
     </div>
-    <p class="cps-foot">Growth is the model's five-year forecast, so every company is measured on the same forward basis. Statistics cover the peers only, not ${c.t}. "n/m" marks a multiple that means nothing because the cash flow is negative.${typeof FF_XLSX !== 'undefined' ? ' The Excel model has this table with live formulas.' : ''}</p>
+    <p class="cps-foot">Growth is the model's five-year forecast, so every company is measured on the same forward basis. Statistics cover the peers only, not ${c.t}. "n/m" marks a multiple that means nothing because the cash flow is negative.${unusual.length ? ` ${ffList(unusual.map(p => p.t))} ${unusual.length === 1 ? 'is' : 'are'} read at a normal year's cash margin, because this year's is unusual.` : ''}${typeof FF_XLSX !== 'undefined' ? ' The Excel model has this table with live formulas.' : ''}</p>
   </div>`;
 }
 
@@ -1404,7 +1385,7 @@ function viewMethodology() {
         <div class="card" style="margin:18px 0 10px;">
           <ul class="bullets cat">
             <li><strong style="color:var(--text)">Peers</strong>: within the sector, the eight companies closest on size (market value on a log scale), five-year growth, cash margin and leverage. A sector label alone is too coarse, since a chip designer and a disk-drive maker share one. Each peer gets a closeness score from 0 to 100.</li>
-            <li><strong style="color:var(--text)">Three readings, blended</strong>: the peers' median multiple of trailing free cash flow (35%), their median multiple of next year's forecast free cash flow (35%, the single reading research finds most accurate), and a growth-adjusted multiple (30%) read off the line that best fits multiple against five-year growth across the whole sector, at the company's own growth rate. That last reading stops a fast grower being priced like slower peers, or the reverse; when the line explains too little in a sector, its weight goes to the other two.</li>
+            <li><strong style="color:var(--text)">Three readings, blended</strong>: the peers' median multiple of trailing free cash flow (35%), their median multiple of next year's forecast free cash flow (35%, the single reading research finds most accurate), and a growth-adjusted multiple (30%) read off the line that best fits multiple against five-year growth across the whole sector, at the company's own growth rate. That last reading stops a fast grower being priced like slower peers, or the reverse; when the line explains too little in a sector, its weight goes to the other two. A company whose cash flow is unusual this year, such as Meta while it builds data centres, is read at the margin its DCF returns to by year five.</li>
             <li><strong style="color:var(--text)">Which multiple</strong>: enterprise value to free cash flow. For banks, insurers, exchanges, asset managers and regulated utilities, where debt is part of the business, price to free cash flow instead.</li>
             <li><strong style="color:var(--text)">Value</strong>: each multiple times the company's own cash flow, blended by weight, less net debt, divided by shares. The peers' 25th and 75th percentile multiples give the low and high ends, and the valuation tab shows every step, a football field, and a grid of value by multiple and cash flow.</li>
             <li><strong style="color:var(--text)">No cash flow yet</strong>: the few companies without positive free cash flow are valued on sales instead, and their page says so, because a sales multiple borrowed from more profitable peers flatters them.</li>

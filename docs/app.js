@@ -58,6 +58,8 @@ function renderRoute(opts) {
   else if (route === 'factors' && typeof viewFactors === 'function') { html = viewFactors(); navKey = 'factors'; }
   else if (route === 'returns' && typeof viewReturns === 'function') { html = viewReturns(); navKey = 'returns'; }
   else if (route === 'data' && typeof viewData === 'function') { html = viewData(); navKey = 'data'; }
+  else if (route === 'news' && typeof viewNews === 'function') { html = viewNews(); navKey = 'news'; }
+  else if (route === 'class' && typeof viewClass === 'function') { html = viewClass(arg); navKey = 'class'; }
   else if (route === 'sp500' && typeof viewSp500 === 'function') { html = viewSp500(); navKey = 'sp500'; }
   else if (route === 'build' && typeof viewBuild === 'function') { html = viewBuild(); navKey = 'build'; }
   else if (route === 'start' && typeof viewStart === 'function') { html = viewStart(); navKey = 'start'; }
@@ -97,6 +99,9 @@ function renderRoute(opts) {
   if (typeof mountFactors === 'function') mountFactors(APP);
   if (typeof mountSp500 === 'function') mountSp500(APP);
   if (typeof mountBuild === 'function') mountBuild(APP);
+  if (typeof mountField === 'function') mountField(APP);
+  if (typeof mountNews === 'function') mountNews(APP);
+  if (typeof mountClass === 'function') mountClass(APP);
   if (typeof mountStart === 'function') mountStart(APP);
   if (typeof mountReturns === 'function') mountReturns(APP);
   if (typeof mountData === 'function') mountData(APP);
@@ -124,6 +129,7 @@ function markScrollRegions() {
 function routeNeeds(route, arg) {
   if ((route === 'company' || route === 'tearsheet') && arg) return [decodeURIComponent(arg)];
   if (route === 'terminal' || route === 'play' || route === 'compare') return 'all';
+  if (route === 'class' && arg === 'quiz' && typeof klQuiz === 'function') return klQuiz().t;
   // The portfolio simulation reads each holding's price history.
   if (route === 'portfolio' && typeof pfLoad === 'function') { pfLoad(); return PF.positions.map(p => p.t); }
   return null;
@@ -359,7 +365,7 @@ const searchResults = document.getElementById('search-results');
 
 /* sectors and pages people look for by name */
 const SEARCH_SECTORS = { semis: 'semiconductors chips ai hardware', software: 'software internet tech technology', health: 'healthcare pharma pharmaceuticals drugs biotech', financials: 'financials banks insurers insurance', consumer: 'consumer retail luxury food restaurants', realestate: 'real estate reits property landlords', utilities: 'utilities utility power electricity water', energy: 'energy oil gas materials mining chemicals', industrials: 'industrials defence defense aerospace', autos: 'autos cars carmakers mobility', global: 'global emerging markets', telecom: 'telecom media', frontier: 'frontier high-momentum momentum' };
-const SEARCH_PAGES = [['sp500', 'What is the S&P 500 worth?', 's&p 500 sp500 sp 500 index market'], ['build', 'DCF Builder', 'dcf builder build model calculator valuation'], ['screener', 'Stock screener', 'screener screen filter'], ['stress', 'Stress lab', 'stress lab scenario rates'], ['map', 'Market map', 'market map heatmap'], ['methodology', 'How the models work', 'methodology method how'], ['earnings', 'Earnings calendar', 'earnings calendar'], ['learn', 'Learn', 'learn guide glossary'], ['portfolio', 'Portfolio', 'portfolio watchlist'], ['terminal', 'Terminal', 'terminal']];
+const SEARCH_PAGES = [['news', 'News: the daily brief', 'news daily brief today headlines market'], ['class', 'For teachers', 'class teacher teachers school lesson lessons students quiz'], ['sp500', 'What is the S&P 500 worth?', 's&p 500 sp500 sp 500 index market'], ['build', 'DCF Builder', 'dcf builder build model calculator valuation'], ['screener', 'Stock screener', 'screener screen filter'], ['stress', 'Stress lab', 'stress lab scenario rates'], ['map', 'Market map', 'market map heatmap'], ['methodology', 'How the models work', 'methodology method how'], ['earnings', 'Earnings calendar', 'earnings calendar'], ['learn', 'Learn', 'learn guide glossary'], ['portfolio', 'Portfolio', 'portfolio watchlist'], ['terminal', 'Terminal', 'terminal']];
 function searchPlaces(q) {
   if (q.length < 3) return [];
   const hit = words => words.startsWith(q) || words.includes(' ' + q);
@@ -604,6 +610,8 @@ function updateCanonical(navKey, arg) {
     link.href = base + 'sector/' + arg + '/';
   } else if (navKey === 'sp500') {
     link.href = base + 'sector/sp-500/';
+  } else if (navKey === 'news') {
+    link.href = base + 'sector/news/';
   } else {
     link.href = base;
   }

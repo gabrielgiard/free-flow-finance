@@ -55,7 +55,7 @@ section("0. Every script the workflow runs can start")
 # swallowed the error. Importing each script here catches that class of bug.
 import importlib  # noqa: E402
 for mod in ("market_calendar", "fetch_prices", "fetch_history", "fetch_fundamentals",
-            "build", "check_freshness", "seo_pages", "engine", "og_cards", "multiples"):
+            "build", "check_freshness", "seo_pages", "engine", "og_cards", "multiples", "brief", "fetch_filings", "fetch_earnings"):
     try:
         importlib.import_module(mod)
         check(f"{mod}.py imports", True)

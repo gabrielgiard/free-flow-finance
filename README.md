@@ -158,6 +158,9 @@ are converted to US dollars, see `FOREIGN` in `fetch_history.py`.
 - All share prices (Finnhub)
 - Every rating and upside percentage, since those derive from price
 
+- The News page: what moved and what it did to our numbers (`brief.py`), and what
+  US-listed companies filed with the SEC (`fetch_filings.py`, free and official)
+
 **Every Monday, and on any manual run:**
 - Revenue, share count and net debt for the 300 companies checked longest ago
   (`fetch_fundamentals.py`). Other weekdays do another 120, so all of them come round
@@ -242,6 +245,26 @@ improvement in the businesses — the methodology page states this explicitly.
   daily. Fair values are supposed to be stable; only the price should move.
 
 ---
+
+## News, class mode and the opening picture
+
+**News** (`#/news`, `docs/news.js`) — a brief written from the site's own prices and
+values after every close: the biggest moves with a sourced reason where there is one,
+sectors, companies that crossed our value, new ratings, highs and lows, and what changed
+in your watchlist since your last visit. Below it, our sourced summaries
+(`companies/news.py`, `companies/news_latest.py`) and official SEC filings in plain words.
+Each day also becomes a plain page in `docs/sector/news/` and an entry in the RSS feed
+(`/feed.xml`), which an email service can turn into a newsletter.
+
+**For teachers** (`#/class`, `docs/class.js`) — a class quiz that lives in its link and QR
+code, result codes a teacher pastes into one page, and three printable 45-minute lessons.
+No accounts, and nothing about a student leaves their screen.
+
+**The opening picture** (`docs/field.js`) — every company as a dot, placed by how far its
+price is from our value.
+
+**Optional extras** — `docs/site-config.js` holds the address of an email sign-up page and
+a contact address. Empty lines show nothing.
 
 ## The three tools
 
@@ -507,6 +530,11 @@ shares ($ millions), `companies/sp500.py` the S&P 500 members.
 | `docs/app.js`         | Router, search, table sorting, tabs         |
 | `docs/sp500.js`       | "What is the S&P 500 worth?" (`#/sp500`)     |
 | `docs/build.js`       | The DCF Builder (`#/build`)                  |
+| `docs/news.js`, `brief.py`, `fetch_filings.py` | The News page, its daily brief and the SEC filings |
+| `docs/class.js`       | Class quiz, results and lesson plans         |
+| `docs/field.js`       | The home page's dot picture                  |
+| `docs/site-config.js` | Optional: email sign-up and contact address  |
+| `news_test.py`, `class_test.js`, `field_test.js` | Checks for the three above |
 | `growth_test.py`, `sp500_test.js` | Checks for the checked figures, the daily run and the S&P 500 page |
 | `docs/account.js`     | Optional sign-in, sync, watchlist, saved cases, privacy page |
 | `docs/auth-config.js` | Your Firebase settings (null = no sign-in)  |

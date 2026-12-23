@@ -16,7 +16,9 @@ fallback is used and the run says so. Update FALLBACK_USD now and then; it is
 only a safety net.
 """
 
+import re
 import time
+import urllib.request
 
 # Companies the site lists under another ticker than their exchange does,
 # because the short one was already taken by a foreign company in the library,
@@ -110,13 +112,36 @@ FOREIGN_LISTINGS = {
     "RNO": ("RNO.PA", "EUR"), "P911": ("P911.DE", "EUR"), "ML": ("ML.PA", "EUR"),
 }
 
-# US dollars per one unit of each currency (approximate, December 2026)
+# US dollars per one unit of each currency: European Central Bank reference
+# rates of 21 December 2026 (Taiwan and Saudi Arabia are not on its list).
 FALLBACK_USD = {
-    "USD": 1.0, "EUR": 1.16, "GBP": 1.33, "CHF": 1.25, "JPY": 0.0066, "HKD": 0.1285,
-    "CNY": 0.140, "KRW": 0.00070, "TWD": 0.031, "INR": 0.0113, "SGD": 0.77,
-    "AUD": 0.65, "CAD": 0.72, "SEK": 0.105, "DKK": 0.155, "SAR": 0.2667,
-    "NOK": 0.093,
+    "USD": 1.0, "EUR": 1.0707, "GBP": 1.2786, "CHF": 1.1542, "JPY": 0.006187, "HKD": 0.12771,
+    "CNY": 0.14916, "KRW": 0.00075, "TWD": 0.031, "INR": 0.010825, "SGD": 0.76841,
+    "AUD": 0.64824, "CAD": 0.69386, "SEK": 0.095203, "DKK": 0.143224, "SAR": 0.2667,
+    "NOK": 0.100502,
 }
+ECB = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+
+
+def parse_ecb(text):
+    """The European Central Bank's daily list (units per euro) -> US dollars
+    per unit. Free to use, one small file, no key."""
+    per_euro = {m[0]: float(m[1]) for m in
+                re.findall(r"""currency=['"]([A-Z]{3})['"]\s+rate=['"]([0-9.]+)['"]""", text or "")}
+    usd = per_euro.get("USD")
+    if not usd:
+        return {}
+    out = {c: usd / v for c, v in per_euro.items() if v > 0}
+    out["EUR"] = usd
+    return out
+
+
+def ecb_rates():
+    try:
+        with urllib.request.urlopen(ECB, timeout=20) as r:
+            return parse_ecb(r.read().decode("utf-8", "replace"))
+    except Exception:
+        return {}
 
 
 def currencies():
@@ -124,28 +149,47 @@ def currencies():
                    if cur != "USD"})
 
 
-def fetch_rates(price_fn, pause=0.3, log=print):
+def fetch_rates(price_fn, pause=0.3, log=print, ecb=None):
     """Dollars per unit for every currency in use. price_fn(symbol) returns
-    (price, error) for a Yahoo symbol, like fetch_prices.from_yahoo."""
+    (price, error) for a Yahoo symbol, like fetch_prices.from_yahoo.
+
+    The central bank's rate checks Yahoo's and stands in when Yahoo is silent.
+    A rupee is worth about $0.0108: read to two decimals that becomes $0.01,
+    which once made every Indian chart 8% too low. So a small currency is asked
+    for the other way round (92.38 rupees to the dollar), and an answer more
+    than 3% away from the central bank's is not used."""
     rates = {"USD": 1.0}
+    ecb = ecb_rates() if ecb is None else ecb
     for cur in currencies():
-        fb = FALLBACK_USD[cur]
+        fb = ecb.get(cur) or FALLBACK_USD[cur]
+        pair = [(f"{cur}USD=X", False), (f"USD{cur}=X", True)]
+        if fb < 0.5:
+            pair.reverse()
         got = None
-        px, _ = price_fn(f"{cur}USD=X")
-        if px and px > 0:
-            got = float(px)
-        else:
-            px, _ = price_fn(f"USD{cur}=X")
+        for symbol, inverse in pair:
+            px, _ = price_fn(symbol)
             if px and px > 0:
-                got = 1.0 / float(px)
-        if got and 0.7 <= got / fb <= 1.3:
+                got = 1.0 / float(px) if inverse else float(px)
+                break
+        room = 0.03 if cur in ecb else 0.3
+        if got and abs(got / fb - 1) <= room:
             rates[cur] = got
         else:
             rates[cur] = fb
             log(f"  exchange rate {cur}: {'no answer' if not got else f'{got:.6g} looks wrong'}, "
-                f"using the fallback {fb}")
+                f"using {'the European Central Bank rate' if cur in ecb else 'the fallback'} {fb:.6g}")
         time.sleep(pause)
     return rates
+
+
+_LIVE = {"at": 0.0, "rates": None}
+
+
+def live_rates(price_fn):
+    """fetch_rates once per run, so prices and charts use the same rates."""
+    if not _LIVE["rates"] or time.time() - _LIVE["at"] > 7200:
+        _LIVE.update(rates=fetch_rates(price_fn), at=time.time())
+    return _LIVE["rates"]
 
 
 def to_usd(ticker, rates=None):

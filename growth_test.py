@@ -54,6 +54,8 @@ off = [t for t, c in C.items() if c.get("br") and not c.get("ri")
 ok("on every page the steps add up to the margin the model uses", not off, off[:5])
 ok("every company that is not valued on book has the steps", all(c.get("br") or c.get("ri") for c in C.values()))
 
+big = {t: C[t]["mx"] for t in ("META", "GOOGL", "AMZN", "MSFT", "WMT") if C[t].get("mx")}
+ok("peer multiples: a company building data centres is read at a normal year's cash flow", all(C[t].get("nf") for t in big) and all(-.7 < m["upside"] < 1 for m in big.values()), {t: m["upside"] for t, m in big.items()})
 print("Figures checked by hand")
 names = {c["t"] for c in build.load_companies()}
 ok("every checked ticker exists", not ((set(CHECKED) | set(NORMAL) | set(KEEP) | set(KEEP_MARGIN) | set(GROWTH)) - names),
@@ -145,6 +147,10 @@ fh.from_yahoo, fp.from_yahoo, fp.from_finnhub, fh.from_twelve, ff.fundamentals_f
 fp.from_twelve = lambda s, k: (None, "limit")
 import fetch_earnings                            # noqa: E402
 fetch_earnings.main = lambda: nap(20)
+import fetch_filings                             # noqa: E402
+fetch_filings.main = lambda: nap(690 * (fetch_filings.PAUSE + .2))     # about 690 US-listed companies
+import foreign_listings                          # noqa: E402
+foreign_listings.ecb_rates = lambda: {}
 os.environ["FINNHUB_API_KEY"] = os.environ["TWELVEDATA_API_KEY"] = "x"
 sys.argv = ["fetch_prices.py"]
 for f in (".charts-done.json", "earnings.json"):
@@ -194,7 +200,7 @@ os.remove(".charts-done.json")
 monday = fp.time.gmtime().tm_wday == 0
 quiet(fp.main)
 ok("on other weekdays a slice of fundamentals is refreshed too", clock["fund"] == (0 if monday else ff.DAILY), clock["fund"])
-ok("an ordinary day is shorter", clock["s"] / 60 < 32, clock["s"] / 60)
+ok("an ordinary day is shorter", clock["s"] / 60 < 34, clock["s"] / 60)
 
 # Yahoo down altogether
 clock.update(s=0.0, yahoo=0, finnhub=0, twelve=0, fund=0)

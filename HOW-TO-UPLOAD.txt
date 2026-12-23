@@ -1,27 +1,27 @@
-FreeFlow update: 831 companies and the whole S&P 500 (23 December 2026)
+FreeFlow update: 831 companies, news, class mode and a new home page
+(23 December 2026)
 
-This replaces everything from last night. If you never uploaded last night's
-files, ignore them: this package already has the good parts. It also includes
-the LBO model, so the open LBO pull request on GitHub can be closed.
+This is the only package you need. It contains everything from the two earlier
+ones, so ignore those. It also includes the LBO model, so the open LBO pull
+request on GitHub can be closed.
 
 What's new
+  - New home page: every company is a dot, placed by how far its price is from
+    our value. Hover to see its name, click to open it, or light up one sector.
+  - News page: a brief the site writes itself after every close. The biggest
+    moves and why, sectors, new ratings, what changed in your watchlist, and
+    what companies told the US regulator. It has an RSS feed and a page a day
+    that Google can find.
+  - For teachers: a class quiz with a QR code, a page to collect the results,
+    and three printable 45-minute lessons.
   - 231 new companies, 831 in total, including every company in the S&P 500.
-    New Real Estate section, and Utilities & Power now has its own section.
-  - New page "What is the S&P 500 worth?": it values all 500 companies, adds
-    them up and compares the result with the index. Three sliders value all 500
-    again as you move them.
-  - New page "DCF Builder": value any company, or start from one of the 831.
-    The model is saved in the link, so people can share it.
-  - The LBO model: a tab on every company page, a sheet in the Excel download,
-    a screener filter.
-  - Numbers reviewed: revenue, shares, net debt and free cash flow were compared
-    with company filings. Several were wrong on the live site.
-  - The valuation now adds back interest and takes off pay in shares. Each
-    company page shows these steps. About 220 ratings change because of this;
-    the Track Record page says so.
-  - The search box also finds sections ("banks", "reits") and pages.
-  - The daily update downloads each price once instead of twice, so it still
-    fits GitHub's time limit with 831 companies.
+    New Real Estate section, and Utilities & Power has its own section.
+  - "What is the S&P 500 worth?", the DCF Builder and the LBO model.
+  - Numbers reviewed. Several share counts were wrong on the live site, and the
+    charts of Indian, Swedish and Danish companies were up to 8% off because
+    exchange rates were rounded too much.
+  - The valuation adds back interest and takes off pay in shares. About 220
+    ratings change because of this; the Track Record page says so.
 
 How to upload (5 minutes, then about 35 minutes of waiting)
   1. Unzip this file. You get a folder called "freeflow-update".
@@ -30,14 +30,14 @@ How to upload (5 minutes, then about 35 minutes of waiting)
   4. Open the "freeflow-update" folder on your computer, select EVERYTHING inside
      it (not the folder itself) and drag it onto the GitHub page. Wait until
      every file is listed.
-  5. Scroll down, write "831 companies" in the box, click "Commit changes".
+  5. Scroll down, write "December update" in the box, click "Commit changes".
   6. Click the "Actions" tab, click "Update prices and rebuild site" on the left,
      then "Run workflow" on the right, then the green "Run workflow".
      This run downloads everything for the new companies, so give it about
      35 minutes. Until it finishes, the site keeps showing the old 600.
   7. When there is a green tick, wait two minutes and open the site. Check that:
-       - the home page says 831 companies
-       - "What is the S&P 500 worth?" opens
+       - the home page says 831 companies and shows the dots
+       - "News" opens and shows yesterday's or today's market
        - searching "Welltower" opens a page with a price chart
      If you still see the old version, reload with Ctrl+Shift+R (Cmd+Shift+R on
      a Mac).
@@ -47,5 +47,13 @@ If something looks wrong
   free-flow-finance project on dash.cloudflare.com, click "Deployments", click
   the three dots next to an older one, then "Rollback to this deployment".
   Then tell me what you saw.
+
+Later, when you want them (each takes 5 to 15 minutes)
+  - Count real visitors: dash.cloudflare.com, "Web Analytics", add the site.
+  - Sign-in: follow SETUP-login.txt. The code is already in the site.
+  - Email sign-up: open an account with a newsletter service that can send your
+    RSS feed (https://free-flow-finance.pages.dev/feed.xml), then paste its
+    sign-up page address into docs/site-config.js. A "Get it by email" button
+    appears on the News page.
 
 You don't need to upload HOW-TO-UPLOAD.txt (it does no harm if you do).

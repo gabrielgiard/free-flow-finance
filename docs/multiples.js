@@ -28,13 +28,16 @@ const FF_MX = (() => {
     const pos = (v.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
     return v[lo] + (v[hi] - v[lo]) * (pos - lo);
   }
+  // cash flow in a normal year for a company whose margin is unusual today (multiples.py, cash)
+  const cashOf = p => p.nf ? p.nf : p.ttm_fcf;
   const fwd = (p, kind) => {
+    if (kind === 'fcf' && p.nf) return p.nf * (1 + (p.growth || [0])[0]);
     const m = p.model && p.model[0];
     if (m) return kind === 'fcf' ? m.fcf : m.rev;
     const g = (p.growth || [0])[0];
     return (kind === 'fcf' ? p.ttm_fcf : p.rev) * (1 + g);
   };
-  const metric = (p, kind, when) => when === 'ttm' ? (kind === 'fcf' ? p.ttm_fcf : p.rev) : fwd(p, kind);
+  const metric = (p, kind, when) => when === 'ttm' ? (kind === 'fcf' ? cashOf(p) : p.rev) : fwd(p, kind);
   function multiple(p, kind, when, equity) {
     const base = equity ? p.mcap : p.ev_now;
     const d = metric(p, kind, when);
@@ -52,7 +55,7 @@ const FF_MX = (() => {
      opts.mult:  an effective multiple to use instead of the peers' blend */
   function value(c, opts = {}) {
     const equity = eq(c);
-    const kind = c.ttm_fcf > 0 ? 'fcf' : 'sales';
+    const kind = cashOf(c) > 0 ? 'fcf' : 'sales';
     const peers = (opts.peers || c.peers).map(byT).filter(Boolean);
     const sector = FF_DATA.companies.filter(p => p.sec === c.sec && p.t !== c.t && eq(p) === equity);
     const methods = [];
@@ -70,8 +73,8 @@ const FF_MX = (() => {
         med: r2(quant(vals, .5)), q25: r2(quant(vals, .25)), q75: r2(quant(vals, .75)) });
     }
     const reg = c.mx && c.mx.reg;
-    if (reg && reg.usable && c.ttm_fcf > 0)
-      methods.push({ id: 'reg', w: W.reg, own: rOwn(c.ttm_fcf), from: 'sector', n: reg.n, med: reg.pred, q25: reg.lo, q75: reg.hi });
+    if (reg && reg.usable && cashOf(c) > 0)
+      methods.push({ id: 'reg', w: W.reg, own: rOwn(cashOf(c)), from: 'sector', n: reg.n, med: reg.pred, q25: reg.lo, q75: reg.hi });
     if (!methods.length) return null;
     const tw = methods.reduce((a, m) => a + m.w, 0);
     methods.forEach(m => { m.w = Math.round(m.w / tw * 1e4) / 1e4; });
@@ -88,7 +91,7 @@ const FF_MX = (() => {
              upside: fv > 0 && c.price ? fv / c.price - 1 : 0,
              bear: toShare(blend('q25') * cash), bull: toShare(blend('q75') * cash) };
   }
-  return { value, multiple, metric, quant, eq };
+  return { value, multiple, metric, quant, eq, cashOf };
 })();
 
 /* ---------------------------------------------------------- shared bits -- */
@@ -132,7 +135,7 @@ function panelPeerSet(c) {
       <div class="card mx-side">
         <div class="mx-k">${c.t} today</div>
         <div class="mx-big">${m.cur ? FMT.x(m.cur) : '—'}</div>
-        <div class="mx-s">${mxName(c)}, trailing, at ${FMT.usd(c.price)}</div>
+        <div class="mx-s">${mxName(c)}, ${c.nf && m.kind === 'fcf' ? 'on cash flow in a normal year' : 'trailing'}, at ${FMT.usd(c.price)}</div>
         ${prem != null ? `<div class="mx-prem ${prem > 0 ? 'hi' : 'lo'}">${Math.abs(prem * 100).toFixed(0)}% ${prem > 0 ? 'above' : 'below'} the peers' median of ${FMT.x(t0.med)}</div>` : ''}
       </div>
       <div class="card mx-side">
