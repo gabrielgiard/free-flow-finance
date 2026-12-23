@@ -1383,7 +1383,7 @@ EXPANSION7 = [
       "Oil price, OPEC+ quotas, dividend, gas expansion.",
       (4, 1, 5, 5)),
 
-    C("NGG", "National Grid plc", "energy", "London, United Kingdom", 1990,
+    C("NGG", "National Grid plc", "utilities", "London, United Kingdom", 1990,
       "Zoë Yujnovich", "NYSE (ADR)", 70.00, 0.98, 60.0, 24.0,
       [0.04, 0.05, 0.05, 0.05, 0.04], 0.14, 0.18, 0.070, 0.022,
       "Created in 1990 when the UK electricity industry was privatised. Zoë Yujnovich has been CEO since 2025. National Grid owns the high-voltage transmission network in England and Wales and electricity and gas networks in New York and Massachusetts. It plans to invest about £60 billion over five years to connect renewables and data centres. One US-listed share represents five London shares.",
@@ -1398,7 +1398,7 @@ EXPANSION7 = [
       "Regulatory decisions, capex plan, rates, dividend.",
       (4, 3, 2, 5)),
 
-    C("IBE", "Iberdrola, S.A.", "energy", "Bilbao, Spain", 1992,
+    C("IBE", "Iberdrola, S.A.", "utilities", "Bilbao, Spain", 1992,
       "Ignacio Sánchez Galán", "Bolsa de Madrid", 20.90, 6.6, 60.0, 52.0,
       [0.03, 0.04, 0.04, 0.04, 0.035], 0.14, 0.16, 0.070, 0.022,
       "Formed in 1992 by merging two Spanish utilities, Iberduero (founded 1901) and Hidroeléctrica Española. Ignacio Sánchez Galán has led it since 2001 and turned it into one of the world's largest utilities and wind power producers. Iberdrola owns power networks and renewables in Spain, the UK (ScottishPower), the US (Avangrid) and Brazil, and is shifting most investment toward networks. Priced in euros from Madrid, converted to dollars.",
@@ -1413,7 +1413,7 @@ EXPANSION7 = [
       "Regulatory returns, investment plan, rates, dividend.",
       (4, 3, 3, 4)),
 
-    C("ENEL", "Enel S.p.A.", "energy", "Rome, Italy", 1962,
+    C("ENEL", "Enel S.p.A.", "utilities", "Rome, Italy", 1962,
       "Flavio Cattaneo", "Borsa Italiana", 9.86, 10.17, 66.0, 90.5,
       [0.01, 0.02, 0.03, 0.03, 0.025], 0.08, 0.095, 0.072, 0.018,
       "Created in 1962 when Italy nationalised its power industry, and still about 24% owned by the Italian state. Flavio Cattaneo has been CEO since 2023. Enel is Europe's largest utility by customers, with power networks, renewables and retail electricity in Italy, Spain (Endesa) and Latin America.",

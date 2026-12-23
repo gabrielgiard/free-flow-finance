@@ -17,7 +17,9 @@
 
 const FF_MX = (() => {
   const BANDS = { fcf: [0, 150], sales: [0, 60] };
-  const EQUITY = new Set(['financials']);
+  // Price / cash flow for financials and for every company valued on book
+  // value; enterprise value / cash flow for the rest (multiples.py, by_equity).
+  const eq = c => c.sec === 'financials' || !!c.ri;
   const W = { ttm: 0.35, fwd: 0.35, reg: 0.30 };
 
   function quant(vals, q) {
@@ -49,10 +51,10 @@ const FF_MX = (() => {
      opts.cash:  change applied to the company's cash flow, e.g. 0.1 = +10%
      opts.mult:  an effective multiple to use instead of the peers' blend */
   function value(c, opts = {}) {
-    const equity = EQUITY.has(c.sec);
+    const equity = eq(c);
     const kind = c.ttm_fcf > 0 ? 'fcf' : 'sales';
     const peers = (opts.peers || c.peers).map(byT).filter(Boolean);
-    const sector = FF_DATA.companies.filter(p => p.sec === c.sec && p.t !== c.t);
+    const sector = FF_DATA.companies.filter(p => p.sec === c.sec && p.t !== c.t && eq(p) === equity);
     const methods = [];
     for (const when of ['ttm', 'fwd']) {
       const own = metric(c, kind, when);
@@ -86,11 +88,11 @@ const FF_MX = (() => {
              upside: fv > 0 && c.price ? fv / c.price - 1 : 0,
              bear: toShare(blend('q25') * cash), bull: toShare(blend('q75') * cash) };
   }
-  return { value, multiple, metric, quant, EQUITY };
+  return { value, multiple, metric, quant, eq };
 })();
 
 /* ---------------------------------------------------------- shared bits -- */
-const mxPre = c => FF_MX.EQUITY.has(c.sec) ? 'P' : 'EV';
+const mxPre = c => FF_MX.eq(c) ? 'P' : 'EV';
 const mxUnit = c => (c.mx && c.mx.kind === 'sales') ? 'Sales' : 'FCF';
 const mxName = c => `${mxPre(c)}/${mxUnit(c)}`;
 const mxH4 = t => `<h4 class="mx-h">${t}</h4>`;
@@ -99,7 +101,7 @@ const mxH4 = t => `<h4 class="mx-h">${t}</h4>`;
 function panelPeerSet(c) {
   const m = c.mx;
   if (!m) return `<div class="empty-state">There isn't a usable peer valuation for ${shortName(c)}.</div>`;
-  const kind = m.kind, eq = FF_MX.EQUITY.has(c.sec);
+  const kind = m.kind, eq = FF_MX.eq(c);
   const rowsFor = list => list.map(p => {
     const me = p.t === c.t;
     const ttm = FF_MX.multiple(p, kind, 'ttm', eq), fwd = FF_MX.multiple(p, kind, 'fwd', eq);
@@ -190,8 +192,8 @@ function mxFootballHTML(c) {
 function mxRegressionSVG(c) {
   const g = c.mx.reg;
   if (!g) return '';
-  const eq = FF_MX.EQUITY.has(c.sec);
-  const pts = FF_DATA.companies.filter(p => p.sec === c.sec)
+  const eq = FF_MX.eq(c);
+  const pts = FF_DATA.companies.filter(p => p.sec === c.sec && FF_MX.eq(p) === eq)
     .map(p => ({ t: p.t, g: p.cagr5, y: FF_MX.multiple(p, 'fcf', 'ttm', eq), me: p.t === c.t, peer: c.peers.includes(p.t) }))
     .filter(p => p.y != null);
   if (pts.length < 4) return '';
@@ -299,7 +301,7 @@ function panelMxCase(c) {
   const m = c.mx;
   if (!m) return `<div class="empty-state">There isn't a usable peer valuation for ${shortName(c)}.</div>`;
   const peers = c.peers.map(byT).filter(Boolean);
-  const eq = FF_MX.EQUITY.has(c.sec);
+  const eq = FF_MX.eq(c);
   const chips = peers.map(p => {
     const x = FF_MX.multiple(p, m.kind, 'fwd', eq);
     return `<label class="mxc-peer"><input type="checkbox" data-mxc-peer="${p.t}" checked>

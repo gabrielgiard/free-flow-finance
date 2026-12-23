@@ -19,8 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HERE, "docs")
 OUT = os.path.join(HERE, "FreeFlow-Finance.html")
 
-SCRIPTS = ["data.js", "detail.js", "company/_data/all.js", "company/_data/markets.js", "track-record.js", "charts.js", "case.js", "multiples.js",
-           "interact.js", "montecarlo.js", "views.js", "map.js", "play.js", "compare.js", "glossary.js", "xlsx.js", "trust.js", "auth-config.js", "account.js", "earnings.js", "terminal.js", "stress.js", "factors.js", "start.js", "returns.js", "data-page.js", "app.js"]
+SCRIPTS = ["data.js", "detail.js", "company/_data/all.js", "company/_data/markets.js", "track-record.js", "charts.js", "case.js", "multiples.js", "lbo.js",
+           "interact.js", "montecarlo.js", "views.js", "map.js", "play.js", "compare.js", "glossary.js", "xlsx.js", "trust.js", "auth-config.js", "account.js", "earnings.js", "terminal.js", "stress.js", "sp500.js", "build.js", "factors.js", "start.js", "returns.js", "data-page.js", "app.js"]
 
 # Optional data files and what to put in their place when missing. Without
 # the track-record fallback, the inlined page left FF_TRACK_RECORD undefined

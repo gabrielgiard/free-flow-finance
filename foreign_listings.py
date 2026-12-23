@@ -18,6 +18,24 @@ only a safety net.
 
 import time
 
+# Companies the site lists under another ticker than their exchange does,
+# because the short one was already taken by a foreign company in the library,
+# and share classes that each data source spells its own way.
+# site ticker -> symbol on the US exchange
+US_SYMBOL = {"DTE.US": "DTE", "EQT.US": "EQT", "RKT.US": "RKT"}
+
+
+def yahoo_symbol(t):
+    """The ticker as Yahoo writes it: DTE.US is DTE, BRK.B is BRK-B."""
+    t = US_SYMBOL.get(t, t)
+    return t.replace(".", "-") if t in ("BRK.B", "BF.B") else t
+
+
+def us_symbol(t):
+    """The ticker as Finnhub and Twelve Data write it."""
+    return US_SYMBOL.get(t, t)
+
+
 FOREIGN_LISTINGS = {
     # already in the library before November 2026
     "MC": ("MC.PA", "EUR"), "OR": ("OR.PA", "EUR"), "NESN": ("NESN.SW", "CHF"),

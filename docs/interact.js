@@ -56,8 +56,8 @@ function modelGaugeHTML(c) {
   // Two values this close would print their labels over each other: stack them.
   const near = both && Math.abs(P(d) - P(m)) < 6;
   const gap = both ? m / d - 1 : null;
-  const iname = c.ri ? (c.ri.kind === 'insurer' ? 'Insurer' : 'Bank') : 'DCF', ithe = c.ri ? 'the bank model' : 'the DCF';
-  const cap = gap == null ? (d > 0 ? 'Peer multiples give no usable value here.' : `${c.ri ? 'The bank model' : 'The DCF'} gives no usable value here.`)
+  const iname = c.ri ? riName(c) : 'DCF', ithe = c.ri ? `the ${riKind(c)} model` : 'the DCF';
+  const cap = gap == null ? (d > 0 ? 'Peer multiples give no usable value here.' : `${c.ri ? `The ${riKind(c)} model` : 'The DCF'} gives no usable value here.`)
     : Math.abs(gap) < 0.1 ? 'The two models broadly agree.'
     : `Peer multiples come out ${Math.abs(gap * 100).toFixed(0)}% ${gap > 0 ? 'above' : 'below'} ${ithe}.`;
   return `

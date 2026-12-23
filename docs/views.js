@@ -22,6 +22,10 @@ function modelName(m = MODEL.cur) { return m === 'mx' ? 'Multiples' : 'DCF'; }
 /* The intrinsic model behind a company's headline value: a cash-flow DCF,
    or for banks and insurers the excess-return model. */
 function intrinsicName(c) { return c.ri ? 'Excess return' : 'DCF'; }
+/* Banks, insurers and regulated utilities share one model (book value plus
+   excess returns); only the words differ. */
+function riKind(c) { return c.ri ? (c.ri.kind === 'insurer' ? 'insurer' : c.ri.kind === 'utility' ? 'utility' : 'bank') : null; }
+function riName(c) { return { insurer: 'Insurer', utility: 'Utility', bank: 'Bank' }[riKind(c)] || 'Bank'; }
 function dcfOf(c) { return c._dcf || c; }
 function applyModel(mode) {
   const want = mode === 'mx' && FF_DATA.companies.some(c => c.mx) ? 'mx' : 'dcf';
@@ -192,20 +196,27 @@ function mountMarkets(root) {
   });
 }
 
-const IDEA_TABS = [['up', 'Most upside'], ['down', 'Most downside'], ['big', 'Largest companies']];
+const IDEA_TABS = [['up', 'Most upside'], ['down', 'Most downside'], ['big', 'Largest companies'],
+  ...(typeof FF_LBO !== 'undefined' ? [['lbo', 'Buyout targets']] : [])];
 function ideaRows(kind) {
+  if (kind === 'lbo' && typeof FF_LBO === 'undefined') kind = 'up';
   // Fair values we have little confidence in stay on their own pages, and out
   // of the lists that say "look at this one first".
   const sure = c => typeof trustOf !== 'function' || trustOf(c).conf.level !== 'Low';
-  const all = FF_DATA.companies.filter(c => kind === 'big' || (c.fv > 0 && sure(c)));
+  const all = FF_DATA.companies.filter(c => kind === 'big' || (kind === 'lbo' ? lboGap(c) > 0 : (c.fv > 0 && sure(c))));
   const list = kind === 'up' ? [...all].sort((a, b) => b.upside - a.upside)
     : kind === 'down' ? [...all].sort((a, b) => a.upside - b.upside)
+    : kind === 'lbo' ? [...all].sort((a, b) => lboGap(b) - lboGap(a))
     : [...all].sort((a, b) => b.mcap - a.mcap);
+  // Buyout targets: a private-equity firm could pay more than today's price and still earn 20% a year.
+  const sub = c => kind === 'lbo'
+    ? `<span title="The most a buyout firm could pay for a 20% return, versus today's price">LBO value ${FMT.pct(lboGap(c), 0)} vs price</span>`
+    : fmtSector(c.sec);
   return list.slice(0, 8).map((c, i) => `
     <tr data-route="company" data-ticker="${c.t}">
       <td class="idx hide-sm">${i + 1}</td>
       <td class="tk">${c.t}</td>
-      <td title="${escapeHtml(c.n)}">${escapeHtml(shortName(c))}<div class="row-name">${fmtSector(c.sec)}</div></td>
+      <td title="${escapeHtml(c.n)}">${escapeHtml(shortName(c))}<div class="row-name">${sub(c)}</div></td>
       <td class="num hide-sm">${FMT.usd(c.price)}</td>
       <td class="num hide-sm" style="color:var(--gold-soft)">${fvStr(c.fv)}</td>
       ${upCellHTML(c)}
@@ -301,6 +312,8 @@ function viewHome() {
   </section>
 
   ${typeof homeMapHTML === 'function' ? homeMapHTML() : ''}
+
+  ${typeof homeSp500HTML === 'function' ? homeSp500HTML() : ''}
 
   ${typeof homeStartHTML === 'function' ? homeStartHTML() : ''}
 
@@ -581,6 +594,7 @@ const TABS = [
   ['financials', 'Financial Analysis'],
   ['dcf', 'DCF & Valuation'],
   ['comps', 'Comparables'],
+  ['lbo', 'LBO'],
   ['thesis', 'Thesis & Ratings'],
   ['case', 'Your Case'],
 ];
@@ -595,7 +609,7 @@ function viewCompany(ticker) {
 
   const mx = MODEL.cur === 'mx' && c.mx;
   const MX_LABEL = { model: 'Peer Set', dcf: 'Multiples & Valuation' };
-  if (!mx && c.erm) MX_LABEL.dcf = c.ri && c.ri.kind === 'insurer' ? 'Insurer Valuation' : 'Bank Valuation';
+  if (!mx && c.erm) MX_LABEL.dcf = riName(c) + ' Valuation';
   const tabsHTML = TABS.map(([id, label0]) => [id, (mx || (id === 'dcf' && c.erm)) && MX_LABEL[id] ? MX_LABEL[id] : label0]).map(([id, label]) =>
     `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${active === id}" tabindex="${active === id ? 0 : -1}" class="co-tab ${active === id ? 'active' : ''}" data-tab="${id}" data-ticker="${ticker}">${label}</button>`
   ).join('');
@@ -606,6 +620,7 @@ function viewCompany(ticker) {
     financials: panelFinancials(c),
     dcf: mx ? panelMxValuation(c) : panelDCF(c),
     comps: panelComps(c),
+    lbo: typeof FF_LBO !== 'undefined' ? FF_LBO.panelHTML(c) : '',
     thesis: panelThesis(c),
     case: mx ? panelMxCase(c) : panelCase(c),
   };
@@ -623,7 +638,7 @@ function viewCompany(ticker) {
           <div>
             <h1 class="co-name">${c.n}</h1>
             <div class="co-sub">
-              <span>Listed on <span class="mono">${c.exch}</span>. Based in ${c.hq}, founded ${c.founded}.</span>
+              <span>Listed on <span class="mono">${c.exch}</span>. Based in ${c.hq}, founded ${c.founded}.${c.sp ? ' <a class="co-sp" href="#/sp500">In the S&amp;P 500</a>' : ''}</span>
             </div>
           </div>
         </div>
@@ -673,7 +688,8 @@ function viewCompany(ticker) {
 function panelCase(c) {
   return `
   <div style="margin-bottom:18px">${priceChartSVG(c.t, c.fv, c.price)}</div>
-  ${caseHTML(c)}`;
+  ${caseHTML(c)}
+  ${typeof viewBuild === 'function' && c.growth && !c.ri ? `<p class="bd-invite">Want to change every input, year by year? <a class="section-link" href="#/build?t=${encodeURIComponent(c.t)}">Open ${escapeHtml(shortName(c))} in the DCF Builder</a></p>` : ''}`;
 }
 
 /* Where the company sits in its sector on one measure, as a small meter. */
@@ -709,16 +725,55 @@ function panelOverview(c) {
     <div>
       <div class="stat-grid" style="grid-template-columns:1fr 1fr;">
         <div class="stat-cell"><div class="label">Market Cap</div><div class="value">${FMT.usdB(c.mcap)}</div></div>
-        <div class="stat-cell"><div class="label">Enterprise Value</div><div class="value">${FMT.usdB(c.ev_now)}</div></div>
+        ${c.ri ? `<div class="stat-cell"><div class="label">Book Value</div><div class="value">${FMT.usdB(c.ri.bv)}</div></div>`
+          : `<div class="stat-cell"><div class="label">Enterprise Value</div><div class="value">${FMT.usdB(c.ev_now)}</div></div>`}
         <div class="stat-cell"><div class="label">TTM Revenue</div><div class="value">${FMT.usdB(c.rev)}</div></div>
-        <div class="stat-cell"><div class="label">TTM Free Cash Flow</div><div class="value">${FMT.usdB(c.ttm_fcf)}</div>${pmHTML(c, 'm0', 'Margin above')}</div>
-        <div class="stat-cell"><div class="label">FCF Yield</div><div class="value">${FMT.pctPlain(c.fcf_yield)}</div>${pmHTML(c, 'fcf_yield', 'Higher than')}</div>
-        <div class="stat-cell"><div class="label">Net ${c.netdebt>=0?'Debt':'Cash'}</div><div class="value">${FMT.usdB(Math.abs(c.netdebt))}</div></div>
+        ${c.ri ? `<div class="stat-cell"><div class="label">Return on Equity</div><div class="value">${FMT.pctPlain(c.ri.roe0)}</div></div>
+        <div class="stat-cell"><div class="label">Price / Book</div><div class="value">${FMT.x(c.pb)}</div></div>
+        <div class="stat-cell"><div class="label">Book Value / Share</div><div class="value">${FMT.usd(c.bvps)}</div></div>`
+          : `<div class="stat-cell"><div class="label">${c.sec === 'realestate' ? 'AFFO, 2026 Estimate' : 'TTM Free Cash Flow'}</div><div class="value">${FMT.usdB(repFcf(c))}</div>${pmHTML(c, 'm0', 'Margin above')}</div>
+        <div class="stat-cell"><div class="label">${c.sec === 'realestate' ? 'AFFO Yield' : 'FCF Yield'}</div><div class="value">${FMT.pctPlain(c.fcf_yield)}</div>${pmHTML(c, 'fcf_yield', 'Higher than')}</div>
+        <div class="stat-cell"><div class="label">Net ${c.netdebt>=0?'Debt':'Cash'}</div><div class="value">${FMT.usdB(Math.abs(c.netdebt))}</div></div>`}
         <div class="stat-cell"><div class="label">Shares Out.</div><div class="value">${FMT.num(c.shares,2)}B</div></div>
         <div class="stat-cell"><div class="label">EV / Sales</div><div class="value">${FMT.x(c.ev_sales)}</div>${pmHTML(c, 'ev_sales', 'Pricier than')}</div>
       </div>
     </div>
   </div>`;
+}
+
+/* Free cash flow as the company reports it. c.ttm_fcf is the version the model
+   values: before interest and after pay in shares (build.py, owner_cash). */
+const repFcf = c => c.fcf_rep != null ? c.fcf_rep : c.ttm_fcf;
+
+/* From the cash flow a company reports to the one the model values. */
+function cashStepsHTML(c) {
+  const b = c.br;
+  if (!b || c.ri) return '';
+  const re = c.sec === 'realestate', $ = m => (m < 0 ? '−' : '') + FMT.usdB(Math.abs(m * c.rev));
+  const act = b.act != null ? b.act : b.rep, keep = b.way === 'keep' && b.act != null;
+  const row = (l, m, cls = '', sub = '') => `<div class="cs-row ${cls}"><span>${l}${sub ? `<small>${sub}</small>` : ''}</span><b class="mono">${$(m)}</b><i class="mono">${FMT.pctPlain(m)}</i></div>`;
+  const step = (l, m, sub) => `<div class="cs-row step"><span>${l}<small>${sub}</small></span><b class="mono">${m < 0 ? '−' : '+'}${FMT.usdB(Math.abs(m * c.rev))}</b><i class="mono">${m < 0 ? '−' : '+'}${FMT.pctPlain(Math.abs(m))}</i></div>`;
+  const notes = [];
+  if (keep) notes.push(`${shortName(c)} reports ${FMT.pctPlain(b.act)} of sales as free cash flow, but that is not a guide this year: ${b.why || 'it is distorted'}. We start from ${FMT.pctPlain(b.rep)} instead.`);
+  else if (b.way === 'norm' && b.norm != null) notes.push(b.norm > b.rep
+    ? `This is unusually low, as it often is during a building boom or a hard year. The model starts here and assumes a recovery to ${FMT.pctPlain(b.norm)}, before these steps, by year five.`
+    : `This is unusually high. The model starts here and assumes ${FMT.pctPlain(b.norm)}, before these steps, by year five.`);
+  if (re) notes.push('AFFO is the cash left after interest and the upkeep of the buildings. It is our estimate for 2026, from company guidance.');
+  if (c.ck && FF_DATA.meta.ck) notes.push(`Revenue, debt${re ? ' and shares' : ', shares and cash flow'} checked against the latest reported figures on ${ffDay(FF_DATA.meta.ck)}.`);
+  return `
+      <div class="card cash-steps">
+        <div class="cs-h"><b>The cash flow we value</b><span>share of sales</span></div>
+        ${row(re ? 'Adjusted funds from operations' : keep ? 'Free cash flow we use' : 'Free cash flow reported', b.rep)}
+        ${Math.abs(b.int) >= 0.0005 ? step(b.int > 0 ? 'Interest paid, after tax' : 'Interest earned on its cash', b.int,
+          b.int > 0 ? 'added back, because the debt itself is subtracted at the end' : 'taken off, because the cash itself is added at the end') : ''}
+        ${b.sbc >= 0.0005 ? step('Pay in shares', -b.sbc, 'a real cost that reported cash flow leaves out') : ''}
+        ${row('Cash flow the model values', c.m0, 'total')}
+        ${notes.map(n => `<p>${n}</p>`).join('')}
+      </div>`;
+}
+function ffDay(iso) {
+  const [y, m, d] = String(iso).split('-').map(Number);
+  return `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]} ${y}`;
 }
 
 function panelModel(c) {
@@ -739,7 +794,7 @@ function panelModel(c) {
       ${projChartHTML(c)}
       <div class="table-wrap" style="margin-top:18px;">
         <table class="ff-table model-table">
-          <thead><tr><th>Period</th><th>Revenue</th><th>Growth</th><th>FCF Margin</th><th>Free Cash Flow</th><th>PV of FCF</th></tr></thead>
+          <thead><tr><th>Period</th><th>Revenue</th><th>Growth</th><th>Cash Margin</th><th>Free Cash Flow</th><th>PV of FCF</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -751,10 +806,11 @@ function panelModel(c) {
         <div class="score-row" style="grid-template-columns:1fr auto;"><span class="label">Discount rate (WACC)</span><span class="n" style="font-size:14px;color:var(--text)">${FMT.pctPlain(c.wacc)}</span></div>
         <div class="score-row" style="grid-template-columns:1fr auto;"><span class="label">Terminal growth rate</span><span class="n" style="font-size:14px;color:var(--text)">${FMT.pctPlain(c.tg)}</span></div>
         <div class="score-row" style="grid-template-columns:1fr auto;"><span class="label">5-yr revenue CAGR</span><span class="n" style="font-size:14px;color:var(--text)">${FMT.pct(c.cagr5)}</span></div>
-        <div class="score-row" style="grid-template-columns:1fr auto;"><span class="label">Yr-1 FCF margin</span><span class="n" style="font-size:14px;color:var(--text)">${FMT.pctPlain(c.m0)}</span></div>
-        <div class="score-row" style="grid-template-columns:1fr auto;"><span class="label">Yr-5 FCF margin target</span><span class="n" style="font-size:14px;color:var(--text)">${FMT.pctPlain(c.m1)}</span></div>
+        <div class="score-row" style="grid-template-columns:1fr auto;"><span class="label">Cash margin today</span><span class="n" style="font-size:14px;color:var(--text)">${FMT.pctPlain(c.m0)}</span></div>
+        <div class="score-row" style="grid-template-columns:1fr auto;"><span class="label">Cash margin in year 5</span><span class="n" style="font-size:14px;color:var(--text)">${FMT.pctPlain(c.m1)}</span></div>
         <div class="score-row" style="grid-template-columns:1fr auto;"><span class="label">Implied Year-5 revenue</span><span class="n" style="font-size:14px;color:var(--text)">${FMT.usdB(c.rev5)}</span></div>
       </div>
+      ${cashStepsHTML(c)}
       <p style="font-size:12px;color:var(--text-dim);">The discount rate approximates ${shortName(c)}'s weighted average cost of capital — higher for smaller, riskier, or more cyclical businesses, lower for stable cash generators. It is the single most sensitive input in any DCF; see the sensitivity grid on the DCF tab.</p>
     </div>
   </div>`;
@@ -847,7 +903,7 @@ function ermChecks(c) {
         t: `A ${FMT.pctPlain(r.roe1)} return on equity is below the ${FMT.pctPlain(e.ke)} shareholders require, so each year destroys a little value and the shares are worth less than book value.` });
   const fromBook = e.equity > 0 ? e.bv / e.equity : 0;
   out.push({ ok: true, info: true, k: 'Value already on the balance sheet', v: FMT.pctPlain(Math.min(fromBook, 9.99), 0),
-    t: 'The share of the fair value that is simply today\'s book value. The rest is the excess return the model expects. Banks are usually 50–90% book; a low share means the value leans on future returns.' });
+    t: `The share of the fair value that is simply today's book value. The rest is the excess return the model expects. ${r.kind === 'utility' ? 'Utilities' : 'Banks'} are usually 50–90% book; a low share means the value leans on future returns.` });
   if (e.tv_share > 0.5) out.push({ ok: false, k: 'Value after year 10', v: FMT.pctPlain(e.tv_share, 0),
     t: 'More than half the value comes from excess returns after year 10, which depends on the return on equity staying high for decades.' });
   const roeMove = r.roe1 - r.roe0;
@@ -861,15 +917,17 @@ function ermChecks(c) {
 
 function panelExcessReturn(c) {
   const e = c.erm, r = c.ri;
-  const kind = r.kind === 'insurer' ? 'insurer' : 'bank';
+  const kind = riKind(c), util = kind === 'utility';
   const g = e.grid;
   const flags = ermChecks(c), nflag = flags.filter(x => !x.ok).length;
   const cf = c.cf || {};
   return `
   <div class="erm-intro card">
-    <b>How a ${kind} is valued here.</b> A cash-flow DCF does not work for a ${kind}: ${kind === 'bank' ? 'deposits and loans are the business itself, not its financing' : 'the float it invests is the business itself, not its financing'}, so there is no meaningful “free cash flow”.
+    <b>How ${util ? 'a regulated utility' : kind === 'insurer' ? 'an insurer' : 'a bank'} is valued here.</b> ${util
+      ? 'A cash-flow DCF does not work for a regulated utility. It spends more than it earns for decades, on lines and plants the regulator then lets it earn a return on, so its free cash flow is negative by design.'
+      : `A cash-flow DCF does not work for ${kind === 'insurer' ? 'an insurer' : 'a bank'}: ${kind === 'bank' ? 'deposits and loans are the business itself, not its financing' : 'the float it invests is the business itself, not its financing'}, so there is no meaningful “free cash flow”.`}
     What matters is how much it earns on its shareholders' money. We start from book value, the shareholders' equity on the balance sheet, and add the present value of every future year's <i>excess return</i>: return on equity above the ${FMT.pctPlain(e.ke)} shareholders require.
-    A ${kind} that earns exactly its cost of equity is worth its book value.
+    ${kind === 'insurer' ? 'An insurer' : util ? 'A utility' : 'A bank'} that earns exactly its cost of equity is worth its book value.
   </div>
   <div class="two-col">
     <div>
@@ -877,11 +935,11 @@ function panelExcessReturn(c) {
       <div class="card">${ermBridgeHTML(c)}</div>
       <h4 style="${H4}margin:28px 0 14px;">Return on Equity, Year by Year</h4>
       ${ermTableHTML(c)}
-      <p class="erm-note">Return on equity moves from ${FMT.pctPlain(r.roe0)} today to ${FMT.pctPlain(r.roe1)} by year 5 and holds. Each year ${FMT.pctPlain(1 - r.pay, 0)} of profit stays in the business and builds book value; the other ${FMT.pctPlain(r.pay, 0)} goes to shareholders as dividends and buybacks. After year 10 the excess return grows at ${FMT.pctPlain(c.tg)} a year.</p>
+      <p class="erm-note">Return on equity moves from ${FMT.pctPlain(r.roe0)} today to ${FMT.pctPlain(r.roe1)} by year 5 and holds. Each year ${FMT.pctPlain(1 - r.pay, 0)} of profit stays in the business and builds book value; the other ${FMT.pctPlain(r.pay, 0)} goes to shareholders ${util ? 'as dividends, less the new shares it sells to help pay for building' : 'as dividends and buybacks'}. After year 10 the excess return grows at ${FMT.pctPlain(c.tg)} a year.</p>
       <h4 style="${H4}margin:28px 0 14px;">Sensitivity: Fair Value by Cost of Equity &amp; Return on Equity</h4>
       <div class="table-wrap" style="padding:18px;">${sensitivityGridHTML({ waccs: g.kes, tgs: g.roes, values: g.values }, c.price, {
         corner: 'Cost of equity ↓ / ROE →', rn: 'cost of equity', cn: 'year-5 return on equity', base: 'the model' })}</div>
-      <p style="font-size:11.5px;color:var(--text-dim);margin-top:12px;">Green cells sit above today's ${FMT.usd(c.price)}, red below. For a ${kind} the two numbers that matter are the return it earns and the return its owners demand; a point on either moves the value a lot.</p>
+      <p style="font-size:11.5px;color:var(--text-dim);margin-top:12px;">Green cells sit above today's ${FMT.usd(c.price)}, red below. For ${kind === 'insurer' ? 'an insurer' : 'a ' + kind} the two numbers that matter are the return it earns and the return its owners demand; a point on either moves the value a lot.</p>
     </div>
     <div>
       <div class="card" style="margin-bottom:16px;">
@@ -901,7 +959,7 @@ function panelExcessReturn(c) {
       </div>
       <h4 style="${H4}margin:28px 0 14px;">Model Checks</h4>
       <div class="card chk">
-        <p class="chk-lede">${nflag ? `${nflag} thing${nflag > 1 ? 's' : ''} to keep in mind when reading this valuation.` : 'This valuation passes the standard checks for a ' + kind + '.'}</p>
+        <p class="chk-lede">${nflag ? `${nflag} thing${nflag > 1 ? 's' : ''} to keep in mind when reading this valuation.` : 'This valuation passes the standard checks for ' + (kind === 'insurer' ? 'an insurer' : 'a ' + kind) + '.'}</p>
         <ul class="chk-list">${flags.map(x => `
           <li class="${x.info ? 'info' : x.ok ? 'ok' : 'flag'}">
             <span class="chk-ico" aria-hidden="true">${x.info ? 'i' : x.ok ? '✓' : '!'}</span>
@@ -911,7 +969,9 @@ function panelExcessReturn(c) {
       </div>
       <details class="card erm-cross">
         <summary><span>Cash-flow DCF cross-check</span><b class="mono">${fvStr(cf.fv)}</b></summary>
-        <p>The standard ten-year DCF run on net revenue and distributable income gives ${fvStr(cf.fv)} (${escapeHtml(cf.rating || '')}). It ignores that a growing ${kind} has to keep part of its profit to grow its balance sheet, which is why it usually comes out higher. It is shown only as a cross-check; the rating uses the excess-return model.</p>
+        <p>${util
+          ? `The ten-year DCF run only on the cash paid out to shareholders, growing with the business, gives ${fvStr(cf.fv)} (${escapeHtml(cf.rating || '')}).`
+          : `The standard ten-year DCF run on net revenue and distributable income gives ${fvStr(cf.fv)} (${escapeHtml(cf.rating || '')}). It ignores that a growing ${kind} has to keep part of its profit to grow its balance sheet, which is why it usually comes out higher.`} It is shown only as a cross-check; the rating uses the excess-return model.</p>
         ${dcfWaterfallHTML(c.dcf, c.shares, dcfOf(c).fv)}
       </details>
       ${xlsxCardHTML(c)}
@@ -1004,12 +1064,13 @@ function dcfChecksHTML(c) {
       </div>`;
 }
 
+function xlLbo(c) { return typeof FF_LBO !== 'undefined' && FF_LBO.applicable(c).ok; }
 function xlsxCardHTML(c) {
   if (typeof FF_XLSX === 'undefined') return '';
   return `
       <div class="card xl-card">
-        <div class="xl-h"><b>Take the model with you</b><span>Excel · ${c.ri ? 6 : 5} sheets</span></div>
-        <p>${c.ri ? `The bank model in live formulas (book value, return on equity, the excess-return projection and a sensitivity table), plus the cash-flow DCF cross-check, ` : 'The same DCF in live formulas: '} bear, base and bull cases with a switch, the ten-year projection, sensitivity tables, a CAPM check on the discount rate and the peer comparison with quartiles. Change any blue cell and everything updates.</p>
+        <div class="xl-h"><b>Take the model with you</b><span>Excel · ${c.ri ? 6 : 5 + (xlLbo(c) ? 1 : 0)} sheets</span></div>
+        <p>${c.ri ? `The ${riKind(c)} model in live formulas (book value, return on equity, the excess-return projection and a sensitivity table), plus the cash-flow DCF cross-check, ` : 'The same DCF in live formulas: '} bear, base and bull cases with a switch, the ten-year projection, sensitivity tables, a CAPM check on the discount rate${xlLbo(c) ? ', a leveraged-buyout model with a debt schedule and IRR,' : ''} and the peer comparison with quartiles. Change any blue cell and everything updates.</p>
         <button type="button" class="btn btn-violet" data-xlsx="${c.t}"><span>Download ${escapeHtml(c.t)} model (.xlsx)</span></button>
       </div>`;
 }
@@ -1041,7 +1102,7 @@ function multiplesHTML(c) {
 function panelComps(c) {
   const s = sectorMeta(c.sec);
   const peers = c.peers.map(t => byT(t)).filter(Boolean);
-  const eq = c.sec === 'financials', soft = c.sec === 'software';
+  const eq = FF_MX.eq(c), soft = c.sec === 'software';
   // Following standard comps practice: size, growth and margin first, then the
   // multiples, then the peers' quartiles so the subject can be placed among them.
   const sales = p => eq ? (p.rev > 0 ? p.mcap / p.rev : null) : (p.ev_sales > 0 ? p.ev_sales : null);
@@ -1049,7 +1110,7 @@ function panelComps(c) {
   const cols = [
     { h: 'Market value', f: p => p.mcap, fmt: v => FMT.usdB(v), stat: false },
     { h: '5-yr growth', f: p => p.cagr5, fmt: v => FMT.pct(v), stat: true },
-    { h: 'FCF margin', f: p => p.m0, fmt: v => FMT.pctPlain(v), stat: true },
+    { h: 'Cash margin', f: p => p.m0, fmt: v => FMT.pctPlain(v), stat: true },
     ...(soft ? [{ h: 'Rule of 40', f: p => p.cagr5 + p.m0, fmt: v => FMT.pctPlain(v), stat: true }] : []),
     { h: eq ? 'P/Sales' : 'EV/Sales', f: sales, fmt: v => FMT.x(v), stat: true },
     { h: eq ? 'P/FCF' : 'EV/FCF', f: cash, fmt: v => FMT.x(v), stat: true },
@@ -1268,19 +1329,21 @@ function viewTrackRecord() {
 
 function viewMethodology() {
   const steps = [
-    ['1', 'Project revenue and free cash flow, five years out', 'For each company we set a five-year revenue growth path and a free cash flow margin that glides from where it is today toward a realistic year-5 target. Free cash flow is the cash a business generates after paying for operations and reinvesting in itself — the number that actually belongs to shareholders.'],
+    ['1', 'Start from the cash that is really there', 'We begin with the free cash flow a company reports: cash from its business, less what it spends on buildings and equipment. Then two corrections. Interest is added back after tax, because the debt itself is subtracted at the end and should not count twice. Pay in shares is taken off, because reported cash flow leaves it out although shareholders pay for it. The Financial Model tab of every company shows the steps. Property trusts start from adjusted funds from operations (AFFO) instead.'],
+    ['1b', 'Project revenue and that cash, five years out', 'For each company we set a five-year revenue growth path and a cash margin that glides from where it is today toward a realistic year-5 level. A company in the middle of a building boom starts from its low reported figure and is allowed to recover, and its page says so.'],
     ['2', 'Fade growth toward a terminal rate, five more years', 'Jumping straight from a high growth rate to a low permanent one is the most common shortcut in a bad DCF. We add a second five-year stage where growth glides down in a straight line to the terminal rate, so the model does not overstate value by assuming a sudden slowdown.'],
     ['3', 'Discount every year of cash flow back to today', 'A dollar of cash flow five years from now is worth less than a dollar today — partly for inflation, mostly because the future is uncertain. We discount each year\'s free cash flow using the company\'s weighted average cost of capital (WACC), and use the mid-year convention because businesses generate cash all year, not in a lump on December 31st.'],
     ['4', 'Add a terminal value for everything after year 10', 'No company can be forecast forever, so after year 10 we assume cash flow grows at a modest, permanent rate (the "terminal growth rate," typically close to long-run GDP growth) and capitalize it into a single terminal value using the Gordon Growth formula.'],
     ['5', 'Subtract net debt, divide by shares outstanding', 'Enterprise value belongs to both lenders and shareholders. We subtract net debt (or add back net cash) to isolate the equity value, then divide by diluted shares outstanding to get a fair value per share we can compare to the market price.'],
     ['6', 'Stress-test it — and rate it mechanically', 'We rebuild the entire model with more optimistic (bull) and more pessimistic (bear) assumptions, and generate a 5×5 grid showing fair value across a range of discount rates and terminal growth rates. The rating itself is not a judgment call: it is assigned purely from the upside or downside the base-case fair value implies versus the current price.'],
-    ['7', 'Check it against a company that never grows', 'The no-growth value takes today\'s free cash flow, holds it flat forever, divides it by the discount rate and subtracts net debt. For banks and insurers it is today\'s profit divided by the cost of equity. The gap between that and the share price is what you are paying for growth. It is a reference point and never sets a rating.'],
+    ['7', 'Check it against a company that never grows', 'The no-growth value takes today\'s free cash flow, holds it flat forever, divides it by the discount rate and subtracts net debt. For banks, insurers and regulated utilities it is today\'s profit divided by the cost of equity. The gap between that and the share price is what you are paying for growth. It is a reference point and never sets a rating.'],
     ['8', 'Shock the whole library at once', 'The <a href="#/stress" style="color:var(--lilac)">Stress Lab</a> reruns every model with a different discount rate, growth path or margin, and keeps share prices still. Its scenarios are our own round numbers, chosen to show which values depend on the world staying kind.'],
     ['9', 'Score the company, not just the price', 'The <a href="#/factors" style="color:var(--lilac)">Scorecard</a> ranks every company on value, quality, growth, momentum and safety. Each score is the share of the library that a company beats. The weights are yours to choose. Scores never change a fair value or a rating, and they are not a forecast of returns.'],
     ['10', 'Ask what a buyer would earn', 'The <a href="#/returns" style="color:var(--lilac)">Five-Year Return</a> takes the same five-year forecast, collects the cash, then sells at a multiple you choose. It needs no discount rate, so it is a useful second opinion on the DCF. The return splits into growth, margins, cash and the multiple, and the parts add up exactly.'],
+    ['11', 'Add the companies up', '<a href="#/sp500" style="color:var(--lilac)">What is the S&amp;P 500 worth?</a> takes the fair value of every company in the index, multiplies it by its shares, and compares the total with what they cost together. A company whose debts exceed our value counts as zero.'],
   ];
-  const stepsHTML = steps.map(([n, t, p]) => `
-    <div class="method-step"><div class="method-num">${n}</div><div><h3>${t}</h3><p>${p}</p></div></div>`).join('');
+  const stepsHTML = steps.map(([, t, p], i) => `
+    <div class="method-step"><div class="method-num">${i + 1}</div><div><h3>${t}</h3><p>${p}</p></div></div>`).join('');
 
   const ratingRows = [
     ['Strong Buy', '+30% or more', 'var(--green)'],
@@ -1296,8 +1359,10 @@ function viewMethodology() {
     ['What is WACC?', 'The Weighted Average Cost of Capital: roughly, the return a company needs to generate to satisfy both its lenders and its shareholders. It\'s the discount rate we use to bring future cash flow back to today\'s value. Riskier or smaller companies get a higher WACC; stable, large companies get a lower one.'],
     ['Why does the "terminal value" matter so much?', 'For most companies here, more than 70% of the calculated value comes from the terminal value — the estimate of everything that happens after year 10. That is completely normal in a DCF, but it also means the model rests heavily on a single assumption (the terminal growth rate), which is exactly why we show a sensitivity grid on every company page.'],
     ['Why do banks and payment networks get modeled differently?', 'A standard free cash flow DCF assumes debt is financing. For a bank, deposits and lending are the actual business, so a conventional DCF breaks. So banks and insurers are valued with an excess-return model instead: book value plus the present value of every future year\'s return on equity above what shareholders require. A bank earning exactly its cost of equity is worth its book value. Payment networks, exchanges and asset managers are ordinary businesses and get the normal DCF.'],
+    ['Why are utilities valued like banks?', 'A regulated electricity or water company spends more than it earns for decades, because its regulator lets it earn a set return on everything it builds. Its free cash flow is negative by design, so a DCF would call every one of them worthless. What counts is the return on the money shareholders have put in, which is what the excess-return model measures. Power producers and the European energy groups sell at market prices and keep the normal DCF.'],
+    ['Why take off pay in shares?', 'Many technology companies pay a good part of their staff in new shares. No cash leaves, so free cash flow looks better than it would if they paid salaries. But each new share takes a slice of the company from its owners, or the company spends cash buying shares back to hide it. For most companies this is under 1% of sales. For some software companies it is more than 15%, and it changes the answer.'],
     ['What do High, Medium and Low confidence mean?', 'Every fair value starts with 100 points and loses some for each warning sign: our two models disagreeing, a result very far from the market price, a wide gap between the bear and bull cases, thin or negative cash margins, very fast growth, or no live price. High is 85 or more, Medium 60 to 84, Low below 60. Low-confidence values still appear on the company page, with the reasons, but are left out of the upside and downside lists on the homepage. Confidence never changes a rating.'],
-    ['What growth does a share price imply?', 'The same model, run backwards. We keep our margin, discount rate and terminal growth, then find the revenue growth that makes the fair value equal today\'s price. If the price needs 24% a year and we forecast 11%, the market is far more optimistic than we are. For banks and insurers we solve for return on equity instead. The <a href="#/expectations">Expectations page</a> shows it for the whole library.'],
+    ['What growth does a share price imply?', 'The same model, run backwards. We keep our margin, discount rate and terminal growth, then find the revenue growth that makes the fair value equal today\'s price. If the price needs 24% a year and we forecast 11%, the market is far more optimistic than we are. For banks, insurers and regulated utilities we solve for return on equity instead. The <a href="#/expectations">Expectations page</a> shows it for the whole library.'],
     ['Are the ratings real investment advice?', 'No. FreeFlow Finance is an educational project built by a high school student. The ratings are generated mechanically from one model\'s output, not from proprietary research, management access, or professional judgment a licensed analyst would apply. Treat every page here as a way to learn how valuation works, not as a signal to trade on.'],
     ['Where does the company and market data come from?', 'Company financials, share counts, and prices are sourced from public filings and financial data providers as of the date noted on the homepage; figures for early-stage or recently listed companies (like the frontier sector) can be especially rough given limited history. Every projection beyond that is our own assumption, built the same way for every company.'],
     ['How carefully is the company information checked?', 'Share prices update automatically. The written material — leadership, history, segments, analyst views — is checked by hand, and priority goes to the claims most likely to be wrong or most damaging if they were: named analysts with specific price targets, recent corporate events, and current CEOs, since leadership changes and a written profile can quietly go stale. That is triage, not a guarantee. If you spot something out of date, it probably is, and I would rather hear about it than not.'],
@@ -1314,7 +1379,7 @@ function viewMethodology() {
       ${crumbs({ href: '#/', label: 'Home' }, { label: 'Methodology' })}
       <div class="eyebrow">Methodology</div>
       <h1 style="font-size:36px;max-width:680px;">How every fair value on this site gets built.</h1>
-      <p style="max-width:600px;font-size:15px;">The same six-step process, applied identically whether the company is a 150-year-old oil major or a rocket company that IPO'd five weeks ago. Consistency is the entire point — it's what makes ${FF_DATA.companies.length} companies actually comparable.</p>
+      <p style="max-width:600px;font-size:15px;">The same process, applied identically whether the company is a 150-year-old oil major or a rocket company that listed this year. Consistency is the entire point — it's what makes ${FF_DATA.companies.length} companies actually comparable.</p>
     </div>
   </section>
   <section style="padding-top:10px;">
@@ -1340,7 +1405,7 @@ function viewMethodology() {
           <ul class="bullets cat">
             <li><strong style="color:var(--text)">Peers</strong>: within the sector, the eight companies closest on size (market value on a log scale), five-year growth, cash margin and leverage. A sector label alone is too coarse, since a chip designer and a disk-drive maker share one. Each peer gets a closeness score from 0 to 100.</li>
             <li><strong style="color:var(--text)">Three readings, blended</strong>: the peers' median multiple of trailing free cash flow (35%), their median multiple of next year's forecast free cash flow (35%, the single reading research finds most accurate), and a growth-adjusted multiple (30%) read off the line that best fits multiple against five-year growth across the whole sector, at the company's own growth rate. That last reading stops a fast grower being priced like slower peers, or the reverse; when the line explains too little in a sector, its weight goes to the other two.</li>
-            <li><strong style="color:var(--text)">Which multiple</strong>: enterprise value to free cash flow. For banks, insurers, exchanges and asset managers, where debt is part of the business, price to free cash flow instead.</li>
+            <li><strong style="color:var(--text)">Which multiple</strong>: enterprise value to free cash flow. For banks, insurers, exchanges, asset managers and regulated utilities, where debt is part of the business, price to free cash flow instead.</li>
             <li><strong style="color:var(--text)">Value</strong>: each multiple times the company's own cash flow, blended by weight, less net debt, divided by shares. The peers' 25th and 75th percentile multiples give the low and high ends, and the valuation tab shows every step, a football field, and a grid of value by multiple and cash flow.</li>
             <li><strong style="color:var(--text)">No cash flow yet</strong>: the few companies without positive free cash flow are valued on sales instead, and their page says so, because a sales multiple borrowed from more profitable peers flatters them.</li>
             <li><strong style="color:var(--text)">Guard rails</strong>: multiples that are negative or above 150 times cash flow are left out, and if fewer than three peers give a usable figure, the whole sector is used.</li>
@@ -1349,6 +1414,21 @@ function viewMethodology() {
         </div>
         <p style="max-width:720px;font-size:13px;color:var(--text-dim);">The limit to keep in mind: if a whole sector is expensive, every company in it can look fairly valued next to its peers. When the two models disagree, that gap is usually the most interesting thing on the page.</p>
       </div>
+      <div style="margin-top:50px;" id="lbo">
+        <h2 style="font-size:22px;margin-bottom:14px;">The third check: a leveraged buyout</h2>
+        <p style="max-width:720px;font-size:14px;">Every non-financial company page has an LBO tab. It asks what a private-equity firm could pay for the whole company and still earn its usual target return of 20% a year, using the DCF's own base-case free cash flow. That price is the <strong style="color:var(--text)">LBO value</strong>. Because a buyout firm wants more than the cost of capital, it usually sits below the DCF value, and it works best as a floor: a share price well under it would invite a bid.</p>
+        <div class="card" style="margin:18px 0 10px;">
+          <ul class="bullets cat">
+            <li><strong style="color:var(--text)">Purchase</strong>: today's price plus a 30% takeover premium, plus the company's net debt (refinanced), plus 2% fees.</li>
+            <li><strong style="color:var(--text)">Debt</strong>: 60% of the cost, but never more than 8 times next year's free cash flow, at 9% interest. Interest is tax-deductible at 25%.</li>
+            <li><strong style="color:var(--text)">Five years</strong>: all free cash flow left after interest repays debt. No dividends are paid before the sale.</li>
+            <li><strong style="color:var(--text)">Exit</strong>: at the lower of what the market pays today (enterprise value over next year's free cash flow) and what the DCF says the business is worth at year five. A buyer gets no free lift from a richer valuation.</li>
+            <li><strong style="color:var(--text)">LBO value</strong>: the offer price at which the buyer's return is exactly 20% a year, found by bisection. Sliders on the tab change the premium, debt, interest rate, exit multiple and target.</li>
+            <li><strong style="color:var(--text)">Left out</strong>: banks and insurers, whose debt is their raw material, regulated utilities, whose regulator decides how much they may borrow, and companies with no free cash flow next year, which could not borrow against it.</li>
+          </ul>
+        </div>
+        <p style="max-width:720px;font-size:13px;color:var(--text-dim);">The Excel download rebuilds the same buyout in live formulas on its LBO sheet. Most companies here are far larger than any buyout ever done, so for them the LBO value is a lens on the price, not a prediction of a deal. It does not change any rating.</p>
+      </div>
       <div style="margin-top:50px;">
         <h2 style="font-size:22px;margin-bottom:14px;">How the model stays current</h2>
         <p style="max-width:720px;font-size:14px;margin-bottom:22px;">A valuation library that never revises its inputs goes stale. Some of that updating can be done mechanically, and some cannot. This is the line between them.</p>
@@ -1356,11 +1436,11 @@ function viewMethodology() {
           <div class="label" style="font-size:12px;color:var(--text-muted);letter-spacing:.01em;margin-bottom:14px;">Updated automatically</div>
           <ul class="bullets cat">
             <li><strong style="color:var(--text)">Share prices</strong> — every weekday, from market data.</li>
-            <li><strong style="color:var(--text)">Revenue, share count and net debt</strong> — refreshed from reported figures, so the starting point of every model tracks what companies actually report rather than what was assumed when it was written.</li>
+            <li><strong style="color:var(--text)">Revenue, share count and free cash flow</strong> — refreshed about once a week from a data feed. For ${(FF_DATA.meta.n_checked || 0) || 'many'} companies these figures and net debt were also checked against their latest reported results${FF_DATA.meta.ck ? ` in the ${ffDay(FF_DATA.meta.ck)} review` : ''}, and the feed may only move them a little. A bigger change is held back until someone checks it, because feeds make mistakes: this one has sent revenue in the wrong currency and share counts from before a split.</li>
             <li><strong style="color:var(--text)">Discount rates</strong> — every WACC here was set against a 4.63% ten-year Treasury yield. When that rate moves, the cost of capital moves for everyone, so each company's WACC shifts by the same amount. Each keeps its own risk premium exactly as written, so the relative ranking between companies is unchanged.</li>
-            <li><strong style="color:var(--text)">Starting cash flow margin</strong> — rebased to reported free cash flow divided by reported revenue.</li>
-            <li><strong style="color:var(--text)">The five-year growth path</strong> — year one is set to the company's actual trailing revenue growth, then faded geometrically toward the median long-run growth of its sector. Year one is clamped to a &minus;25% to +60% band and may not move more than 20 points in a single run, so one unusual quarter cannot swing a decade of forecast.</li>
-            <li><strong style="color:var(--text)">The year-five margin target</strong> — set to the current margin plus one third of the gap to the sector median, capped at 8 points of movement either way. A company earning far below its peers is assumed to close part of that gap; one earning far above is assumed to give some back.</li>
+            <li><strong style="color:var(--text)">Starting cash margin</strong> — reported free cash flow divided by revenue, then the two corrections in step 1. Interest is taken at 4.5% of net debt, less 21% tax. The part of pay in shares above 10% of sales is assumed to halve by year five.</li>
+            <li><strong style="color:var(--text)">The five-year growth path</strong> — year one is set to the company's actual trailing revenue growth, then faded in a straight line. By year five it is halfway between the sector's long-run growth and the economy's 4.5%, never more than three quarters of a fast starting rate, and never far above what the company itself has managed over five years. Year one is clamped to a &minus;25% to +45% band and may not move more than 20 points in a single run. Commodity companies, property trusts and companies that have just merged keep a forecast written by hand.</li>
+            <li><strong style="color:var(--text)">The year-five margin target</strong> — set to the current margin plus one third of the gap to the sector median, capped at 8 points of movement either way. A company earning far below its peers is assumed to close part of that gap; one earning far above is assumed to give some back. Businesses that live on thin margins, such as drug distributors and grocers, are left where they are.</li>
           </ul>
           <p style="font-size:12px;color:var(--text-dim);margin:16px 0 0;">Every automatic change runs through guard rails. A figure that moves more than 15 percentage points, or produces a discount rate below the terminal growth rate, is reported and ignored rather than applied — those are almost always data problems, not real changes.</p>
         </div>
@@ -1380,15 +1460,12 @@ function viewMethodology() {
         <h2 style="font-size:22px;margin-bottom:14px;">Market context</h2>
         <p style="max-width:720px;font-size:14px;margin-bottom:22px;">Valuations do not sit in a vacuum. This is the environment these models were built in, updated as it changes.</p>
         <div class="card">
-          <div class="label" style="font-size:12px;color:var(--text-muted);letter-spacing:.01em;margin-bottom:14px;">As of late July 2026</div>
+          <div class="label" style="font-size:12px;color:var(--text-muted);letter-spacing:.01em;margin-bottom:14px;">As of 22 December 2026</div>
           <ul class="bullets cat">
-            <li><strong style="color:var(--text)">Rates are not falling.</strong> The Federal Reserve, now chaired by Kevin Warsh, has held its target range at 3.50&ndash;3.75%, and markets have been pricing in the possibility of a <em style="color:var(--gold-soft);font-style:normal">hike</em> rather than cuts. Every discount rate in this library assumes a cost of capital consistent with that, not with the era of near-zero rates.</li>
-            <li><strong style="color:var(--text)">The AI capital cycle is being questioned for the first time.</strong> Hyperscalers are on course to spend somewhere between $600bn and $700bn on AI infrastructure in 2026, up sharply on last year. In July, semiconductor stocks fell hard &mdash; more than a trillion dollars of sector value &mdash; not because demand disappointed, but because investors began asking what return that spending will earn. Alphabet fell around 7% in a week after <em style="color:var(--gold-soft);font-style:normal">raising</em> its capex guidance.</li>
-            <li><strong style="color:var(--text)">Money is rotating from chipmakers to the companies paying them.</strong> The trade for two years was to own semiconductors on the assumption that cloud spending kept accelerating. Some investors are now doing the opposite &mdash; buying the hyperscalers footing the bill, plus software, financials and healthcare.</li>
-            <li><strong style="color:var(--text)">Earnings week put a price on discipline.</strong> On 27 July 2026 Apple reclaimed the title of most valuable company from NVIDIA, on capital restraint rather than AI spending. Two days later Meta beat on revenue &mdash; up 27% to $60.8bn &mdash; and the shares still fell, because earnings per share grew barely 1% while 2026 capex guidance rose again to $125&ndash;145bn. Amazon passed $200bn of quarterly revenue for the first time with AWS growing 37%, and raised its capital plan to roughly $220bn. The pattern across the week was consistent: revenue growth is no longer enough on its own if the spending required to produce it keeps climbing faster.</li>
-            <li><strong style="color:var(--text)">Energy is a geopolitical variable again.</strong> Middle East tensions have moved oil prices sharply in both directions this year, which feeds directly into inflation expectations and therefore into rate policy.</li>
+            <li><strong style="color:var(--text)">Interest rates are rising.</strong> On 9 December the Federal Reserve lifted its target range to 4.00&ndash;4.25%, its second increase of 2026. The 10-year Treasury pays about 5%. Every discount rate here moves with it, so each one is now about 0.4 points higher than when the models were first written, and every fair value is lower for it.</li>
+            <li><strong style="color:var(--text)">The biggest companies are spending their cash.</strong> Amazon, Alphabet, Microsoft and Meta plan to invest about $720&ndash;740bn between them in 2026, and Amazon and Alphabet have said to expect more in 2027. Their reported free cash flow has shrunk or vanished. Our models start from that low figure and let it recover over five years. If it does not recover, those fair values are too high.</li>
+            <li><strong style="color:var(--text)">Profits look better than cash.</strong> On expected profits for the next twelve months the S&amp;P 500 cost about 17.5 times earnings on 8 December, below its ten-year average of 19.1 (FactSet). We come out lower than the market because we count cash rather than profit, and because we ask for a higher return than today's price offers. The <a href="#/sp500">S&amp;P 500 page</a> shows by how much.</li>
           </ul>
-          <p style="font-size:12px;color:var(--text-dim);margin:16px 0 0;">Worth saying plainly: this library rated much of the AI complex Reduce or Sell before that selloff, on the basis of cash flows rather than a market call. That is the model working as intended, not a forecast &mdash; and it would have looked equally wrong for a long stretch beforehand.</p>
         </div>
       </div>
 
@@ -1423,8 +1500,24 @@ const SCREEN = {
   fcfyMin: null,
   netCashOnly: false,
   hideLow: false,
+  spOnly: false,
+  belowLbo: false,
   sort: { col: 'upside', dir: -1 },
 };
+
+/* LBO value vs today's price, from lbo.js: positive means a buyout firm
+   could pay more than the market does and still earn its 20% target.
+   Memoised per company and price; null where a buyout is not meaningful. */
+const LBO_GAP = new Map();
+function lboGap(c) {
+  if (typeof FF_LBO === 'undefined') return null;
+  const key = c.t + '|' + c.price;
+  if (!LBO_GAP.has(key)) {
+    const r = FF_LBO.run(c);
+    LBO_GAP.set(key, r.ok && r.value != null && r.value < c.price * 19.9 ? r.vsPrice : null);
+  }
+  return LBO_GAP.get(key);
+}
 
 function screenerMatches(c) {
   if (SCREEN.sectors.size && !SCREEN.sectors.has(c.sec)) return false;
@@ -1432,9 +1525,11 @@ function screenerMatches(c) {
   if (SCREEN.upsideMin !== null && c.upside * 100 < SCREEN.upsideMin) return false;
   if (SCREEN.mcapMin !== null && c.mcap < SCREEN.mcapMin) return false;
   if (SCREEN.evsMax !== null && c.ev_sales > SCREEN.evsMax) return false;
+  if (SCREEN.spOnly && !c.sp) return false;
   if (SCREEN.fcfyMin !== null && c.fcf_yield * 100 < SCREEN.fcfyMin) return false;
   if (SCREEN.netCashOnly && c.netdebt >= 0) return false;
   if (SCREEN.hideLow && typeof trustOf === 'function' && trustOf(c).conf.level === 'Low') return false;
+  if (SCREEN.belowLbo && !(lboGap(c) > 0)) return false;
   return true;
 }
 
@@ -1442,7 +1537,7 @@ function screenerResults() {
   const rows = FF_DATA.companies.filter(screenerMatches);
   const k = SCREEN.sort.col, dir = SCREEN.sort.dir;
   rows.sort((a, b) => {
-    const av = a[k], bv = b[k];
+    const av = k === 'lbo_gap' ? lboGap(a) : a[k], bv = k === 'lbo_gap' ? lboGap(b) : b[k];
     if (typeof av === 'string') return av.localeCompare(bv) * dir;
     return ((av ?? -Infinity) > (bv ?? -Infinity) ? 1 : -1) * dir;
   });
@@ -1450,7 +1545,7 @@ function screenerResults() {
 }
 
 const SHORT_SECTOR = { semis: 'Semis & AI hardware', software: 'Software', health: 'Healthcare', financials: 'Financials',
-  consumer: 'Consumer', energy: 'Energy & materials', industrials: 'Industrials', autos: 'Autos',
+  consumer: 'Consumer', energy: 'Energy & materials', realestate: 'Real estate', utilities: 'Utilities & power', industrials: 'Industrials', autos: 'Autos',
   global: 'Global', telecom: 'Telecom & media', frontier: 'Frontier' };
 function screenerTableHTML() {
   const rows = screenerResults();
@@ -1463,6 +1558,7 @@ function screenerTableHTML() {
   const cols = [
     ['t', 'Ticker', ''], ['n', 'Company', ''], ['sec', 'Sector', ''],
     ['price', 'Price', 'num'], ['fv', 'Fair Value', 'num'], ['upside', 'Upside', 'num'],
+    ...(typeof FF_LBO !== 'undefined' ? [['lbo_gap', 'LBO vs Price', 'num']] : []),
     ['mcap', 'Mkt Cap', 'num'], ['ev_sales', 'EV/Sales', 'num'],
     ['fcf_yield', 'FCF Yield', 'num'], ['rule40', 'Rule of 40', 'num'],
   ];
@@ -1477,6 +1573,7 @@ function screenerTableHTML() {
       <td class="num">${FMT.usd(c.price)}</td>
       <td class="num" style="color:var(--gold-soft)">${fvStr(c.fv)}</td>
       ${upCellHTML(c)}
+      ${typeof FF_LBO !== 'undefined' ? (g => `<td class="num ${g == null ? '' : upClass(g)}" title="${g == null ? 'A leveraged buyout is not a meaningful test for this company' : 'The most a private-equity buyer could pay for a 20% return, versus today\'s price'}">${g == null ? '—' : FMT.pct(g, 0)}</td>`)(lboGap(c)) : ''}
       <td class="num">${FMT.usdB(c.mcap)}</td>
       <td class="num">${FMT.x(c.ev_sales)}</td>
       <td class="num">${FMT.pctPlain(c.fcf_yield)}</td>
@@ -1523,8 +1620,10 @@ function viewScreener() {
           ${num('fcfyMin', 'Min FCF yield %', SCREEN.fcfyMin, 'e.g. 3', 'cash return on price')}
         </div>
         <div style="display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap;">
+          <span class="filter-pill ${SCREEN.spOnly ? 'active' : ''}" data-screen-toggle="spOnly">S&amp;P 500 only</span>
           <span class="filter-pill ${SCREEN.netCashOnly ? 'active' : ''}" data-screen-toggle="netCashOnly">Net cash only</span>
           <span class="filter-pill ${SCREEN.hideLow ? 'active' : ''}" data-screen-toggle="hideLow">Hide low confidence</span>
+          ${typeof FF_LBO !== 'undefined' ? `<span class="filter-pill ${SCREEN.belowLbo ? 'active' : ''}" data-screen-toggle="belowLbo" title="Companies a buyout firm could buy at today's price and still earn 20% a year">Priced below its LBO value</span>` : ''}
           <button class="btn btn-ghost" data-screen-reset style="padding:8px 16px;font-size:12.5px;">Reset all filters</button>
           <span id="screen-count" style="font-size:12.5px;color:var(--text-dim);margin-left:auto;font-family:var(--font-mono);"></span>
         </div>
@@ -2398,7 +2497,7 @@ function pctlBar(label, value, pctl, hint) {
 
 function panelFinancials(c) {
   const s = sectorMeta(c.sec);
-  const isBank = c.sec === 'financials' && c.netdebt === 0;
+  const isBank = !!c.ri || (c.sec === 'financials' && c.netdebt === 0);
   const y1 = c.model[0], y5 = c.model[4];
   const marginDelta = (c.m1 - c.m0) * 100;
 
@@ -2432,17 +2531,17 @@ function panelFinancials(c) {
     <div>
       <h4 style="font-family:var(--font-display);font-size:19px;font-weight:400;color:var(--text);letter-spacing:-.01em;margin-bottom:16px;">Earnings Quality &amp; Margins</h4>
       <div class="card" style="margin-bottom:20px;">
-        ${pctlBar('Free cash flow margin', FMT.pctPlain(c.m0), c.pctl.m0,
-          'share of revenue that becomes free cash')}
+        ${pctlBar('Cash margin', FMT.pctPlain(c.m0), c.pctl.m0,
+          'share of revenue that becomes cash the model values')}
         ${pctlBar('Free cash flow yield', FMT.pctPlain(c.fcf_yield), c.pctl.fcf_yield,
-          'cash generated per dollar of market cap')}
+          'reported free cash flow per dollar of market cap')}
         ${pctlBar('Rule of 40', c.rule40.toFixed(0), c.pctl.rule40,
           'growth plus margin; above 40 is the usual bar')}
         <p style="font-size:11.5px;color:var(--text-dim);margin:14px 0 0;">
           ${marginDelta >= 0
             ? `Our model assumes the margin expands by about ${marginDelta.toFixed(1)} points by year five, from ${FMT.pctPlain(c.m0)} to ${FMT.pctPlain(c.m1)}. That expansion is an assumption, not a fact — if it doesn't happen, the fair value falls.`
             : `Our model assumes the margin compresses by about ${Math.abs(marginDelta).toFixed(1)} points by year five, from ${FMT.pctPlain(c.m0)} to ${FMT.pctPlain(c.m1)}.`}
-          ${isBank ? ' For banks we treat net revenue as the top line and distributable net income as the margin, so these are not directly comparable to an industrial company.' : ''}
+          ${riKind(c) === 'utility' ? ' For a regulated utility the margin here is the cash paid out to shareholders, because free cash flow is negative while it builds.' : isBank ? ' For banks we treat net revenue as the top line and distributable net income as the margin, so these are not directly comparable to an industrial company.' : ''}
         </p>
       </div>
 
@@ -2479,22 +2578,24 @@ function panelFinancials(c) {
     <div>
       <h4 style="font-family:var(--font-display);font-size:19px;font-weight:400;color:var(--text);letter-spacing:-.01em;margin-bottom:16px;">Balance Sheet</h4>
       <div class="stat-grid" style="grid-template-columns:1fr 1fr;margin-bottom:16px;">
-        <div class="stat-cell"><div class="label">Net ${c.netdebt >= 0 ? 'Debt' : 'Cash'}</div>
+        ${c.ri ? `<div class="stat-cell"><div class="label">Book Value</div><div class="value">${FMT.usdB(c.ri.bv)}</div></div>
+        <div class="stat-cell"><div class="label">Price / Book</div><div class="value">${FMT.x(c.pb)}</div></div>
+        <div class="stat-cell"><div class="label">Return on Equity</div><div class="value">${FMT.pctPlain(c.ri.roe0)}</div></div>` : `<div class="stat-cell"><div class="label">Net ${c.netdebt >= 0 ? 'Debt' : 'Cash'}</div>
           <div class="value" style="color:${c.netdebt >= 0 ? 'var(--text)' : 'var(--green)'}">${FMT.usdB(Math.abs(c.netdebt))}</div></div>
         <div class="stat-cell"><div class="label">Leverage</div><div class="value">${leverage}</div></div>
-        <div class="stat-cell"><div class="label">Net Debt / EV</div><div class="value">${FMT.pctPlain(c.nd_ev)}</div></div>
+        <div class="stat-cell"><div class="label">Net Debt / EV</div><div class="value">${FMT.pctPlain(c.nd_ev)}</div></div>`}
         <div class="stat-cell"><div class="label">Shares Out.</div><div class="value">${FMT.num(c.shares, 2)}B</div></div>
       </div>
-      <p style="font-size:12px;color:var(--text-dim);margin-bottom:26px;">${leverageNote}</p>
+      <p style="font-size:12px;color:var(--text-dim);margin-bottom:26px;">${c.ri ? `Net debt is not shown for ${riKind(c) === 'utility' ? 'a regulated utility, because its regulator sets how much it may borrow and lets it charge customers for the interest' : riKind(c) === 'insurer' ? 'an insurer, because the money it holds belongs largely to policyholders' : 'a bank, because borrowing and lending is the business itself'}.` : leverageNote}</p>
 
       <h4 style="font-family:var(--font-display);font-size:19px;font-weight:400;color:var(--text);letter-spacing:-.01em;margin-bottom:16px;">Cash Flow Bridge</h4>
       <div class="card" style="margin-bottom:20px;">
         <div class="fin-row"><span>Trailing revenue</span><span class="mono">${FMT.usdB(c.rev)}</span></div>
-        <div class="fin-row"><span>× Free cash flow margin</span><span class="mono">${FMT.pctPlain(c.m0)}</span></div>
-        <div class="fin-row fin-row-total"><span>Trailing free cash flow</span><span class="mono">${FMT.usdB(c.ttm_fcf)}</span></div>
+        <div class="fin-row"><span>× Cash margin</span><span class="mono">${FMT.pctPlain(c.m0)}</span></div>
+        <div class="fin-row fin-row-total"><span>Cash flow the model values</span><span class="mono">${FMT.usdB(c.ttm_fcf)}</span></div>
         <div class="fin-row" style="margin-top:12px"><span>Year-5 forecast revenue</span><span class="mono">${FMT.usdB(y5.rev)}</span></div>
         <div class="fin-row"><span>× Year-5 margin</span><span class="mono">${FMT.pctPlain(c.m1)}</span></div>
-        <div class="fin-row fin-row-total"><span>Year-5 free cash flow</span><span class="mono">${FMT.usdB(y5.fcf)}</span></div>
+        <div class="fin-row fin-row-total"><span>Year-5 cash flow</span><span class="mono">${FMT.usdB(y5.fcf)}</span></div>
         <div class="fin-row" style="margin-top:12px;color:var(--text-dim)">
           <span>Implied growth in cash flow</span>
           <span class="mono">${FMT.pct(c.ttm_fcf > 0 ? y5.fcf / c.ttm_fcf - 1 : 0)}</span></div>

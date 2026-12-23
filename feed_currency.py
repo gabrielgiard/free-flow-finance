@@ -32,7 +32,7 @@ def _of(cur, tickers):
 
 # Currency the feed quotes the market value in.
 MCAP_CUR = {
-    **_of("CAD", "RY TD BMO BNS MFC SLF ENB CNQ SU CP CNI BCE TU TRI AEM B NTR FNV"),
+    **_of("CAD", "RY TD BMO BNS MFC SLF ENB CNQ SU CP CNI BCE TU TRI AEM B NTR FNV CLS"),
     **_of("GBP", "HSBC SHEL RIO GSK VOD UL BP RELX BTI DEO BCS LYG NWG PUK HLN NGG AZN"),
     **_of("EUR", "ASML SAP RACE STM PHG NOK DB RYAAY"),
     **_of("CHF", "NVS UBS ALC LOGI"), **_of("AUD", "BHP WDS"),
@@ -68,7 +68,22 @@ SHARES_PIN = {"BN": 2.2377}    # Q3 2026 release, weighted average, Class A
 
 # Growth that came from buying another company, which does not repeat. These
 # keep the forecast written in companies/*.py.
-MERGER = {"OMC"}               # Interpublic, closed Nov 2025; organic growth was 7% in Q3 2026
+MERGER = {
+    "OMC",      # Interpublic, closed Nov 2025; organic growth was 7% in Q3 2026
+    "KMB",      # Kenvue, Nov 2026
+    "SKYD",     # Warner Bros. Discovery, Oct 2026
+    "WAT",      # Becton Dickinson's biosciences and diagnostics, Feb 2026
+    "DVN",      # Coterra, May 2026
+    "VMRK",     # AvalonBay and Equity Residential, 2026
+    "GPN",      # Worldpay, Jan 2026
+    "FITB", "HBAN",                     # Comerica; Cadence and Veritex
+    "BKR",      # Chart, Jul 2026
+    "CLX",      # Gojo, Apr 2026
+    "AMCR",     # Berry Global, Apr 2025
+    "NRG",      # LS Power's plants, early 2026
+    "HONA", "FDXF", "VYLR", "HON",      # split up in 2026
+    "SWKS", "KDP", "CHTR", "FDX", "APTV",
+}
 
 REV_TOLERANCE = 0.20       # a converted revenue further than this from the stored one is not used
 NET_DEBT_NOISE = 0.02      # of market value
@@ -101,7 +116,11 @@ def _num(v):
 def fix(ticker, got, stored, fx):
     """One feed entry, converted. `stored` is the company as written in companies/*.py."""
     g = dict(got)
-    cur = got.get("cur") or MCAP_CUR.get(ticker, "USD")      # fetch_fundamentals saves "cur" from now on
+    # The table first. The feed also names a currency, but it says "USD" for
+    # companies whose market value it then gives in Swiss francs or pounds:
+    # trusting it on 20 December 2026 gave Novartis 16% too few shares and
+    # AstraZeneca 22% too few.
+    cur = MCAP_CUR.get(ticker) or got.get("cur") or "USD"
     if cur in fx and cur != "USD" and _num(g.get("mcap")):
         g["mcap"] = g["mcap"] * fx[cur]
     # Net debt is the feed's enterprise value minus its market value: two large
@@ -113,6 +132,8 @@ def fix(ticker, got, stored, fx):
     other = False
     if cur == "USD" and all(_num(x) and x > 0 for x in (g.get("mcap"), stored.get("shares"), stored.get("price"))):
         other = not 0.2 <= g["mcap"] / (stored["shares"] * stored["price"]) <= 5
+    if g.pop("fcf_from", None) == "ratio" and (cur != "USD" or other or ticker in REV_CUR or ticker in PER_ADR):
+        g.pop("fcf", None)      # price-to-cash-flow ratios mix currencies for foreign shares
     if cur != "USD" or other or ticker in REV_CUR:
         g.pop("netdebt", None)
     elif _num(nd) and _num(old) and _num(g.get("mcap")) and abs(nd - old) < NET_DEBT_NOISE * g["mcap"]:

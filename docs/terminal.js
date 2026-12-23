@@ -46,7 +46,7 @@ const FF_TERM_CORE = (function () {
     REL:  { sec: false, name: 'Relative value',    help: 'Growth against upside for a sector, as a scatter' },
     CMP:  { sec: false, name: 'Compare',           help: 'Two companies side by side: CMP AAPL MSFT' },
     CAL:  { sec: false, name: 'Earnings calendar', help: 'Who reports in the next weeks' },
-    WIRE: { sec: false, name: 'News wire',         help: 'The latest news across all 600 companies' },
+    WIRE: { sec: false, name: 'News wire',         help: 'The latest news across every company' },
     WL:   { sec: false, name: 'Watchlist',         help: 'Your starred companies' },
     PORT: { sec: false, name: 'Portfolio',         help: 'Your holdings against fair value' },
     HELP: { sec: false, name: 'Help',              help: 'Every function and shortcut' },
@@ -275,7 +275,7 @@ const FF_TERM_CORE = (function () {
     evfcf: { k: 'EV / FCF', u: 'x', get: c => (c.ev_fcf > 0 ? c.ev_fcf : null) },
     evs:   { k: 'EV / sales', u: 'x', get: c => c.ev_sales },
     g:     { k: '5-yr revenue growth', u: '%', get: c => (c.cagr5 == null ? null : c.cagr5 * 100) },
-    m:     { k: 'FCF margin', u: '%', get: c => (c.m0 == null ? null : c.m0 * 100) },
+    m:     { k: 'Cash margin', u: '%', get: c => (c.m0 == null ? null : c.m0 * 100) },
     wacc:  { k: 'Discount rate', u: '%', get: c => c.wacc * 100 },
     tv:    { k: 'Value after year 10', u: '%', get: c => c.tv_pct },
     pb:    { k: 'Price / book', u: 'x', get: c => (c.pb > 0 ? c.pb : null) },
@@ -295,7 +295,7 @@ const FF_TERM_CORE = (function () {
   /* SCR arguments -> { filters: [...], sort, desc, limit, errors }.
      Filters: metric>n  metric<n  metric>=n  metric=n  (n may end in %, B, T)
               sec:semis  rating:buy  rating:buy+ (Buy or better)  name:bank
-              bank (banks and insurers only)                          */
+              bank (banks and insurers only)  sp500 (index members)      */
   function parseScreen(args, sectors) {
     const out = { filters: [], sort: 'up', desc: true, limit: 100, errors: [] };
     const secKeys = (sectors || []).map(s => s.k);
@@ -336,6 +336,7 @@ const FF_TERM_CORE = (function () {
         continue;
       }
       if (/^(bank|banks|insurers?)$/i.test(a)) { out.filters.push({ k: 'bank', op: '=', v: true }); continue; }
+      if (/^(sp500|s&p500|sp)$/i.test(a)) { out.filters.push({ k: 'sp500', op: '=', v: true }); continue; }
       if (/^(buy\+|buys)$/i.test(a)) { out.filters.push({ k: 'rating', op: '=', v: 'Buy+' }); continue; }
       out.errors.push(`didn’t understand “${a}”`);
     }
@@ -346,7 +347,8 @@ const FF_TERM_CORE = (function () {
     const x = ctx || {};
     const pass = c => spec.filters.every(f => {
       if (f.k === 'sec') return c.sec === f.v;
-      if (f.k === 'bank') return !!c.ri;
+      if (f.k === 'bank') return !!c.ri && c.ri.kind !== 'utility';
+      if (f.k === 'sp500') return !!c.sp;
       if (f.k === 'name') return (c.n + ' ' + c.t).toLowerCase().includes(f.v);
       if (f.k === 'rating') return f.v === 'Buy+' ? (c.rating === 'Buy' || c.rating === 'Strong Buy') : c.rating === f.v;
       const v = METRICS[f.k].get(c, x);
@@ -371,7 +373,7 @@ const FF_TERM_CORE = (function () {
   }
 
   /* A cap-weighted index of the whole library from the price histories,
-     rebased to 100 a year ago: "the FreeFlow 600". Each company's weight is
+     rebased to 100 a year ago: the FreeFlow index. Each company's weight is
      its market cap; days where a company has no close carry its last one. */
   function composite(companies, hist) {
     const series = [];
@@ -519,7 +521,7 @@ function tPx(v) { return v == null || isNaN(v) ? '—' : FMT.usd(v, v >= 1000 ? 
 function tRate(r) { return `<span class="tr-r ${ratingClass(r)}">${tEsc(r)}</span>`; }
 function tSecName(k) { const s = FF_DATA.sectors.find(x => x.k === k); return s ? s.n : k; }
 function tSecShort(k) {
-  return ({ semis: 'Semis', software: 'Software', health: 'Health', financials: 'Financials', consumer: 'Consumer', energy: 'Energy & Mat.', industrials: 'Industrials', frontier: 'Frontier tech', telecom: 'Telecom & Media', global: 'Global', autos: 'Autos' })[k] || tSecName(k);
+  return ({ semis: 'Semis', software: 'Software', health: 'Health', financials: 'Financials', consumer: 'Consumer', energy: 'Energy & Mat.', realestate: 'Real Estate', utilities: 'Utilities', industrials: 'Industrials', frontier: 'Frontier tech', telecom: 'Telecom & Media', global: 'Global', autos: 'Autos' })[k] || tSecName(k);
 }
 function tLink(t, inner) { return `<a class="tl" href="#/terminal/${encodeURIComponent(t)}" data-t="${tEsc(t)}">${inner || tEsc(t)}</a>`; }
 function tPriceDate() {
@@ -1010,7 +1012,8 @@ function termSuggest() {
       .concat([{ code: 'sec:', note: 'sector: ' + FF_DATA.sectors.map(s => s.k).join(', '), ins: 'sec:' },
                { code: 'rating:', note: 'strong buy (sb), buy, buy+, hold, reduce, sell', ins: 'rating:' },
                { code: 'sort:', note: 'sort:up  sort:+evfcf (ascending)', ins: 'sort:' },
-               { code: 'bank', note: 'banks and insurers only', ins: 'bank' }]);
+               { code: 'bank', note: 'banks and insurers only', ins: 'bank' },
+               { code: 'sp500', note: 'S&P 500 companies only', ins: 'sp500' }]);
     items = fields.filter(f => !lk || f.code.startsWith(lk.replace(/[<>=].*$/, ''))).slice(0, 9);
   } else if (last) {
     const up = last.toUpperCase();
@@ -1251,7 +1254,7 @@ function termQuotes() {
   let html = '';
   if (comp && comp.v.length > 1) {
     const v = comp.v, ch = v[v.length - 1] / v[v.length - 2] - 1;
-    html += `<button type="button" class="tq" data-run="MKT" title="The FreeFlow 600: every company in the library as one index"><b>FF600</b><span>${v[v.length - 1].toFixed(2)}</span><i class="${tCls(ch)}">${tPct(ch, 2)}</i></button>`;
+    html += `<button type="button" class="tq" data-run="MKT" title="The FreeFlow index: every company in the library as one"><b>FFALL</b><span>${v[v.length - 1].toFixed(2)}</span><i class="${tCls(ch)}">${tPct(ch, 2)}</i></button>`;
   }
   for (const k of keys) {
     const s = tMk(k);
@@ -1644,7 +1647,7 @@ TFN.OV = {
           <a class="tbtn" href="#/company/${encodeURIComponent(c.t)}">Research page ↗</a>
         </div>
       </div>
-      <div class="tov-meta">${tEsc(c.exch || '')}${c.hq ? ' · ' + tEsc(c.hq) : ''} · ${tEsc(tSecName(c.sec))}${c.ri ? ` · <span class="tchip">${c.ri.kind === 'insurer' ? 'Insurer' : 'Bank'} model</span>` : ''}</div>
+      <div class="tov-meta">${tEsc(c.exch || '')}${c.hq ? ' · ' + tEsc(c.hq) : ''} · ${tEsc(tSecName(c.sec))}${c.ri ? ` · <span class="tchip">${riName(c)} model</span>` : ''}</div>
       <div class="tov-fv">
         <div><span>${intrinsicName(c)} fair value</span><b>${fvStr(d.fv)}</b><em class="${tCls(d.upside)}">${tPct(d.upside, 1)}</em>${tRate(d.rating)}</div>
         ${mx ? `<div><span>Peer multiples</span><b>${fvStr(mx.fv)}</b><em class="${tCls(mx.upside)}">${tPct(mx.upside, 1)}</em>${tRate(mx.rating)}</div>` : ''}
@@ -1656,8 +1659,8 @@ TFN.OV = {
         ['Market cap', FMT.usdB(c.mcap)],
         ['Enterprise value', FMT.usdB(c.ev_now)],
         c.ri ? ['Book value / share', tPx(c.bvps)] : ['Revenue', FMT.usdB(c.rev)],
-        c.ri ? ['Price / book', FMT.x(c.pb, 2)] : ['Free cash flow', FMT.usdB(c.ttm_fcf)],
-        c.ri ? ['Return on equity', FMT.pctPlain(c.ri.roe0)] : ['FCF margin', FMT.pctPlain(c.m0)],
+        c.ri ? ['Price / book', FMT.x(c.pb, 2)] : ['Free cash flow', FMT.usdB(repFcf(c))],
+        c.ri ? ['Return on equity', FMT.pctPlain(c.ri.roe0)] : ['Cash margin', FMT.pctPlain(c.m0)],
         ['FCF yield', FMT.pctPlain(c.fcf_yield)],
         ['EV / sales', FMT.x(c.ev_sales)],
         ['EV / FCF', c.ev_fcf > 0 ? FMT.x(c.ev_fcf) : 'n/m'],
@@ -1668,7 +1671,7 @@ TFN.OV = {
         c.ceo ? ['CEO', tEsc(c.ceo)] : null,
         c.founded ? ['Founded', tEsc(c.founded)] : null,
       ])}
-      ${c.pctl ? `<div class="tpms">${tH('Rank in sector', 'percentile')}${pm('m0', 'FCF margin')}${pm('fcf_yield', 'FCF yield')}${pm('cagr5', 'Growth')}${pm('rule40', 'Rule of 40')}${pm('upside', 'Upside')}</div>` : ''}
+      ${c.pctl ? `<div class="tpms">${tH('Rank in sector', 'percentile')}${pm('m0', 'Cash margin')}${pm('fcf_yield', 'FCF yield')}${pm('cagr5', 'Growth')}${pm('rule40', 'Rule of 40')}${pm('upside', 'Upside')}</div>` : ''}
       ${e ? `<p class="tov-earn"><b>Next report</b> ${tEsc(typeof earnDay === 'function' ? earnDay(e.d, true) : e.d)}${typeof earnWhen === 'function' && earnWhen(e.h) ? ', ' + earnWhen(e.h) : ''}${typeof earnRel === 'function' ? ` <span class="tdim">(${tEsc(earnRel(e.d))})</span>` : ''} · <a href="#" data-run="${tEsc(c.t)} EARN">EARN</a></p>` : ''}
       <p class="tdesc">${tEsc(c.desc || '')}</p>
     </div>`;
@@ -1773,7 +1776,7 @@ TFN.DCF = {
       const e = c.erm;
       const rows = e.rows || [];
       return `<div class="tdcf">
-        <p class="tlead">Excess-return model: what the ${c.ri.kind === 'insurer' ? 'insurer' : 'bank'} earns above its ${FMT.pctPlain(e.ke)} cost of equity, on a book that grows with retained profit. Fair value <b>${fvStr(d.fv)}</b> against a price of ${tPx(c.price)} (${tPct(d.upside, 1)}).</p>
+        <p class="tlead">Excess-return model: what the ${riKind(c)} earns above its ${FMT.pctPlain(e.ke)} cost of equity, on a book that grows with retained profit. Fair value <b>${fvStr(d.fv)}</b> against a price of ${tPx(c.price)} (${tPct(d.upside, 1)}).</p>
         ${tH('Projection', '$ billions')}
         <div class="tt-wrap"><table class="tt"><thead><tr><th class="l">Year</th><th>Book</th><th>ROE</th><th>Profit</th><th>Equity charge</th><th>Excess return</th><th>Disc.</th><th>PV</th></tr></thead><tbody>
           ${rows.map(r => `<tr class="${r.stage === 2 ? 's2' : ''}"><td class="l">${r.y}</td><td>${tNum(r.bv, 1)}</td><td>${FMT.pctPlain(r.roe)}</td><td>${tNum(r.ni, 1)}</td><td>${tNum(r.charge, 1)}</td><td class="${tCls(r.ri)}">${tNum(r.ri, 1)}</td><td>${r.df.toFixed(3)}</td><td>${tNum(r.pv, 1)}</td></tr>`).join('')}
@@ -1841,7 +1844,7 @@ TFN.FIN = {
           ['Cost of equity', FMT.pctPlain(c.wacc)], ['Fair P/B', c.erm ? FMT.x(c.erm.pb_fair, 2) : '—'],
           ['Market cap', FMT.usdB(c.mcap)], ['FCF yield', FMT.pctPlain(c.fcf_yield)],
         ]) : tKV([
-          ['Revenue', FMT.usdB(c.rev)], ['Free cash flow', FMT.usdB(c.ttm_fcf)],
+          ['Revenue', FMT.usdB(c.rev)], ['Free cash flow', FMT.usdB(repFcf(c))],
           ['FCF margin now', FMT.pctPlain(c.m0)], ['by year 5', FMT.pctPlain(c.m1)],
           ['Rule of 40', c.rule40 != null ? c.rule40.toFixed(0) : '—', 'Growth plus margin; 40 is the usual bar'],
           ['5-yr growth', FMT.pctPlain(c.cagr5)],
@@ -2074,7 +2077,7 @@ TFN.SCR = {
         <p class="tlead">Type <code>SCR</code> and conditions, for example <code>SCR up&gt;20 sec:semis fcfy&gt;3</code>. Conditions all have to hold; <code>sort:</code> picks the order (<code>sort:+evfcf</code> for smallest first).</p>
         ${tH('Try one')}
         <div class="tex">${TSCR_EXAMPLES.map(([q, l]) => `<button type="button" data-run="${tEsc(q)}"><code>${tEsc(q.slice(4))}</code><span>${tEsc(l)}</span></button>`).join('')}</div>
-        ${tH('Fields')}<p class="tsmall tfields">${fieldList} · <code>sec:</code> ${FF_DATA.sectors.map(s => s.k).join(', ')} · <code>rating:</code> sb, buy, buy+, hold, reduce, sell · <code>bank</code> · <code>name:</code></p>
+        ${tH('Fields')}<p class="tsmall tfields">${fieldList} · <code>sec:</code> ${FF_DATA.sectors.map(s => s.k).join(', ')} · <code>rating:</code> sb, buy, buy+, hold, reduce, sell · <code>bank</code> · <code>sp500</code> · <code>name:</code></p>
       </div>`;
     }
     const spec = FF_TERM_CORE.parseScreen(args, FF_DATA.sectors);
@@ -2150,7 +2153,7 @@ TFN.CMP = {
       ['Market cap', c => c.mcap, FMT.usdB, 0], ['Fair value', c => dcfOf(c).fv, fvStr, 0],
       ['Upside', c => dcfOf(c).upside, v => tPct(v, 1), 1], ['Peer-multiple upside', c => (c.mx ? c.mx.upside : null), v => tPct(v, 1), 1],
       ['Rating', c => dcfOf(c).rating, v => tRate(v), 0], ['EV / sales', c => c.ev_sales, v => FMT.x(v), -1], ['EV / FCF', c => (c.ev_fcf > 0 ? c.ev_fcf : null), v => (v == null ? 'n/m' : FMT.x(v)), -1],
-      ['FCF yield', c => c.fcf_yield, v => FMT.pctPlain(v), 1], ['5-yr growth', c => c.cagr5, v => FMT.pctPlain(v), 1], ['FCF margin', c => c.m0, v => FMT.pctPlain(v), 1],
+      ['FCF yield', c => c.fcf_yield, v => FMT.pctPlain(v), 1], ['5-yr growth', c => c.cagr5, v => FMT.pctPlain(v), 1], ['Cash margin', c => c.m0, v => FMT.pctPlain(v), 1],
       ['Rule of 40', c => c.rule40, v => (v == null ? '—' : v.toFixed(0)), 1], ['Discount rate', c => c.wacc, v => FMT.pctPlain(v), 0], ['Value after yr 10', c => (c.tv_pct != null ? c.tv_pct / 100 : null), v => FMT.pctPlain(v, 0), 0],
       ['Quality scores', c => (c.scores ? tAvg(c.scores) : null), v => (v == null ? '—' : v.toFixed(1) + ' / 5'), 1],
     ];
@@ -2281,7 +2284,7 @@ function homeTermHTML() {
         <div class="htm-screen" aria-hidden="true">
           <div class="htm-bar"><b>FF</b><span class="htm-in">&gt; NVDA DCF<i></i></span><em>${FF_DATA.companies.length} cos</em></div>
           <div class="htm-grid">
-            <div><h6>MKT <span>FreeFlow 600</span></h6>${ff ? tSpark(ff, '#b9a3f5') : ''}<p><b>${ff ? ff[ff.length - 1].toFixed(2) : '—'}</b> <span class="${tCls(ffCh)}">${tPct(ffCh, 2)}</span></p></div>
+            <div><h6>MKT <span>FreeFlow ${FF_DATA.companies.length}</span></h6>${ff ? tSpark(ff, '#b9a3f5') : ''}<p><b>${ff ? ff[ff.length - 1].toFixed(2) : '—'}</b> <span class="${tCls(ffCh)}">${tPct(ffCh, 2)}</span></p></div>
             <div><h6>OV <span>${tEsc(nv.t)}</span></h6><p class="htm-px">${tPx(nv.price)}</p><p>Fair value <b class="gold">${fvStr(d.fv)}</b></p><p><span class="${tCls(d.upside)}">${tPct(d.upside, 1)}</span> ${tRate(d.rating)}</p></div>
             <div><h6>MOV <span>1 day</span></h6>${movers.map(r => `<p class="htm-row"><b>${tEsc(r.c.t)}</b><span class="${tCls(r.v)}">${tPct(r.v, 1)}</span></p>`).join('')}</div>
             <div><h6>HEAT <span>largest</span></h6><div class="htm-heat">${tiles}</div></div>
@@ -2560,7 +2563,7 @@ TFN.MKT = {
       ${anyMk ? tMon('Equities <span>1 day</span>', tMonRows(['^GSPC', '^IXIC', '^DJI', '^RUT', '^STOXX50E', '^FTSE', '^GDAXI', '^N225', '^HSI', '^VIX'])) : ''}
       ${anyMk ? tMon('Rates · FX <span>1 day</span>', tMonRows(['^IRX', '^FVX', '^TNX', '^TYX', 'DX-Y.NYB', 'EURUSD=X', 'JPY=X', 'GBPUSD=X', 'BTC-USD'])) : ''}
       ${anyMk ? tMon('Commodities <span>1 day</span>', tMonRows(['CL=F', 'BZ=F', 'NG=F', 'GC=F', 'SI=F', 'HG=F', 'ZW=F', 'KC=F'])) : ''}
-      ${tMon(`FreeFlow 600 <span>all ${cs.length} companies, cap-weighted</span>`, `<div class="tbar">${tSeg('r', r, TRANGES, 'Range')}</div><div class="tc-fig xs" data-chart></div>
+      ${tMon(`FreeFlow index <span>all ${cs.length} companies, cap-weighted</span>`, `<div class="tbar">${tSeg('r', r, TRANGES, 'Range')}</div><div class="tc-fig xs" data-chart></div>
         ${tKV([['Library value', FMT.usdB((m.total_mcap || 0) * 1000)], ['Median upside', `<span class="${tCls(m.median_upside)}">${tPct(m.median_upside, 1)}</span>`],
           ['Below fair value', `${below}/${cs.length}`], up + dn ? ['Breadth', `<span class="up">${up}▲</span> <span class="dn">${dn}▼</span>`] : null,
           ['Buy or better', `<span class="up">${m.n_buy != null ? m.n_buy : '—'}</span>`], ['Sell or Reduce', `<span class="dn">${m.n_sell != null ? m.n_sell : '—'}</span>`]])}`, 'wide')}
@@ -2577,7 +2580,7 @@ TFN.MKT = {
     if (!comp) { fig.innerHTML = tEmpty('The index fills in once price history is available.'); return; }
     const sl = tSlice({ x: comp.t, v: comp.v }, (p.opt || {}).r || '12');
     const base = sl.v[0];
-    tChart(fig, { x: sl.x, series: [{ v: sl.v.map(v => v / base * 100), color: TCOL.line, name: 'FF600', area: true }], fmt: v => v.toFixed(2), label: 'FreeFlow 600 index' });
+    tChart(fig, { x: sl.x, series: [{ v: sl.v.map(v => v / base * 100), color: TCOL.line, name: 'FreeFlow index', area: true }], fmt: v => v.toFixed(2), label: 'FreeFlow index' });
   },
 };
 

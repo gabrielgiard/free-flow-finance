@@ -42,6 +42,7 @@ MODEL_UPDATES = [
     ("2026-10-31", "Q3 2026 earnings review: results, guidance, catalysts and street views refreshed for every company that has reported"),
     (None, "Banks and insurers now valued on book value and return on equity (excess-return model); 100 global companies added"),
     (None, "December 2026 review: foreign market values and revenue converted to dollars, net debt and cash margins corrected, commodity forecasts no longer extend a boom year"),
+    (None, "Every S&P 500 company added. Figures for about 290 companies checked against their latest results; the cash flow valued is now before interest and after pay in shares; fast growth fades sooner"),
 ]
 
 MOVE = 0.01          # record a new point when fair value moves 1% or more

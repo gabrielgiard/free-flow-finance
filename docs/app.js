@@ -58,6 +58,8 @@ function renderRoute(opts) {
   else if (route === 'factors' && typeof viewFactors === 'function') { html = viewFactors(); navKey = 'factors'; }
   else if (route === 'returns' && typeof viewReturns === 'function') { html = viewReturns(); navKey = 'returns'; }
   else if (route === 'data' && typeof viewData === 'function') { html = viewData(); navKey = 'data'; }
+  else if (route === 'sp500' && typeof viewSp500 === 'function') { html = viewSp500(); navKey = 'sp500'; }
+  else if (route === 'build' && typeof viewBuild === 'function') { html = viewBuild(); navKey = 'build'; }
   else if (route === 'start' && typeof viewStart === 'function') { html = viewStart(); navKey = 'start'; }
   else if (route === 'tearsheet' && arg && typeof viewTearsheet === 'function') { html = viewTearsheet(decodeURIComponent(arg)); navKey = 'tearsheet'; }
   else { html = view404(); }
@@ -77,6 +79,7 @@ function renderRoute(opts) {
   markScrollRegions();
   mountPriceCharts(APP);
   mountCasePanels(APP);
+  if (typeof FF_LBO !== 'undefined') FF_LBO.mount(APP);
   mountPortfolio(APP);
   mountHomeHero(APP);
   mountTabInk(APP);
@@ -92,6 +95,8 @@ function renderRoute(opts) {
   if (typeof mountTerminal === 'function') mountTerminal(APP);
   if (typeof mountLab === 'function') { mountLab(APP); labPageTitle(route, arg ? decodeURIComponent(arg) : null); }
   if (typeof mountFactors === 'function') mountFactors(APP);
+  if (typeof mountSp500 === 'function') mountSp500(APP);
+  if (typeof mountBuild === 'function') mountBuild(APP);
   if (typeof mountStart === 'function') mountStart(APP);
   if (typeof mountReturns === 'function') mountReturns(APP);
   if (typeof mountData === 'function') mountData(APP);
@@ -210,6 +215,10 @@ function buildSidebar() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
         Home
       </div>
+      <div class="sb-link" data-route="sp500" data-navlink="sp500">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M9 19V5M14 19v-7M19 19V7M3 21h18"/></svg>
+        S&amp;P 500
+      </div>
       <div class="sb-link" data-route="screener" data-navlink="screener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
         Screener
@@ -229,6 +238,10 @@ function buildSidebar() {
       <div class="sb-link" data-route="portfolio" data-navlink="portfolio">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 019.5 4h5A1.5 1.5 0 0116 5.5V7M3 12h18"/></svg>
         Portfolio
+      </div>
+      <div class="sb-link" data-route="build" data-navlink="build">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1-4L16 5l3 3L8 19zM13.5 7.5l3 3"/></svg>
+        DCF Builder
       </div>
       <div class="sb-link" data-route="track-record" data-navlink="track-record">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3 9 4-18 3 9h4"/></svg>
@@ -344,20 +357,34 @@ function closeMobileNav() { document.querySelector('.main-nav')?.classList.remov
 const searchInput = document.getElementById('search-input');
 const searchResults = document.getElementById('search-results');
 
+/* sectors and pages people look for by name */
+const SEARCH_SECTORS = { semis: 'semiconductors chips ai hardware', software: 'software internet tech technology', health: 'healthcare pharma pharmaceuticals drugs biotech', financials: 'financials banks insurers insurance', consumer: 'consumer retail luxury food restaurants', realestate: 'real estate reits property landlords', utilities: 'utilities utility power electricity water', energy: 'energy oil gas materials mining chemicals', industrials: 'industrials defence defense aerospace', autos: 'autos cars carmakers mobility', global: 'global emerging markets', telecom: 'telecom media', frontier: 'frontier high-momentum momentum' };
+const SEARCH_PAGES = [['sp500', 'What is the S&P 500 worth?', 's&p 500 sp500 sp 500 index market'], ['build', 'DCF Builder', 'dcf builder build model calculator valuation'], ['screener', 'Stock screener', 'screener screen filter'], ['stress', 'Stress lab', 'stress lab scenario rates'], ['map', 'Market map', 'market map heatmap'], ['methodology', 'How the models work', 'methodology method how'], ['earnings', 'Earnings calendar', 'earnings calendar'], ['learn', 'Learn', 'learn guide glossary'], ['portfolio', 'Portfolio', 'portfolio watchlist'], ['terminal', 'Terminal', 'terminal']];
+function searchPlaces(q) {
+  if (q.length < 3) return [];
+  const hit = words => words.startsWith(q) || words.includes(' ' + q);
+  return [...FF_DATA.sectors.filter(s => hit(`${s.n.toLowerCase()} ${SEARCH_SECTORS[s.k] || ''}`)).map(s => [`sector/${s.k}`, s.n, `${s.count} companies`]),
+    ...SEARCH_PAGES.filter(p => hit(p[2])).map(p => [p[0], p[1], 'Page'])].slice(0, 3);
+}
 function runSearch(q) {
   q = q.trim().toLowerCase();
   if (!q) { closeSearch(); return; }
-  const hits = searchCompanies(q, 8);
-  if (!hits.length) {
+  const hits = searchCompanies(q, 8), places = searchPlaces(q);
+  if (places.length) {
+    searchResults.innerHTML = places.map(p => `<a class="sr-item" href="#/${p[0]}"><span class="sr-tick">→</span><span class="sr-name">${escapeHtml(p[1])}</span><span class="sr-kind">${p[2]}</span></a>`).join('') + hits.map(srCompany).join('');
+  } else if (!hits.length) {
     searchResults.innerHTML = `<div class="sr-item" style="color:var(--text-dim);cursor:default;">No matches for "${escapeHtml(q)}"</div>`;
   } else {
-    searchResults.innerHTML = hits.map(c => `
+    searchResults.innerHTML = hits.map(srCompany).join('');
+  }
+  searchResults.classList.add('open');
+}
+function srCompany(c) {
+  return `
       <div class="sr-item" data-route="company" data-ticker="${c.t}">
         <span class="sr-tick">${c.t}</span><span class="sr-name">${c.n}</span>
         <span class="sr-rating rating-pill ${ratingClass(c.rating)}">${c.rating}</span>
-      </div>`).join('');
-  }
-  searchResults.classList.add('open');
+      </div>`;
 }
 function closeSearch() { searchResults?.classList.remove('open'); }
 
@@ -493,7 +520,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-screen-reset]')) {
     SCREEN.sectors.clear(); SCREEN.ratings.clear();
     SCREEN.upsideMin = SCREEN.mcapMin = SCREEN.evsMax = SCREEN.fcfyMin = null;
-    SCREEN.netCashOnly = SCREEN.hideLow = false;
+    SCREEN.netCashOnly = SCREEN.hideLow = SCREEN.belowLbo = SCREEN.spOnly = false;
     renderRoute();
     return;
   }
@@ -575,6 +602,8 @@ function updateCanonical(navKey, arg) {
     link.href = base + 'company/' + decodeURIComponent(arg) + '/';
   } else if (navKey === 'sector' && arg) {
     link.href = base + 'sector/' + arg + '/';
+  } else if (navKey === 'sp500') {
+    link.href = base + 'sector/sp-500/';
   } else {
     link.href = base;
   }

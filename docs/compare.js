@@ -168,7 +168,7 @@ function cmpTableHTML(a, b) {
     ['Profitability', [
       ['Free cash flow margin today', c => c.m0, c => pct(c.m0, 0)],
       ['Margin we model in year 5', c => c.m1, c => pct(c.m1, 0)],
-      ['Free cash flow, past 12 months', c => c.ttm_fcf, c => FMT.usdB(c.ttm_fcf)],
+      ['Free cash flow, past 12 months', c => repFcf(c), c => FMT.usdB(repFcf(c))],
     ]],
     ['Price tag', [
       ['EV / Sales', c => c.ev_sales, c => x(c.ev_sales)],

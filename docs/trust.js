@@ -35,7 +35,8 @@ const FF_TRUST = (() => {
       else if (w > 0.75) hit(10, 'The gap between the bear and bull cases is wide.');
     }
     if (!c.ri) {
-      if (c.dcf && c.dcf.ev > 0 && d.fv > 0 && c.netdebt / c.dcf.ev > 0.6) hit(25, 'Debt takes most of what the business is worth, so a small change in the forecast moves the share value a lot.');
+      const ev = d.fv * c.shares + c.netdebt;      // the DCF's enterprise value
+      if (ev > 0 && d.fv > 0 && c.netdebt / ev > 0.6) hit(25, 'Debt takes most of what the business is worth, so a small change in the forecast moves the share value a lot.');
       if (c.m0 <= 0) hit(20, 'The company does not generate cash yet, so the value rests on a turnaround.');
       else if (c.m0 < 0.04) hit(10, 'Cash margins are very thin, so a one-point error matters a lot.');
       if (c.sec === 'energy' && c.growth[0] >= 0.12 && c.growth[c.growth.length - 1] >= 0.08) hit(25, 'Recent revenue growth comes with a commodity upswing, and the forecast carries much of it forward for five years. Upswings rarely last that long.');
@@ -151,7 +152,7 @@ function trustPanelHTML(c) {
       ${c.ri ? '' : '<a class="section-link" href="#/expectations">Compare with every other company</a>'}
     </div>
     <div class="tr-col">
-      <div class="tr-odds"><b>${shown}</b><span>of ${FF_TRUST.RUNS.toLocaleString('en-US')} runs of the ${c.ri ? 'bank and insurer model' : 'DCF'} come out above today's price</span></div>
+      <div class="tr-odds"><b>${shown}</b><span>of ${FF_TRUST.RUNS.toLocaleString('en-US')} runs of the ${c.ri ? 'book-value model' : 'DCF'} come out above today's price</span></div>
       ${oddsSVG(o, c.price)}
       <p class="tr-note">Each run nudges ${c.ri ? 'return on equity, the cost of equity and terminal growth' : 'growth, margin, discount rate and terminal growth'} at random. Eight in ten land between ${FMT.usd(Math.max(0, o.p10), 0)} and ${FMT.usd(Math.max(0, o.p90), 0)}. This is the spread of our model, not a forecast of the share price.</p>
     </div>
@@ -203,7 +204,7 @@ function expBodyHTML() {
     <div class="card ex-card"><div class="ex-y">Yearly growth the price implies</div><div class="ex-plot">${expPlotHTML(rows)}<div class="ex-tip" hidden></div></div></div>
     <div class="ex-two"><div><h2>Priced for the most</h2><p class="sub">The share price needs far more growth than we forecast.</p>${expTableHTML(of(s.filter(r => gap(r) > 0)))}</div>
     <div><h2>Priced for the least</h2><p class="sub">We forecast far more growth than the price needs.</p>${expTableHTML(of([...s].reverse().filter(r => gap(r) < 0)))}</div></div>
-    <p class="tr-note">${hid ? `${hid} not shown: banks and insurers (their pages show an implied return on equity instead), companies no growth rate can explain${EXPUI.low ? '' : ', and fair values we rate low confidence'}. ` : ''}Growth outside the chart's range sits on its edge.</p>`;
+    <p class="tr-note">${hid ? `${hid} not shown: banks, insurers and regulated utilities (their pages show an implied return on equity instead), companies no growth rate can explain${EXPUI.low ? '' : ', and fair values we rate low confidence'}. ` : ''}Growth outside the chart's range sits on its edge.</p>`;
 }
 function viewExpectations() {
   return `<section class="co-hero"><div class="wrap">

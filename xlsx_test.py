@@ -124,7 +124,7 @@ def main():
     if every:
         picks = [c["t"] for c in cos]
     else:
-        picks = ["NVDA", "AAPL", "JPM", "KO", "C", "PGR", "SOFI", "XOM", "TSLA", "MSTR", "IONQ", "RIVN", "ENB", "CRM", "BRK.B",
+        picks = ["NVDA", "AAPL", "JPM", "KO", "C", "PGR", "SOFI", "XOM", "TSLA", "MSTR", "IONQ", "RIVN", "ENB", "CRM", "BRK.B", "DUK", "PLD",
                  "SNDK", "CBRS", "QBTS", "MUFG", "DAL", "GRAB", "005930", "LLY", "MRNA", "TGT", "BE", "JOBY"]
         picks = [t for t in picks if t in by]
     tmp = tempfile.mkdtemp(prefix="ffxl_")
@@ -162,7 +162,7 @@ def main():
             check(f"{tag}: no formula errors", False, bad[:5])
         # 2b. banks and insurers: the Bank model sheet is the headline model
         if c.get("ri") and j["rate"] == 1:
-            bm = wb["Bank model"]
+            bm = wb["Utility model" if c["ri"]["kind"] == "utility" else "Bank model"]
             r = c["ri"]
             ke, tg = c["wacc"], c["tg"]
             args = {1: (r["roe1"] - 0.02, ke + 0.005, max(tg - 0.005, 0)), 2: (r["roe1"], ke, tg),

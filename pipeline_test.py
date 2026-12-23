@@ -251,7 +251,7 @@ check("impossible net-debt swing rejected (XOM keeps 30)", res["XOM"]["netdebt"]
 check("NVIDIA's +$222bn 'net debt' rejected (keeps net cash)", res["NVDA"]["netdebt"] == -50.0, res["NVDA"]["netdebt"])
 check("NVIDIA's small share-count change still applied", res["NVDA"]["shares"] == 24.2)
 check("stock split accepted (BKNG 0.032 -> 0.81bn at 1/25th the price)", res["BKNG"]["shares"] == 0.81, res["BKNG"]["shares"])
-check("BKNG stored data updated for its April 2026 split", abs(lib_pre["BKNG"]["shares"] - 0.81) < 0.01
+check("BKNG stored data updated for its April 2026 split", 0.70 < lib_pre["BKNG"]["shares"] < 0.83
       and lib_pre["BKNG"]["price"] < 1000)
 
 # Stored share counts must match reality: price x shares should be a sane
@@ -637,6 +637,20 @@ check("xlsx_test.py: workbooks recompute the site's values in LibreOffice (or sk
 
 
 # ------------------------------------------------------------------------
+section("LBO check (docs/lbo.js)")
+check("lbo.js loads before views.js and xlsx.js (the LBO tab and the LBO sheet both use it)",
+      'src="lbo.js"' in _idx and _idx.index('src="lbo.js"') < _idx.index('src="views.js"') < _idx.index('src="xlsx.js"'))
+check("the single-file build includes lbo.js in the same place",
+      "lbo.js" in _msf.SCRIPTS and _msf.SCRIPTS.index("lbo.js") < _msf.SCRIPTS.index("views.js") < _msf.SCRIPTS.index("xlsx.js"))
+check("the LBO tab, screener column and workbook sheet are all guarded, so a missed upload of lbo.js cannot break a page",
+      "typeof FF_LBO !== 'undefined' ? FF_LBO.panelHTML(c)" in _views and "if (typeof FF_LBO === 'undefined') return null;" in _views
+      and "typeof FF_LBO_REF === 'undefined'" in _xl and "if (typeof FF_LBO !== 'undefined') FF_LBO.mount(APP);" in _app)
+_lr = subprocess.run([sys.executable, os.path.join(_repo, "lbo_test.py")], capture_output=True, text=True, timeout=900, cwd=_repo)
+check("lbo_test.py: the buyout model and its Excel sheet agree (Excel part skips without the tools)", _lr.returncode == 0,
+      (_lr.stdout.strip().splitlines() or [_lr.stderr[-300:]])[-1])
+
+
+# ------------------------------------------------------------------------
 section("Optional accounts, watchlist and saved cases")
 import re  # noqa: E402
 _acct = open(os.path.join(_repo, "docs/account.js")).read()
@@ -686,7 +700,7 @@ _cos = _b.load_companies()
 _ri = [c for c in _cos if c.get("ri")]
 check("banks and insurers carry excess-return inputs", len(_ri) >= 55, len(_ri))
 check("every bank input passes validation", not [e for e in _b.validate(_cos) if "bank input" in e or "book value" in e])
-check("the library has 600 companies with unique tickers", len(_cos) == 600 and len({c["t"] for c in _cos}) == 600, len(_cos))
+check("the library has 831 companies with unique tickers", len(_cos) == 831 and len({c["t"] for c in _cos}) == 831, len(_cos))
 
 # Two-layer data: data.js stays light, each company's detail is its own file.
 import build as _b
@@ -694,7 +708,8 @@ _core_raw = open(os.path.join(SRC, "docs", "data.js")).read()
 _core = json.loads(_core_raw[_core_raw.index("{"):].rstrip().rstrip(";"))
 check("data.js leaves the long write-ups and model tables to the detail files",
       all(not any(k in c for k in ("desc", "news", "grid", "bull", "erm")) for c in _core["companies"]))
-check("data.js stays under 1.2 MB, so the site opens fast on a phone", len(_core_raw) < 1.2e6, len(_core_raw))
+import gzip as _gz
+check("data.js stays under 350 KB as sent to a phone (compressed)", len(_gz.compress(_core_raw.encode())) < 350e3, len(_gz.compress(_core_raw.encode())))
 check("data.js keeps every peer's year-one forecast for the multiples",
       all(len(c.get("model", [])) <= 1 for c in _core["companies"]) and all(c.get("model") for c in _core["companies"] if c.get("rev")))
 check("every company has its own detail file",

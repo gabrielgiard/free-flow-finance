@@ -225,7 +225,11 @@ def build(c):
     base, bull, bear = scenarios(c)
     fv, price = base["per_share"], c["price"]
     upside = fv / price - 1 if price else 0
+    # ttm_fcf is the cash flow the model values: before interest, after pay in
+    # shares (build.owner_cash). fcf_rep is what the company reports.
     ttm_fcf = c["rev"] * c["m0"]
+    br = c.get("br") or {}
+    fcf_rep = c["rev"] * br.get("act", br.get("rep", c["m0"]))
     mcap = price * c["shares"]
     ev_now = mcap + c["netdebt"]
     out = dict(c)
@@ -240,7 +244,8 @@ def build(c):
         "mcap": round(mcap, 1),
         "ev_now": round(ev_now, 1),
         "ttm_fcf": _r(ttm_fcf, 2),
-        "fcf_yield": round(ttm_fcf / mcap, 4) if mcap else 0,
+        "fcf_rep": _r(fcf_rep, 2),
+        "fcf_yield": round(fcf_rep / mcap, 4) if mcap else 0,
         "ev_sales": round(ev_now / c["rev"], 2) if c["rev"] else 0,
         "ev_fcf": round(ev_now / ttm_fcf, 1) if ttm_fcf else 0,
         "cagr5": round(_compound(c["growth"]) ** 0.2 - 1, 4),

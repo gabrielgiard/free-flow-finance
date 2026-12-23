@@ -5,8 +5,8 @@ the fix for the staleness that kept coming back: the previous version only
 re-downloaded a chart once it was more than four days old, so on a normal day
 it fetched nothing, the chart froze, and -- because the site's price is the
 chart's last point -- the price froze with it. It caught up every few days
-and then froze again. Now there is no skip: ~240 calls a day, about three
-minutes, and every chart ends at the latest close.
+and then froze again. Now there is no skip: one call per
+series a day, about a second each, and every chart ends at the latest close.
 
 Sources, tried in order per symbol:
 
@@ -62,6 +62,8 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 MAX_POINTS = 260          # about one trading year
 YAHOO_PAUSE = 0.6         # unofficial endpoint; stay gentle
 TWELVE_PAUSE = 8.0        # free tier allows 8 calls/minute
+TWELVE_MAX = 60           # at most this many backup calls a run (8 minutes); the
+                          # rest get the day's quote instead of a new chart
 HISTORY_PATH = os.path.join(HERE, "docs", "history.js")
 PRICES_PATH = os.path.join(HERE, "prices.json")
 
@@ -92,7 +94,8 @@ YAHOO_ONLY = tuple(s for s in MARKET if s.startswith("^") or "=" in s or "-" in 
 # exchange suffixes. Each entry is (Yahoo symbol, rough FX rate to USD):
 # Yahoo quotes each listing in its LOCAL currency, so Samsung comes back in
 # won at ~76,500, which fed in as dollars is a $451 trillion market cap.
-from foreign_listings import FOREIGN_LISTINGS, fetch_rates, to_usd   # noqa: E402
+from foreign_listings import (FOREIGN_LISTINGS, fetch_rates, to_usd,   # noqa: E402
+                              us_symbol, yahoo_symbol)
 
 # Home-exchange listings (see foreign_listings.py): ticker -> (Yahoo symbol,
 # multiplier to US dollars). The multipliers start at fallback rates and are
@@ -323,6 +326,31 @@ def top_up_from_quotes(hist):
     return added
 
 
+# ------------------------------------------------------ once per run only --
+
+MARK = os.path.join(HERE, ".charts-done.json")      # never committed
+MARK_HOURS = 3
+
+
+def just_done():
+    """Series already downloaded in the last few hours, on this machine."""
+    try:
+        if time.time() - os.path.getmtime(MARK) > MARK_HOURS * 3600:
+            return set()
+        d = json.load(open(MARK))
+        return set(d["series"]) if d.get("day") == cal.last_close_date().isoformat() else set()
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return set()
+
+
+def mark_done(series):
+    try:
+        with open(MARK, "w") as f:
+            json.dump({"day": cal.last_close_date().isoformat(), "series": sorted(series)}, f)
+    except OSError:
+        pass
+
+
 # ------------------------------------------------------------------ main --
 
 def main():
@@ -365,6 +393,14 @@ def main():
         targets = list(dict.fromkeys(targets))          # de-duplicate, keep order
         if limit:
             targets = targets[:limit]
+        # fetch_prices.py downloads the charts at the start of the daily run;
+        # when the workflow then calls this script, only the misses are left.
+        done = just_done()
+        if done and not limit:
+            left = [t for t in targets if t not in done]
+            print(f"{len(targets) - len(left)} series were downloaded earlier in this run; "
+                  f"{len(left)} left to try again.")
+            targets = left
 
         print(f"Refreshing {len(targets)} series (Yahoo first, Twelve Data as backup).\n")
         by_source = {"yahoo": 0, "twelve": 0}
@@ -375,9 +411,10 @@ def main():
             return (r[1][-1], None) if r and r[1] else (None, e)
         use_live_rates(last_close)
 
+        got, twelve_calls = set(done), 0
         for i, sym in enumerate(targets, 1):
             res = err = None
-            ysym, fx = FOREIGN.get(sym, (sym, 1.0))
+            ysym, fx = FOREIGN.get(sym, (yahoo_symbol(sym), 1.0))
             if not yahoo_dead:
                 res, err = from_yahoo(ysym)
                 time.sleep(YAHOO_PAUSE)
@@ -394,8 +431,9 @@ def main():
                 if res:
                     by_source["yahoo"] += 1
 
-            if not res and sym not in FOREIGN and sym not in YAHOO_ONLY:
-                res, err2 = from_twelve(sym, key)
+            if not res and sym not in FOREIGN and sym not in YAHOO_ONLY and twelve_calls < TWELVE_MAX:
+                twelve_calls += 1
+                res, err2 = from_twelve(us_symbol(sym), key)
                 if res:
                     by_source["twelve"] += 1
                 else:
@@ -410,6 +448,7 @@ def main():
                 if fx != 1.0:
                     vals = [round(v * fx, 2) for v in vals]
                 hist[sym] = encode(dates, vals)
+                got.add(sym)
             else:
                 failures.append(f"{sym}: {err}")
 
@@ -427,6 +466,8 @@ def main():
                 print("  - " + f_)
             if len(failures) > 10:
                 print(f"  ... and {len(failures) - 10} more")
+
+        mark_done(got)
 
     n = top_up_from_quotes(hist)
     if n:

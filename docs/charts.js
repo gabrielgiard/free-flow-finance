@@ -298,13 +298,12 @@ function historyEmptyState(key) {
   // fault; "1 of 3 days recorded" reads like a system that's working.
   const days = (typeof FF_HISTORY !== 'undefined' && FF_HISTORY[key]
                 && Array.isArray(FF_HISTORY[key].c)) ? FF_HISTORY[key].c.length : 0;
-  const detail = `No closing prices recorded yet. The first one arrives the next
-       time your daily update runs, and the chart appears with it.`;
+  const detail = `The price history for this company arrives with the next daily update.`;
   return `<div style="border:1px dashed var(--line);border-radius:var(--radius);
       padding:26px 24px;text-align:center;color:var(--text-dim);font-size:12.5px;line-height:1.7">
-      <div style="color:var(--text-muted);margin-bottom:6px">Price chart is building up.</div>
+      <div style="color:var(--text-muted);margin-bottom:6px">No price chart yet</div>
       ${detail}<br>
-      Nothing to do — it fills in on its own. Every valuation on this page already works.
+      Everything else on this page already works.
     </div>`;
 }
 
@@ -855,6 +854,8 @@ const SECTOR_ICONS = {
   health: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>`,
   financials: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V9l4-3 4 3v12M13 21V4l4-1v18"/></svg>`,
   consumer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>`,
+  realestate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V8l7-4v17M11 21V10h9v11M2 21h20"/><path d="M7 11h1M7 14h1M7 17h1M14.5 13.5h2M14.5 17h2"/></svg>`,
+  utilities: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 21l3-18h2l3 18M9 15h6M9.8 10h4.4M4 8h16M6 8v3M18 8v3"/></svg>`,
   energy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>`,
   industrials: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>`,
   autos: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16l1.5-5A2 2 0 017.4 9.5h9.2A2 2 0 0118.5 11L20 16"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></svg>`,

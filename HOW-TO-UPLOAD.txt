@@ -1,35 +1,51 @@
-FreeFlow update: right numbers, and what you would earn (20 December 2026)
+FreeFlow update: 831 companies and the whole S&P 500 (23 December 2026)
 
-This one includes everything from the private betas since 17 December, so it
-is the only package you need to upload.
+This replaces everything from last night. If you never uploaded last night's
+files, ignore them: this package already has the good parts. It also includes
+the LBO model, so the open LBO pull request on GitHub can be closed.
 
 What's new
-  About 85 companies corrected. The data feed gives foreign companies in their
-  own currency, and the site read it as dollars. TELUS showed +98%, BCE +162%
-  and Haleon -94%. Oil, gas and mining forecasts no longer extend a boom year.
-  Five-Year Return: what a buyer today would earn, and where it comes from.
-  Use our data: the whole library as a spreadsheet, as JSON, and as cards that
-  other websites can show.
-  From the betas: Your First Valuation, Scorecard, Stress Lab, tear sheets and
-  the quick finder (Ctrl K).
-  The earnings calendar fills itself. You no longer need to edit the workflow.
+  - 231 new companies, 831 in total, including every company in the S&P 500.
+    New Real Estate section, and Utilities & Power now has its own section.
+  - New page "What is the S&P 500 worth?": it values all 500 companies, adds
+    them up and compares the result with the index. Three sliders value all 500
+    again as you move them.
+  - New page "DCF Builder": value any company, or start from one of the 831.
+    The model is saved in the link, so people can share it.
+  - The LBO model: a tab on every company page, a sheet in the Excel download,
+    a screener filter.
+  - Numbers reviewed: revenue, shares, net debt and free cash flow were compared
+    with company filings. Several were wrong on the live site.
+  - The valuation now adds back interest and takes off pay in shares. Each
+    company page shows these steps. About 220 ratings change because of this;
+    the Track Record page says so.
+  - The search box also finds sections ("banks", "reits") and pages.
+  - The daily update downloads each price once instead of twice, so it still
+    fits GitHub's time limit with 831 companies.
 
-Step 1. Upload the files
+How to upload (5 minutes, then about 35 minutes of waiting)
   1. Unzip this file. You get a folder called "freeflow-update".
-  2. Open your free-flow-finance repository on github.com.
+  2. Open your FreeFlow Finance repository on github.com.
   3. Click "Add file", then "Upload files".
-  4. Open the "freeflow-update" folder, select EVERYTHING inside it (not the
-     folder itself) and drag it onto the GitHub page.
-  5. Click "Commit changes".
+  4. Open the "freeflow-update" folder on your computer, select EVERYTHING inside
+     it (not the folder itself) and drag it onto the GitHub page. Wait until
+     every file is listed.
+  5. Scroll down, write "831 companies" in the box, click "Commit changes".
+  6. Click the "Actions" tab, click "Update prices and rebuild site" on the left,
+     then "Run workflow" on the right, then the green "Run workflow".
+     This run downloads everything for the new companies, so give it about
+     35 minutes. Until it finishes, the site keeps showing the old 600.
+  7. When there is a green tick, wait two minutes and open the site. Check that:
+       - the home page says 831 companies
+       - "What is the S&P 500 worth?" opens
+       - searching "Welltower" opens a page with a price chart
+     If you still see the old version, reload with Ctrl+Shift+R (Cmd+Shift+R on
+     a Mac).
 
-Step 2. Rebuild the site
-  Click "Actions", then "Update prices and rebuild site", then "Run workflow",
-  then the green "Run workflow". It can take 35 minutes.
-  Don't skip this: the corrected numbers only appear after it runs.
+If something looks wrong
+  Cloudflare can put yesterday's site back in one click: open your
+  free-flow-finance project on dash.cloudflare.com, click "Deployments", click
+  the three dots next to an older one, then "Rollback to this deployment".
+  Then tell me what you saw.
 
-Step 3. Check three things
-  1. TELUS (TU) shows a Sell, not a Buy.
-  2. More > Earnings calendar lists dates.
-  3. free-flow-finance.pages.dev/data.csv downloads a file.
-
-To undo everything: open the commit on GitHub and click "Revert".
+You don't need to upload HOW-TO-UPLOAD.txt (it does no harm if you do).

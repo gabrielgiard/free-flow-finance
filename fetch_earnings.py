@@ -85,6 +85,8 @@ def main():
     lookup = {t: t for t in tickers}
     lookup.update({t.replace(".", "-"): t for t in tickers if "." in t})
     lookup.update({t.replace(".", ""): t for t in tickers if "." in t})
+    from foreign_listings import US_SYMBOL
+    lookup.update({sym: t for t, sym in US_SYMBOL.items() if t in tickers})
     lookup.update({alias: t for t, alias in QUOTE_ALIASES.items() if t in tickers})
 
     today = dt.date.today()

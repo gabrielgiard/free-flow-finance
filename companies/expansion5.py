@@ -322,7 +322,7 @@ EXPANSION5 = [
       (4, 3, 3, 5)),
 
     # ===================== ENERGY, UTILITIES & MATERIALS =====================
-    C("CEG", "Constellation Energy Corporation", "energy", "Baltimore, Maryland, USA", 2022,
+    C("CEG", "Constellation Energy Corporation", "utilities", "Baltimore, Maryland, USA", 2022,
       "Joe Dominguez", "Nasdaq", 340.00, 0.36, 20.0, 30.0,
       [0.20, 0.10, 0.08, 0.07, 0.06], 0.08, 0.15, 0.085, 0.025,
       "Spun off from Exelon in February 2022. Joe Dominguez has been chief executive since the separation. Constellation owns the largest fleet of nuclear power plants in the United States, which run around the clock and emit no carbon, making them highly sought after by technology companies powering AI data centres. It has signed long-term deals with Microsoft, including restarting a reactor at Three Mile Island, and with Meta. It completed the acquisition of Calpine, the largest US gas-fired generator, in January 2026.",
@@ -337,7 +337,7 @@ EXPANSION5 = [
       "Quarterly results, new data centre contracts, Calpine integration, power prices, Crane restart.",
       (4, 4, 3, 5)),
 
-    C("VST", "Vistra Corp.", "energy", "Irving, Texas, USA", 2016,
+    C("VST", "Vistra Corp.", "utilities", "Irving, Texas, USA", 2016,
       "Jim Burke", "NYSE", 200.00, 0.34, 17.0, 20.0,
       [0.10, 0.08, 0.07, 0.06, 0.05], 0.15, 0.18, 0.090, 0.025,
       "Emerged in 2016 from the bankruptcy of Energy Future Holdings, the former TXU. Jim Burke has been chief executive since 2022. Vistra is one of the largest US power generators, with gas, coal and nuclear plants, mainly in Texas and the eastern PJM market, plus TXU Energy, a large electricity retailer. Its 2024 acquisition of Energy Harbor made it the second-largest owner of US nuclear plants, and it has signed power supply deals for data centres.",
@@ -412,9 +412,9 @@ EXPANSION5 = [
       "Quarterly results, new chief executive's strategy, debt reduction, production growth, oil prices.",
       (3, 2, 2, 3)),
 
-    C("AEP", "American Electric Power Company, Inc.", "energy", "Columbus, Ohio, USA", 1906,
-      "Bill Fehrman", "Nasdaq", 115.00, 0.535, 45.0, 21.0,
-      [0.06, 0.07, 0.07, 0.06, 0.06], 0.14, 0.16, 0.070, 0.025,
+    C("AEP", "American Electric Power Company, Inc.", "utilities", "Columbus, Ohio, USA", 1906,
+      "Bill Fehrman", "Nasdaq", 124.0, 0.5445, 0, 23.61,
+      [0.065, 0.065, 0.062, 0.06, 0.055], 0.06, 0.063, 0.072, 0.025,
       "Traces to 1906. Bill Fehrman has been chief executive since 2024. AEP is one of the largest US electric utilities, serving about 5.6 million customers across 11 states from Ohio to Texas, and owns the largest electricity transmission network in the country. Data centre demand in Ohio, Texas and other states has led it to plan one of the largest capital spending programmes among US utilities.",
       [("Vertically integrated utilities", 55), ("Transmission & distribution", 35), ("Generation & marketing", 10)],
       ["Data centre demand drives strong, regulated rate base growth.",

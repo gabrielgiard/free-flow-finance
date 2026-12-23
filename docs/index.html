@@ -45,6 +45,7 @@
         </button>
         <div class="sector-menu" id="sector-menu"></div>
       </div>
+      <a href="#/sp500" data-nav="sp500">S&amp;P 500</a>
       <a href="#/map" data-nav="map">Map</a>
       <a href="#/screener" data-nav="screener">Screener</a>
       <a href="#/compare" data-nav="compare">Compare</a>
@@ -56,6 +57,7 @@
         </button>
         <div class="sector-menu more-menu" id="more-menu">
           <a href="#/start" data-nav="start"><span class="sm-name">Your first valuation</span><span class="sm-meta">learn by doing, in three minutes</span></a>
+          <a href="#/build" data-nav="build"><span class="sm-name">DCF Builder</span><span class="sm-meta">value any company, even a private one</span></a>
           <a href="#/returns" data-nav="returns"><span class="sm-name">Five-Year Return</span><span class="sm-meta">what a buyer today would earn</span></a>
           <a href="#/factors" data-nav="factors"><span class="sm-name">Scorecard</span><span class="sm-meta">rank companies by what you care about</span></a>
           <a href="#/terminal" data-nav="terminal"><span class="sm-name">Terminal</span><span class="sm-meta">a trading screen for every company</span></a>
@@ -122,6 +124,8 @@
       </div>
       <div>
         <h2>More Sectors</h2>
+        <a href="#/sector/realestate">Real Estate</a>
+        <a href="#/sector/utilities">Utilities &amp; Power</a>
         <a href="#/sector/energy">Energy &amp; Materials</a>
         <a href="#/sector/industrials">Industrials &amp; Defence</a>
         <a href="#/sector/autos">Autos &amp; Mobility</a>
@@ -131,9 +135,11 @@
       </div>
       <div>
         <h2>Site</h2>
+        <a href="#/sp500">What the S&amp;P 500 Is Worth</a>
         <a href="#/map">Market Map</a>
         <a href="#/screener">Stock Screener</a>
         <a href="#/start">Your First Valuation</a>
+        <a href="#/build">DCF Builder</a>
         <a href="#/returns">Five-Year Return</a>
         <a href="#/factors">Scorecard</a>
         <a href="#/stress">Stress Lab</a>
@@ -177,6 +183,7 @@ document.write(FF_DATA.meta && FF_DATA.meta.split
 <script src="charts.js"></script>
 <script src="case.js"></script>
 <script src="multiples.js"></script>
+<script src="lbo.js"></script>
 <script src="interact.js"></script>
 <script src="montecarlo.js"></script>
 <script src="views.js"></script>
@@ -191,6 +198,8 @@ document.write(FF_DATA.meta && FF_DATA.meta.split
 <script src="earnings.js"></script>
 <script src="terminal.js"></script>
 <script src="stress.js"></script>
+<script src="sp500.js"></script>
+<script src="build.js"></script>
 <script src="factors.js"></script>
 <script src="start.js"></script>
 <script src="returns.js"></script>

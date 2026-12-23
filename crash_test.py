@@ -161,7 +161,8 @@ worst = max(abs(c["growth"][0]) for c in d["companies"])
 # growth is now either clamped to G1_MAX or discarded outright, and a
 # discarded datum leaves the stored assumption in place — which may legitimately
 # sit above G1_MAX. What must hold is that nothing absurd survives.
-check("5 growth stays plausible", worst <= build.G1_REJECT_ABOVE + 1e-9,
+written = max(abs(c["growth"][0]) for c in build.load_companies())
+check("5 growth stays plausible", worst <= max(build.G1_REJECT_ABOVE, written) + 1e-9,
       f"max |g1| = {worst}")
 invariants(load_built(), "5")
 

@@ -964,7 +964,7 @@ EXPANSION8 = [
       "Teck merger approvals, copper price, De Beers sale, production guidance.",
       (3, 3, 3, 4)),
 
-    C("ENGI", "Engie S.A.", "energy", "Courbevoie, France", 2008,
+    C("ENGI", "Engie S.A.", "utilities", "Courbevoie, France", 2008,
       "Catherine MacGregor", "Euronext Paris", 25.50, 2.44, 45.0, 84.0,
       [0.00, 0.02, 0.03, 0.03, 0.03], 0.06, 0.07, 0.070, 0.020,
       "Formed in 2008 from the merger of Gaz de France and Suez, and renamed Engie in 2015. Catherine MacGregor has been CEO since 2021. The French state owns about 24%. Engie runs gas networks in France, renewable power (wind, solar, batteries), gas-fired power plants, energy services for businesses and cities, and energy trading. Priced in euros from Paris, converted to dollars.",
@@ -979,7 +979,7 @@ EXPANSION8 = [
       "Renewables additions, French regulatory decisions, power prices, dividend.",
       (3, 3, 3, 4)),
 
-    C("EOAN", "E.ON SE", "energy", "Essen, Germany", 2000,
+    C("EOAN", "E.ON SE", "utilities", "Essen, Germany", 2000,
       "Leonhard Birnbaum", "XETRA", 18.60, 2.61, 50.0, 93.0,
       [0.00, 0.03, 0.04, 0.04, 0.03], 0.035, 0.045, 0.070, 0.020,
       "Formed in 2000 by merging VEBA and VIAG, and since swapping assets with RWE in 2018-19 Europe's largest operator of electricity distribution networks. Leonhard Birnbaum has been CEO since 2021. E.ON runs local power and gas grids in Germany, Sweden, Central Europe and the UK, and supplies energy to about 47 million customers. Priced in euros from Frankfurt, converted to dollars.",
@@ -994,7 +994,7 @@ EXPANSION8 = [
       "German network regulation, capital spending plan, retail margins, dividend.",
       (4, 3, 3, 5)),
 
-    C("RWE", "RWE AG", "energy", "Essen, Germany", 1898,
+    C("RWE", "RWE AG", "utilities", "Essen, Germany", 1898,
       "Markus Krebber", "XETRA", 48.70, 0.744, 18.0, 29.0,
       [0.00, 0.04, 0.05, 0.05, 0.04], 0.08, 0.12, 0.075, 0.020,
       "Founded in Essen in 1898 as Rheinisch-Westfälisches Elektrizitätswerk, and once Germany's biggest coal and lignite generator. Markus Krebber has been CEO since 2021. RWE has turned itself into one of the world's largest renewable-power producers, with offshore wind farms in the UK and Germany, onshore wind and solar in the US and Europe, and batteries, while phasing out coal by 2030. Priced in euros from Frankfurt, converted to dollars.",
@@ -1009,7 +1009,7 @@ EXPANSION8 = [
       "Project returns, US policy, power prices, buybacks.",
       (3, 3, 3, 4)),
 
-    C("SSE", "SSE plc", "energy", "Perth, United Kingdom", 1998,
+    C("SSE", "SSE plc", "utilities", "Perth, United Kingdom", 1998,
       "Martin Pibworth", "London Stock Exchange", 26.60, 1.21, 14.6, 13.3,
       [0.03, 0.05, 0.06, 0.06, 0.05], 0.12, 0.14, 0.070, 0.022,
       "Formed in 1998 by the merger of Scottish Hydro-Electric (founded in 1943 to bring power to the Highlands) and Southern Electric. Martin Pibworth has been CEO since July 2025. SSE owns electricity transmission in northern Scotland, distribution networks in Scotland and southern England, and one of the UK's largest renewable fleets, including stakes in the Dogger Bank offshore wind farm. It raised £2 billion of equity in 2025 to fund grid investment. Priced in pence from London, converted to dollars.",
@@ -1024,7 +1024,7 @@ EXPANSION8 = [
       "Ofgem decisions, renewables output, capital spending, dividend.",
       (4, 4, 3, 4)),
 
-    C("ORSTED", "Ørsted A/S", "energy", "Fredericia, Denmark", 2006,
+    C("ORSTED", "Ørsted A/S", "utilities", "Fredericia, Denmark", 2006,
       "Rasmus Errboe", "Nasdaq Copenhagen", 18.60, 1.3, 14.0, 11.6,
       [-0.05, 0.03, 0.06, 0.06, 0.05], 0.10, 0.20, 0.080, 0.020,
       "Formed in 2006 as DONG Energy from Danish oil and gas companies, and renamed Ørsted in 2017 after selling its fossil-fuel businesses. Rasmus Errboe has been CEO since 2025. The Danish state owns just over half. Ørsted is the world's largest offshore wind developer, with farms in the UK, Germany, Denmark, Taiwan and the US. Hit by rising costs and US policy, it raised about DKK 60 billion of new equity in 2025 and has been selling stakes in projects. Priced in Danish kroner from Copenhagen, converted to dollars.",

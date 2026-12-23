@@ -29,8 +29,9 @@ THE RECIPE, stated once so it can be checked
    it explains something (R-squared of at least 0.05, rising with growth);
    otherwise its weight goes to the other two.
 
-   Banks, insurers, exchanges and asset managers use the equity versions
-   (price / free cash flow), because debt is part of their business.
+   Banks, insurers, exchanges, asset managers and regulated utilities use the
+   equity versions (price / free cash flow), because debt is part of their
+   business. For regulated utilities the cash flow is what they pay out.
 
 3. Value. Each reading's multiple times the company's own cash flow gives an
    enterprise value; the weighted blend, minus net debt, divided by shares,
@@ -58,6 +59,13 @@ import statistics
 
 PEERS = 8
 EQUITY_SECTORS = {"financials"}
+
+
+def by_equity(c):
+    """True if the company is read on price / cash flow rather than enterprise
+    value / cash flow: financials, and every company valued on book value
+    (banks, insurers, regulated utilities)."""
+    return c["sec"] in EQUITY_SECTORS or bool(c.get("ri"))
 BANDS = {"fcf": (0.0, 150.0), "sales": (0.0, 60.0)}
 WEIGHTS = {"ttm": 0.35, "fwd": 0.35, "reg": 0.30}
 MIN_R2 = 0.05
@@ -166,7 +174,7 @@ def regression(c, kind, equity, sector_members):
 
 def value(c, peers, sector_members):
     """The multiples valuation for one company, with all of its working."""
-    equity = c["sec"] in EQUITY_SECTORS
+    equity = by_equity(c)
     kind = "fcf" if c["ttm_fcf"] > 0 else "sales"
     pre = "P/" if equity else "EV/"
     unit = "FCF" if kind == "fcf" else "Sales"
@@ -252,7 +260,9 @@ def apply(companies):
         by_sector.setdefault(c["sec"], []).append(c)
     done = 0
     for c in companies:
-        members = by_sector[c["sec"]]
+        # Only like with like: a power producer's enterprise value says nothing
+        # about a regulated utility read on what it pays its shareholders.
+        members = [p for p in by_sector[c["sec"]] if by_equity(p) == by_equity(c)]
         peers = pick_peers(c, members)
         c["peers"] = [p["t"] for p in peers]
         mx = value(c, peers, members)

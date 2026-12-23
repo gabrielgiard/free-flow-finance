@@ -14,9 +14,18 @@ per company and takes the first that answers:
     2. Twelve Data  800 calls/day, 8/minute. Needs a key.
     3. Yahoo        No key at all. Fragile, so it goes last.
 
-234 companies fits comfortably inside any one of those budgets. All three would
-have to fail simultaneously for prices to stop — and if that happens, the log
-says so loudly rather than quietly serving month-old numbers.
+THE ORDER OF THE DAILY RUN
+
+With 830 companies, asking Finnhub for every price and then Yahoo for every
+chart took longer than GitHub allows. The chart's last point already is the
+latest close, so this script now refreshes the charts first
+(fetch_history.py) and asks the three sources above only for companies whose
+chart did not reach the latest close. If Yahoo is down that is all of them,
+and the site still gets its prices.
+
+On the days when the workflow does not refresh company fundamentals (every day
+but Monday) it also re-reads a slice of them, so each company comes round
+about once a week.
 
     python fetch_prices.py            # normal run
     python fetch_prices.py --test     # check each source on 3 symbols
@@ -45,7 +54,8 @@ OUT = os.path.join(HERE, "prices.json")
 
 # Foreign primaries Finnhub does not cover on the free tier. Yahoo does, using
 # exchange suffixes, with an approximate FX rate to convert to USD.
-from foreign_listings import FOREIGN_LISTINGS, fetch_rates, to_usd   # noqa: E402
+from foreign_listings import (FOREIGN_LISTINGS, fetch_rates, to_usd,   # noqa: E402
+                              us_symbol, yahoo_symbol)
 
 # Home-exchange listings (see foreign_listings.py): ticker -> (Yahoo symbol,
 # multiplier to US dollars). The multipliers start at fallback rates and are
@@ -170,13 +180,13 @@ def price_for(ticker, fh_key, td_key):
             return round(px * fx, 2), "yahoo", None
         return None, None, f"yahoo: {err}"
 
-    px, e1 = from_finnhub(ticker, fh_key)
+    px, e1 = from_finnhub(us_symbol(ticker), fh_key)
     if px:
         return round(px, 2), "finnhub", None
-    px, e2 = from_twelve(ticker, td_key)
+    px, e2 = from_twelve(us_symbol(ticker), td_key)
     if px:
         return round(px, 2), "twelvedata", None
-    px, e3 = from_yahoo(ticker)
+    px, e3 = from_yahoo(yahoo_symbol(ticker))
     if px:
         return round(px, 2), "yahoo", None
     alias = QUOTE_ALIASES.get(ticker)
@@ -185,6 +195,39 @@ def price_for(ticker, fh_key, td_key):
         if px:
             return px, f"{src} ({alias})", None
     return None, None, f"finnhub: {e1}; twelve: {e2}; yahoo: {e3}"
+
+
+def refresh_charts():
+    """Run fetch_history.py's download now. Returns {ticker: last close} for
+    every chart that ends on the latest close; empty if anything goes wrong,
+    in which case every price is asked for one by one as before."""
+    try:
+        import fetch_history as fh
+        args_, sys.argv = sys.argv, sys.argv[:1]
+        try:
+            fh.main()
+        finally:
+            sys.argv = args_
+        day = fh.cal.last_close_date().isoformat()
+        return {k: v["c"][-1] for k, v in fh.load_history().items()
+                if isinstance(v, dict) and v.get("to", "") >= day and v.get("c")
+                and usable_price(v["c"][-1])}
+    except Exception as e:
+        print(f"Charts could not be refreshed first ({type(e).__name__}: {e})")
+        return {}
+
+
+def top_up_fundamentals(fh_key):
+    """A slice of the company fundamentals on the days the workflow's own step
+    is not due. It runs from here because this step has the Finnhub key."""
+    monday = time.gmtime().tm_wday == 0
+    if not fh_key or monday or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        return
+    try:
+        import fetch_fundamentals
+        fetch_fundamentals.refresh(fh_key, fetch_fundamentals.DAILY)
+    except Exception as e:
+        print(f"Fundamentals slice skipped ({type(e).__name__}: {e})")
 
 
 def main():
@@ -213,8 +256,16 @@ def main():
     companies = load_companies()
 
     prices, sources, failures = {}, {}, []
-    use_live_rates(from_yahoo)
-    print(f"Fetching {len(companies)} prices "
+    fresh = {} if "--quotes-only" in args else refresh_charts()
+    for c in companies:
+        if c["t"] in fresh:
+            prices[c["t"]] = round(float(fresh[c["t"]]), 2)
+    if prices:
+        sources["charts"] = len(prices)
+    companies = [c for c in companies if c["t"] not in prices]
+    if companies:
+        use_live_rates(from_yahoo)
+    print(f"\n{len(prices)} prices from fresh charts. Asking for the other {len(companies)} "
           f"(finnhub -> twelvedata -> yahoo)\n")
 
     for i, c in enumerate(companies, 1):
@@ -236,6 +287,8 @@ def main():
         print("Check that your API keys are set and still valid.")
         print("Existing prices are left untouched.")
         return 1
+    # A company nobody could price today keeps yesterday's quote out of the
+    # file on purpose: build.py then uses its chart, which carries its date.
 
     prices["_fetched_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     with open(OUT, "w") as f:
@@ -252,7 +305,7 @@ def main():
 
     # A health signal the workflow can act on: if most companies failed,
     # something systemic is wrong and it should be visible, not buried.
-    if len(failures) > len(companies) * 0.25:
+    if companies and len(failures) > max(20, len(companies) * 0.25):
         print(f"\nWARNING: {len(failures)} of {len(companies)} failed. "
               f"A source may have started blocking. Run --test to check each one.")
     print(f"Wrote {OUT}")
@@ -270,6 +323,7 @@ def main():
                 sys.argv = args_
     except Exception as e:
         print(f"Earnings calendar skipped ({type(e).__name__}: {e})")
+    top_up_fundamentals(fh_key)
     return 0
 
 

@@ -19,7 +19,7 @@ const FF_LAB = (() => {
   const PRESETS = [
     { id: 'rates-up', n: 'Rates rise', s: { r: 1, g: 0, m: 0 }, d: 'Investors ask for one point more return from every company. Nothing about the businesses changes.' },
     { id: 'rates-down', n: 'Rates fall', s: { r: -1, g: 0, m: 0 }, d: 'The required return drops one point. Companies whose cash is far in the future gain most.' },
-    { id: 'recession', n: 'Recession', s: { r: 0, g: -2, m: -10 }, by: { autos: { g: -3, m: -20 }, consumer: { g: -1, m: -8 }, industrials: { g: -2, m: -10 }, financials: { m: -8 } },
+    { id: 'recession', n: 'Recession', s: { r: 0, g: -2, m: -10 }, by: { autos: { g: -3, m: -20 }, consumer: { g: -1, m: -8 }, industrials: { g: -2, m: -10 }, financials: { m: -8 }, realestate: { g: -1, m: 0 }, utilities: { g: 1, m: 8 } },
       d: 'Growth is two points slower for five years and margins are a tenth thinner. Cars, industrials, consumer names and banks are hit harder.' },
     { id: 'ai-slump', n: 'AI spending slump', s: { r: 0, g: 0, m: 0 }, by: { semis: { g: -10, m: -25 }, frontier: { g: -8, m: -15 }, software: { g: -2, m: 0 } },
       d: 'Chip and AI hardware growth is ten points slower each year and margins fall by a quarter. Frontier names suffer too, software a little.' },
@@ -130,7 +130,7 @@ function labOutHTML() {
     <div class="lab-lh"><div><h2>Company by company</h2><p class="sub">Low-confidence fair values are left out of this list.</p></div>
       <div class="pc-ranges" role="group" aria-label="Which companies">${[['hit', 'Hit hardest'], ['safe', 'Hold up best'], ['big', 'Largest']].map(([k, l]) => `<button type="button" class="pc-range${LAB.list === k ? ' on' : ''}" data-lab-list="${k}" aria-pressed="${LAB.list === k}">${l}</button>`).join('')}</div></div>
     ${labMoversHTML(rows)}
-    <p class="tr-note">Each company is revalued with its own DCF, or the excess-return model for banks and insurers, after changing only the inputs shown. Share prices stay where they are. For banks and insurers the growth slider does nothing, because their growth comes from profits they keep. The scenarios are our own round numbers for testing the models. They are not forecasts.</p>`;
+    <p class="tr-note">Each company is revalued with its own DCF, or the excess-return model for banks, insurers and regulated utilities, after changing only the inputs shown. Share prices stay where they are. For banks and insurers the growth slider does nothing, because their growth comes from profits they keep. The scenarios are our own round numbers for testing the models. They are not forecasts.</p>`;
 }
 function viewStress() {
   labRead();
@@ -241,7 +241,7 @@ function viewTearsheet(t) {
   const yrs = e ? e.slice(0, 5) : (c.model || []).slice(0, 5);
   const row = (n, f) => `<tr><th scope="row">${n}</th>${yrs.map(y => `<td>${f(y)}</td>`).join('')}</tr>`;
   const p1 = v => FMT.pctPlain(v);
-  const facts = [['Market value', b(c.mcap)], ['Revenue, 12 months', b(c.rev)], c.ri ? ['Price / book', FMT.x(c.pb, 2)] : ['Free cash flow', b(c.ttm_fcf)], c.ri ? ['Return on equity', p1(c.ri.roe0)] : ['FCF yield', p1(c.fcf_yield)], [c.ri ? 'Cost of equity' : 'Discount rate', p1(c.wacc)], ['Long-term growth', p1(c.tg)], ...(c.ri ? [] : [[c.netdebt >= 0 ? 'Net debt' : 'Net cash', b(Math.abs(c.netdebt))]]), ['Confidence', conf]];
+  const facts = [['Market value', b(c.mcap)], ['Revenue, 12 months', b(c.rev)], c.ri ? ['Price / book', FMT.x(c.pb, 2)] : ['Free cash flow', b(repFcf(c))], c.ri ? ['Return on equity', p1(c.ri.roe0)] : ['FCF yield', p1(c.fcf_yield)], [c.ri ? 'Cost of equity' : 'Discount rate', p1(c.wacc)], ['Long-term growth', p1(c.tg)], ...(c.ri ? [] : [[c.netdebt >= 0 ? 'Net debt' : 'Net cash', b(Math.abs(c.netdebt))]]), ['Confidence', conf]];
   return `<section class="ts-page"><div class="wrap">
     <div class="ts-bar"><a class="co-share" href="#/company/${encodeURIComponent(c.t)}">Back to ${escapeHtml(shortName(c))}</a><button type="button" class="btn btn-violet" data-ts-print>Print or save as PDF</button></div>
     <article class="ts">
@@ -288,7 +288,7 @@ function mountLab(root) {
    Ctrl+K or Cmd+K anywhere (and the button in the header). Companies, pages
    and scenarios in one list; the Terminal keeps its own command line. */
 const QF = { el: null, ix: 0, items: [], back: null };
-const QF_PAGES = [['Your first valuation', 'start'], ['Five-Year Return', 'returns'], ['Scorecard', 'factors'], ['Stress Lab', 'stress'], ['Market map', 'map'], ['Screener', 'screener'], ['Compare two companies', 'compare'], ['Portfolio', 'portfolio'], ['The Daily Ten', 'play'], ['Terminal', 'terminal'], ['Expectations', 'expectations'], ['Earnings calendar', 'earnings'], ['Track record', 'track-record'], ['Methodology', 'methodology'], ['Use our data', 'data'], ['Glossary', 'learn'], ['About', 'about'], ['Privacy', 'privacy']];
+const QF_PAGES = [['What the S&P 500 is worth', 'sp500'], ['DCF Builder', 'build'], ['Your first valuation', 'start'], ['Five-Year Return', 'returns'], ['Scorecard', 'factors'], ['Stress Lab', 'stress'], ['Market map', 'map'], ['Screener', 'screener'], ['Compare two companies', 'compare'], ['Portfolio', 'portfolio'], ['The Daily Ten', 'play'], ['Terminal', 'terminal'], ['Expectations', 'expectations'], ['Earnings calendar', 'earnings'], ['Track record', 'track-record'], ['Methodology', 'methodology'], ['Use our data', 'data'], ['Glossary', 'learn'], ['About', 'about'], ['Privacy', 'privacy']];
 function qfFind(q) {
   const l = q.trim().toLowerCase(), has = n => n.toLowerCase().split(/\s+/).some(w => w.startsWith(l)) || n.toLowerCase().includes(l);
   const pages = QF_PAGES.filter(p => !l || has(p[0])).map(p => ({ n: p[0], m: 'Page', h: '#/' + p[1] }));

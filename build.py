@@ -40,8 +40,14 @@ SECTORS = [
     {"k": "consumer", "n": "Consumer, Retail & Luxury",
      "d": "The companies that sell to households: staples, retailers, restaurants and luxury houses. Slow growing, but with pricing power that compounds quietly.",
      "note": ""},
+    {"k": "realestate", "n": "Real Estate",
+     "d": "The landlords: warehouses, data centres, phone masts, shops, flats, offices, hotels and senior homes. They pay out most of their income, so growth depends on rents, interest rates and what new buildings cost.",
+     "note": "Property trusts write off their buildings every year although the buildings mostly keep their value, so ordinary profit says little. The cash margin used here is adjusted funds from operations (AFFO): what is left after interest and the upkeep of the buildings. AFFO is not an official accounting figure and companies define it slightly differently; ours are estimates for 2026 taken from company guidance and analyst coverage."},
+    {"k": "utilities", "n": "Utilities & Power",
+     "d": "Electricity, gas and water networks, and the companies that generate the power. Dull for thirty years, and suddenly growing because of data centres.",
+     "note": "A regulated utility spends more than it earns for decades, because the regulator lets it earn a set return on everything it builds. Its free cash flow is negative and means nothing, so the regulated American utilities are valued the way banks are: book value today, plus the value of the return on equity above what shareholders require. Power producers and the European groups are valued on cash flow."},
     {"k": "energy", "n": "Energy & Materials",
-     "d": "Oil and gas majors, miners, industrial gases and utilities. Earnings are a function of commodity prices as much as management.",
+     "d": "Oil and gas majors, pipelines, miners, chemicals, packaging and building materials. Earnings are a function of commodity prices as much as management.",
      "note": "Commodity producers are price takers. Our five-year forecasts assume Brent normalises from the elevated 2026 conflict levels, which is why several models show a declining second year."},
     {"k": "industrials", "n": "Industrials & Defence",
      "d": "Aerospace, machinery, defence primes and electrical equipment — the businesses building the physical economy, including the power for the data centres.",
@@ -142,9 +148,13 @@ def load_companies():
     from companies.expansion6 import EXPANSION6
     from companies.expansion7 import EXPANSION7
     from companies.expansion8 import EXPANSION8
+    from companies.expansion9 import EXPANSION9
+    from companies.expansion10 import EXPANSION10
+    from companies.expansion11 import EXPANSION11
     companies = (SEMIS + SOFTWARE + HEALTH + FINANCIALS + CONSUMER
                  + ENERGY + INDUSTRIALS + AUTOS + GLOBAL + FRONTIER + EXPANSION + EXPANSION2 + EXPANSION3
-                 + EXPANSION4 + EXPANSION5 + EXPANSION6 + EXPANSION7 + EXPANSION8)
+                 + EXPANSION4 + EXPANSION5 + EXPANSION6 + EXPANSION7 + EXPANSION8
+                 + EXPANSION9 + EXPANSION10 + EXPANSION11)
     # Recent developments (dated, sourced headlines) for the Thesis tab.
     try:
         from companies.news import NEWS
@@ -152,7 +162,8 @@ def load_companies():
         NEWS = {}
     for c in companies:
         c["news"] = NEWS.get(c["t"], [])
-    # Banks and insurers: inputs for the excess-return model (engine.py).
+    # Banks, insurers and regulated utilities: inputs for the excess-return
+    # model (engine.py).
     from companies.bank_inputs import BANK
     for c in companies:
         if c["t"] in BANK:
@@ -160,7 +171,66 @@ def load_companies():
     # Share counts left behind by splits (share_corrections.py).
     from share_corrections import apply_share_corrections
     apply_share_corrections(companies)
+    # Figures read from company filings (companies/checked.py).
+    apply_checked(companies, {c["t"] for c in EXPANSION9 + EXPANSION10 + EXPANSION11})
+    from companies.sp500 import SP500
+    for c in companies:
+        if c["t"] in SP500:
+            c["sp"] = 1
     return companies
+
+
+def apply_checked(companies, new=()):
+    """Put the figures checked against company filings into the model.
+
+    `new` are the companies whose entry in companies/*.py was itself written
+    from those filings; they get the same protection from odd feed values.
+    c["ck"] is the day the figures were checked, c["_way"] how the cash margin
+    is treated: "keep" (reported cash flow is not a guide), "norm" (starts at
+    the reported margin and returns to a normal one) or None.
+    """
+    from companies.checked import CHECKED, CHECKED_ON, NORMAL, KEEP, KEEP_MARGIN, GROWTH
+    for c in companies:
+        t = c["t"]
+        row = CHECKED.get(t)
+        if row or t in new:
+            c["ck"] = CHECKED_ON
+        if row:
+            price, shares, rev, nd, m = row
+            c["price"], c["shares"] = price, shares
+            if rev:
+                c["rev"] = rev
+            if nd is not None and not c.get("ri"):
+                c["netdebt"] = nd
+            if m is not None and not c.get("ri"):
+                c["_reported"] = m
+                if t not in KEEP:
+                    lift = max(-0.08, min(0.08, c["m1"] - c["m0"]))
+                    c["m0"] = round(max(m, HEAVY_FLOOR), 4)
+                    if c["sec"] not in WRITTEN_SECTORS:
+                        c["m1"] = round(max(c["m0"] + lift, 0.0), 4)
+        if t in KEEP:
+            c["_way"], c["_why"] = "keep", KEEP[t]
+            if t in KEEP_MARGIN:
+                c["m0"], c["m1"] = KEEP_MARGIN[t]
+        if t in NORMAL:
+            c["_way"] = "norm"
+            c["m1"] = NORMAL[t]
+        elif t in new and not c.get("ri") and abs(c["m1"] - c["m0"]) > 0.0105:
+            c["_way"] = "norm"              # a recovery written into the entry
+        if t in GROWTH:
+            a, b = GROWTH[t]
+            c["growth"] = [round(a + (b - a) * i / 4, 4) for i in range(5)]
+            c["_fixed_growth"] = True
+
+
+# Companies in these sectors keep the forecast written in companies/*.py:
+# commodity prices make last year's growth a poor guide, and a property trust's
+# growth is per share while the feed's includes buildings bought with new shares.
+WRITTEN_SECTORS = {"energy", "realestate"}
+# A company in a building boom starts from its reported cash flow, however
+# negative, but no worse than this share of revenue.
+HEAVY_FLOOR = -0.30
 
 
 # A close older than this is not used as a price. Covers a long weekend plus
@@ -315,6 +385,14 @@ def finite(v):
     return v == v and v not in (float("inf"), float("-inf"))
 
 
+CHECKED_SHARES, CHECKED_REVENUE = 0.06, 0.12   # how far the feed may move a checked figure
+
+
+def _checked_recently(c):
+    from companies.checked import VALID_DAYS
+    return bool(c.get("ck")) and _days_old(c["ck"]) <= VALID_DAYS
+
+
 def apply_fundamentals(companies):
     """Overlay real revenue, share count and net debt from fundamentals.json.
 
@@ -349,6 +427,7 @@ def apply_fundamentals(companies):
         got = feed_currency.fix(c["t"], got, c, fx)
         ref = hist_px.get(c["t"])
         ref_px = ref[0] if ref else c.get("price")
+        guard = _checked_recently(c)
 
         # ---- share count: must be on the same basis as the price ----------
         # For a foreign company the feed often reports HOME-market shares,
@@ -364,7 +443,11 @@ def apply_fundamentals(companies):
         mcap = got.get("mcap")
         if finite(v) and finite(mcap) and mcap > 0 and finite(ref_px) and ref_px > 0:
             implied = mcap / ref_px
-            if abs(v / implied - 1) > 0.25:
+            # The feed's own count is right if it is close to the stored one.
+            # Its market value is the weaker number: on 20 December 2026 it
+            # came in Swiss francs and pounds, labelled as dollars.
+            near = finite(c.get("shares")) and c["shares"] > 0 and 0.8 <= v / c["shares"] <= 1.25
+            if abs(v / implied - 1) > 0.25 and not near:
                 share_fixes.append(f"{c['t']} {v:.3f} -> {implied:.3f}")
                 got = dict(got, shares=round(implied, 4))
         v = got.get("shares")
@@ -395,7 +478,7 @@ def apply_fundamentals(companies):
         # takeover) are logged for a human to enter by hand.
         nd = got.get("netdebt")
         if finite(nd):
-            if c.get("sec") == "financials" and c.get("netdebt") == 0:
+            if guard or c.get("ri") or (c.get("sec") == "financials" and c.get("netdebt") == 0):
                 got = {k: x for k, x in got.items() if k != "netdebt"}
             else:
                 limit = max(10.0, 0.35 * (c.get("rev") or 0))
@@ -420,9 +503,15 @@ def apply_fundamentals(companies):
             # Revenue is derived from a per-share figure times a share count,
             # so an error in either multiplies out. If the fetched number is
             # nowhere near the stored one, trust the stored one.
+            if field == "shares" and guard and abs(v / c["shares"] - 1) > CHECKED_SHARES:
+                p = ref_px / c["price"] if finite(ref_px) and c.get("price") else 1
+                if not 0.6 <= v / c["shares"] * p <= 1.6 or 0.8 < p < 1.25:      # not a split
+                    out_of_range.append(f"{c['t']} shares {v:,.3f} vs checked {c['shares']:,.3f}")
+                    continue
             if field == "rev" and finite(c.get("rev")) and c["rev"] > 0:
                 ratio = v / c["rev"]
-                if ratio > MAX_REVENUE_RATIO or ratio < 1 / MAX_REVENUE_RATIO:
+                most = 1 + CHECKED_REVENUE if guard else MAX_REVENUE_RATIO
+                if ratio > most or ratio < 1 / most:
                     out_of_range.append(
                         f"{c['t']} rev {v:,.1f} vs stored {c['rev']:,.1f}")
                     continue
@@ -444,6 +533,9 @@ def apply_fundamentals(companies):
     print(f"Applied fundamentals from {stamp}: "
           f"{applied['rev']} revenue, {applied['shares']} share counts, "
           f"{applied['netdebt']} net debt figures")
+    n = sum(1 for c in companies if _checked_recently(c))
+    print(f"  {n} companies use figures checked against their filings "
+          f"(companies/checked.py); the feed may only adjust those a little")
 
 
 def apply_earnings(companies, meta, today=None):
@@ -610,11 +702,14 @@ def recalibrate_model(companies):
     if not isinstance(fund, dict):
         fund = {}
 
+    import feed_currency
+    fx = feed_currency.rates()
     big_moves, implausible = [], []
     for c in companies:
         got = fund.get(c["t"])
-        if not isinstance(got, dict):
+        if not isinstance(got, dict) or c.get("ri") or c.get("_way") == "keep" or c["sec"] == "realestate":
             continue
+        got = feed_currency.fix(c["t"], got, c, fx)
         rev, fcf = got.get("rev"), got.get("fcf")
         if not (finite(rev) and finite(fcf)) or rev <= 0:
             continue
@@ -634,6 +729,8 @@ def recalibrate_model(companies):
         tolerance = MAX_MARGIN_SHIFT
         if 0 < c["m0"] < 0.10:
             tolerance = max(0.01, c["m0"] * 0.75)
+        if _checked_recently(c):
+            tolerance = min(tolerance, max(0.03, abs(c["m0"]) * 0.3))
         if abs(shift) > tolerance:
             big_moves.append(f"{c['t']:6s} modelled {c['m0']:>6.1%} -> actual {actual:>6.1%}")
             continue
@@ -642,7 +739,7 @@ def recalibrate_model(companies):
         c["m0"] = round(actual, 4)
         # Keep the year-five target above the new starting point if the
         # original model assumed expansion; do not silently invert the thesis.
-        if c["m1"] < c["m0"]:
+        if c["m1"] < c["m0"] and c.get("_way") != "norm":
             c["m1"] = round(c["m0"], 4)
         margin_moved += 1
 
@@ -683,6 +780,79 @@ G1_MAX_STEP = 0.20                # how far year-one growth may move in one run
 FADE_FLOOR = 0.02                 # growth never fades below this by year five
 M1_MAX_EXPANSION = 0.08           # margin may be forecast to expand by 8pp, no more
 MIN_FORECAST_YEARS = 5
+ECONOMY_GROWTH = 0.045            # long-run growth of the economy, inflation included
+NEW_MAX_STEP = 0.06               # tighter step for forecasts written in December 2026
+
+
+def _new_companies(_c={}):
+    if not _c:
+        from companies.expansion9 import EXPANSION9
+        from companies.expansion10 import EXPANSION10
+        from companies.expansion11 import EXPANSION11
+        _c["t"] = {c["t"] for c in EXPANSION9 + EXPANSION10 + EXPANSION11}
+    return _c["t"]
+
+
+def _pinned():
+    from feed_currency import MARGIN_PIN
+    return MARGIN_PIN
+
+
+INTEREST_RATE = 0.045        # average rate companies pay on what they owe
+TAX_RATE = 0.21              # interest is tax-deductible; property trusts pay no tax
+STOCK_PAY_HIGH = 0.10        # the part above this share of sales halves by year five
+
+
+def owner_cash(c):
+    """Turn reported free cash flow into the cash flow the DCF should value.
+
+    Two corrections, both arithmetic:
+
+    1. Interest is added back. Reported free cash flow is what is left AFTER
+       paying interest. The model then subtracts the whole debt from the value,
+       so without this the debt would be charged twice. A company with net cash
+       loses the interest it earns, because the cash itself is added at the end.
+       net debt x 4.5% x (1 - 21% tax) / revenue.
+
+    2. Pay in shares is taken off. Free cash flow leaves it out because no
+       cash moves, but the owners pay for it, through dilution or through the
+       buybacks that hide it. We hold the share count flat, so the cost has to
+       show up here.
+
+    Banks, insurers and regulated utilities are valued on book value and are
+    not touched. Returns a changed copy; c["br"] keeps the steps so the site
+    can show them.
+    """
+    if c.get("ri") or not c.get("rev"):
+        return c
+    from companies.stock_pay import STOCK_PAY
+    out = dict(c)
+    rev = c["rev"]
+    tax = 0.0 if c["sec"] == "realestate" else TAX_RATE
+    grow = 1.0
+    for g in c["growth"]:
+        grow *= 1 + g
+    from companies.checked import INTEREST_ON
+    i0 = INTEREST_ON.get(c["t"], c["netdebt"]) * INTEREST_RATE * (1 - tax) / rev
+    i0 = max(-0.15, min(0.30, i0))
+    i5 = i0 / grow if grow > 0 else i0
+    s0 = min(STOCK_PAY.get(c["t"], 0) / 1000.0 / rev, 0.45)
+    s5 = s0 if s0 <= STOCK_PAY_HIGH else STOCK_PAY_HIGH + (s0 - STOCK_PAY_HIGH) / 2
+    br = {"rep": round(c["m0"], 4), "int": round(i0, 4), "sbc": round(s0, 4)}
+    act = c.get("_reported")
+    if act is not None and abs(act - c["m0"]) > 0.0005:
+        br["act"] = round(act, 4)
+    if c.get("_way"):
+        br["way"] = c["_way"]
+        if c.get("_why"):
+            br["why"] = c["_why"]
+        if c["_way"] == "norm":
+            br["norm"] = c["m1"]
+    out["br"] = br
+    out["m0"] = round(c["m0"] + i0 - s0, 4)
+    out["m1"] = round(c["m1"] + i5 - s5, 4)
+    out["_glide"] = (i5 - i0) - (s5 - s0)
+    return out
 
 
 def sector_long_growth(companies):
@@ -746,19 +916,15 @@ def recalibrate_forecasts(companies):
     # fading it over five years had Exxon growing 19% falling to 11%. They keep
     # the forecast written in companies/*.py, which assumes prices normalise,
     # as the sector note on the site says.
-    written = {c["t"]: ORIGINAL_ASSUMPTIONS.get(c["t"]) for c in companies
-               if c["sec"] == "energy"}
-    for t, o in written.items():
-        if o:
-            c = next(x for x in companies if x["t"] == t)
-            c["growth"], c["m1"] = list(o["growth"]), o["m1"]
+    written = {c["t"] for c in companies if c["sec"] in WRITTEN_SECTORS}
 
     sector_g = sector_long_growth(companies)
 
     # sector median current margin, for the year-five target
     m_buckets = {}
     for c in companies:
-        m_buckets.setdefault(c["sec"], []).append(c["m0"])
+        if not c.get("ri") or c["sec"] == "financials":
+            m_buckets.setdefault(c["sec"], []).append(c["m0"])
     sector_m = {}
     for sec, vals in m_buckets.items():
         vals.sort()
@@ -770,11 +936,13 @@ def recalibrate_forecasts(companies):
 
     for c in companies:
         got = fund.get(c["t"])
-        if not isinstance(got, dict) or written.get(c["t"]):
+        if not isinstance(got, dict) or c["t"] in written:
             continue
 
         # ---- growth path -------------------------------------------------
         g_actual = got.get("growth_ttm")
+        if c.get("_fixed_growth"):
+            g_actual = None
         if finite(g_actual) and abs(g_actual) > G1_REJECT_ABOVE:
             # Not a real growth rate. Keep the stored assumption.
             discarded.append(f"{c['t']:6s} reported growth {g_actual:>8.1%}")
@@ -785,12 +953,20 @@ def recalibrate_forecasts(companies):
             if abs(g1 - g_actual) > 0.001:
                 clamped.append(f"{c['t']:6s} growth {g_actual:>7.1%} clamped to {g1:>6.1%}")
             # do not let one print swing the whole forecast
-            if g1 - old_g1 > G1_MAX_STEP:
-                g1 = old_g1 + G1_MAX_STEP
-            elif old_g1 - g1 > G1_MAX_STEP:
-                g1 = old_g1 - G1_MAX_STEP
+            step = NEW_MAX_STEP if c["t"] in _new_companies() else G1_MAX_STEP
+            if g1 - old_g1 > step:
+                g1 = old_g1 + step
+            elif old_g1 - g1 > step:
+                g1 = old_g1 - step
 
-            target = sector_g.get(c["sec"], 0.05)
+            # Fast growth fades: halfway to the economy's own growth by year
+            # five, and never far above what this company has managed itself.
+            target = (sector_g.get(c["sec"], 0.05) + ECONOMY_GROWTH) / 2
+            own = got.get("growth_long")
+            if finite(own) and own > 0:                 # negative: it sold a division
+                target = min(target, max(own + 0.02, 0.03))
+            if g1 > 0.08:
+                target = min(target, 0.75 * g1)
             target = max(FADE_FLOOR, min(g1, target))   # never fade upward
             path = []
             for yr in range(MIN_FORECAST_YEARS):
@@ -802,10 +978,20 @@ def recalibrate_forecasts(companies):
                 grown += 1
 
         # ---- year-five margin target -------------------------------------
+        if c.get("ri") or c.get("_way") or c["t"] in _pinned():
+            continue
         peer_m = sector_m.get(c["sec"], c["m0"])
         gap = peer_m - c["m0"]
         # Close a third of the gap to the sector, bounded either way.
         move = max(-M1_MAX_EXPANSION, min(M1_MAX_EXPANSION, gap / 3.0))
+        # A drug distributor or a grocer earning 2% does not turn into a drug
+        # maker because they share a sector page, and the frontier group has no
+        # typical margin at all.
+        rep = (c.get("br") or {}).get("rep", c["m0"])
+        if 0 < rep < 0.10 and peer_m > 2.5 * c["m0"]:
+            move = 0.0
+        if c["sec"] == "frontier":
+            move = c["m1"] - c["m0"] - c.get("_glide", 0.0)
 
         # Thin-margin businesses need a much tighter bound. A health insurer
         # or drug distributor earns ~2% on enormous revenue, so moving its
@@ -816,7 +1002,9 @@ def recalibrate_forecasts(companies):
             cap = max(0.004, c["m0"] * 0.35)   # at most a third of the margin
             move = max(-cap, min(cap, move))
 
-        new_m1 = round(c["m0"] + move, 4)
+        # Interest is a fixed bill, so its share of a growing revenue shrinks;
+        # a very high stock-pay bill is assumed to come down (see owner_cash).
+        new_m1 = round(c["m0"] + move + c.get("_glide", 0.0), 4)
         # a company already earning well should not be forecast into losses
         if new_m1 > 0 and abs(new_m1 - c["m1"]) > 0.002:
             c["m1"] = new_m1
@@ -878,8 +1066,8 @@ def validate(companies):
             errors.append(f"{t}: needs at least 2 thesis points and 2 risks")
         r = c.get("ri")
         if r is not None:
-            if not (isinstance(r, dict) and r.get("kind") in ("bank", "insurer")):
-                errors.append(f"{t}: bank inputs need kind 'bank' or 'insurer'")
+            if not (isinstance(r, dict) and r.get("kind") in ("bank", "insurer", "utility")):
+                errors.append(f"{t}: bank inputs need kind 'bank', 'insurer' or 'utility'")
             else:
                 if not (0 < r.get("bv", 0) < 2000):
                     errors.append(f"{t}: book value {r.get('bv')} ($B) is out of range")
@@ -893,7 +1081,8 @@ def validate(companies):
 # Shares that genuinely trade above $900 (no split pending): the warning
 # below would only be noise for these.
 HIGH_PRICED = {"BKNG", "ASML", "MELI", "AZO", "FICO", "RMS", "CSU", "ADYEN", "RHM",
-               "LONN", "MUV2", "GS", "BLK"}
+               "LONN", "MUV2", "GS", "BLK", "NVR", "MTD", "EQIX", "GWW", "TDG", "LLY", "KLAC", "MPWR",
+               "FCNCA", "MCK", "REGN", "SNDK"}
 
 
 def warn_implausible(companies):
@@ -935,7 +1124,7 @@ TRACK_RECORD_PATH = os.path.join(HERE, "docs", "track-record.js")
 # everything for the pages that need every company in full (the terminal, the
 # Daily Ten, Compare). Splitting cut the first download by about 80%.
 DETAIL_FIELDS = ("mx", "model", "desc", "news", "grid", "bull", "risks",
-                 "erm", "street", "cat")
+                 "erm", "street", "cat", "segs", "dcf")
 # What the lists need from the multiples model; the rest of it is detail.
 MX_SUMMARY = ("fv", "fv_bear", "fv_bull", "upside", "up_bear", "up_bull",
               "rating", "kind", "basis", "sales_only")
@@ -950,7 +1139,9 @@ def detail_file_name(ticker):
 def split_company(c):
     """(core, detail) for one company. Core keeps the first model year: the
     multiples on other companies' pages use every peer's year-one forecast."""
-    core = {k: v for k, v in c.items() if k not in DETAIL_FIELDS}
+    core = {k: v for k, v in c.items() if k not in DETAIL_FIELDS and k != "ipo"}
+    if core.get("ck"):
+        core["ck"] = 1              # the day itself is in meta.ck
     detail = {k: c[k] for k in DETAIL_FIELDS if k in c}
     if c.get("mx"):
         core["mx"] = {k: c["mx"][k] for k in MX_SUMMARY if k in c["mx"]}
@@ -1192,13 +1383,17 @@ def main():
 
     apply_fundamentals(companies)
     recalibrate_model(companies)
-    recalibrate_forecasts(companies)
     from feed_currency import MARGIN_PIN, MERGER
+    for c in companies:
+        if c["t"] in MARGIN_PIN and "_way" not in c or c["t"] in ("T", "VZ", "CMCSA"):
+            c["m0"], c["m1"] = MARGIN_PIN[c["t"]]
+    # From here on the margins are the cash flow the model values: before
+    # interest, after pay in shares.
+    companies = [owner_cash(c) for c in companies]
+    recalibrate_forecasts(companies)
     for c in companies:
         if c["t"] in MERGER:
             c["growth"] = list(ORIGINAL_ASSUMPTIONS[c["t"]]["growth"])
-        if c["t"] in MARGIN_PIN:
-            c["m0"], c["m1"] = MARGIN_PIN[c["t"]]
     apply_live_prices(companies)
     check_price_chart_agreement(companies)
     meta = dict(META)
@@ -1227,6 +1422,9 @@ def main():
               + ", ".join(dropped[:8]) + (" ..." if len(dropped) > 8 else ""))
         print("  These are excluded from the site rather than published wrong.")
     companies = clean
+    for c in companies:                      # working notes, not for the site
+        for k in ("_way", "_why", "_reported", "_fixed_growth", "_glide", "_growth_long"):
+            c.pop(k, None)
     if not companies:
         print("No companies survived validation — refusing to overwrite data.js")
         return 1
@@ -1253,6 +1451,8 @@ def main():
             if original:
                 fixed = dict(c)
                 fixed.update(original)
+                fixed = owner_cash(fixed)
+                fixed.pop("_glide", None)
                 candidate = _build(fixed)
                 if finite(candidate.get("upside")) and -0.98 <= candidate["upside"] <= 3.0:
                     reverted.append(f"{c['t']} ({row['upside']*100:+,.0f}%)")
@@ -1264,7 +1464,9 @@ def main():
             # without explanation, which is worse than publishing a figure
             # with a known caveat. Publish the analyst's own numbers and shout
             # about it in the log instead.
-            fallback = _build(dict(c, **(original or {})))
+            fixed = owner_cash(dict(c, **(original or {})))
+            fixed.pop("_glide", None)
+            fallback = _build(fixed)
             unresolved.append(f"{c['t']} ({fallback['upside']*100:+,.0f}%)")
             out.append(fallback)
             continue
@@ -1353,6 +1555,9 @@ def main():
 
     meta.update(coverage_stats(out, sectors))
     apply_earnings(out, meta)
+    from companies.checked import CHECKED_ON
+    meta["ck"] = CHECKED_ON
+    meta["n_checked"] = sum(1 for c in out if c.get("ck"))
     meta["rf"] = round(RF_USED if RF_USED is not None else BASE_RISK_FREE, 4)
     data = {"sectors": sectors, "companies": out, "meta": meta}
 

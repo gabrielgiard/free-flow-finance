@@ -412,6 +412,62 @@ def sector_page(s, companies, cards=None):
 </body></html>"""
 
 
+def index_level():
+    """The S&P 500's latest close from the market data file, or None."""
+    import re
+    try:
+        with open(os.path.join(DOCS, "company", "_data", "markets.js"), encoding="utf-8") as f:
+            m = re.search(r'"\^GSPC":\{[^{}]*?"c":\[([^\]]*)\]', f.read())
+        v = float(m.group(1).split(",")[-1])
+        return v if v > 500 else None
+    except (OSError, AttributeError, ValueError):
+        return None
+
+
+def sp500_page(companies, level, cards=None):
+    """/sector/sp-500/: the index valued company by company. The live version,
+    with dials, is the app's #/sp500 page (docs/sp500.js); same arithmetic."""
+    mem = sorted((c for c in companies if c.get("sp")), key=lambda x: -x["mcap"])
+    total = sum(c["mcap"] for c in mem)
+    ours = sum(max(c["fv"], 0) * c["shares"] for c in mem)
+    gap = ours / total - 1
+    canonical = f"{SITE_URL}/sector/sp-500/"
+    head_no = f"{level * (1 + gap):,.0f}" if level else pct(gap)
+    title = f"S&P 500 Fair Value: {head_no} | FreeFlow Finance"
+    desc = (f"What is the S&P 500 worth? We value all {len(mem)} companies one by one and add them up: "
+            + (f"{level * (1 + gap):,.0f} against an index at {level:,.0f}, " if level else "")
+            + f"{pct(gap)}. Updated every market day.")
+    rows = "".join(
+        f"<tr><td><a href='../../company/{esc(c['t'])}/'>{esc(c['n'])}</a></td>"
+        f"<td class='num'>{c['mcap'] / total * 100:.2f}%</td><td class='num'>{money(c['price'])}</td>"
+        f"<td class='num'>{money(c['fv'])}</td>"
+        f"<td class='num'>{pct(c['upside']) if money(c['fv']) != 'N/M' else 'N/M'}</td></tr>" for c in mem)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        breadcrumb_ld([("Home", f"{SITE_URL}/"), ("S&P 500", canonical)])]}, separators=(",", ":"))
+    lead = (f"On our models the {len(mem)} companies of the S&P 500 are together worth "
+            f"{abs(gap) * 100:.0f}% {'less' if gap < 0 else 'more'} than they cost today."
+            + (f" On the index's own scale that is about {level * (1 + gap):,.0f}, against {level:,.0f} at the latest close." if level else ""))
+    return f"""{head(title, desc, canonical, ld, card=site_card(cards or {}))}
+<body>
+{chrome_header()}
+<main class="wrap" style="padding:40px 0 60px">
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:var(--text-dim);margin-bottom:20px">
+    <a href="../../" style="color:var(--lilac)">Home</a> / <span>S&amp;P 500</span>
+  </nav>
+  <h1 style="font-family:var(--font-display);font-size:36px;margin-bottom:12px">What is the S&amp;P 500 worth?</h1>
+  <p style="color:var(--text-muted);max-width:760px;line-height:1.7;margin-bottom:14px">{esc(lead)}</p>
+  <p style="color:var(--text-muted);max-width:760px;line-height:1.7;margin-bottom:28px">Each company is valued on its own page with the same model. The result depends most on the return we ask for, and it is not a forecast of where the index will go.</p>
+  <p style="margin-bottom:26px"><a class="btn btn-violet" href="../../#/sp500">Open the interactive version →</a></p>
+  <table class="ff-table">
+    <thead><tr><th>Company</th><th class="num">Weight</th><th class="num">Price</th>
+      <th class="num">Fair value</th><th class="num">Upside</th></tr></thead>
+    <tbody>{rows}</tbody>
+  </table>
+</main>
+{chrome_footer()}
+</body></html>"""
+
+
 def not_found_page(companies, sectors):
     """docs/404.html. Served at any depth, so every link is absolute."""
     top = sorted(companies, key=lambda x: -x["mcap"])[:12]
@@ -449,7 +505,7 @@ def not_found_page(companies, sectors):
 </main>
 <script>
   // A company that isn't (or is no longer) in the library: say so by name.
-  var m = location.pathname.match(/^\/company\/([^/]+)/);
+  var m = location.pathname.match(/^\\/company\\/([^/]+)/);
   if (m) document.getElementById('nf-why').textContent =
     decodeURIComponent(m[1]).toUpperCase() + " isn't in the FreeFlow library. It may have been removed, or the ticker may be spelled differently.";
 </script>
@@ -512,6 +568,16 @@ def generate(data):
             f.write(sector_page(s, members, cards))
         written += 1
 
+    extra = []
+    if sum(1 for c in companies if c.get("sp")) >= 100:
+        # inside docs/sector because the daily workflow already commits that folder
+        d = os.path.join(DOCS, "sector", "sp-500")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w") as f:
+            f.write(sp500_page(companies, index_level(), cards))
+        extra.append(f"{SITE_URL}/sector/sp-500/")
+        written += 1
+
     # ---- 404 ----------------------------------------------------------
     # Without a 404.html, Cloudflare Pages treats the site as a single-page
     # app and answers every unknown address with the homepage and a 200, so a
@@ -523,7 +589,7 @@ def generate(data):
     # ---- sitemap ------------------------------------------------------
     import time
     today = time.strftime("%Y-%m-%d")
-    urls = [f"{SITE_URL}/"]
+    urls = [f"{SITE_URL}/"] + extra
     urls += [f"{SITE_URL}/sector/{s['k']}/" for s in sectors]
     urls += [f"{SITE_URL}/company/{c['t']}/" for c in companies
              if "/" not in c["t"]]

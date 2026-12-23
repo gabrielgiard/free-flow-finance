@@ -1,6 +1,7 @@
 # FreeFlow Finance
 
-An independent equity research library covering 100 global companies. Every
+An independent equity research library covering more than 800 global
+companies, including every company in the S&P 500. Every
 company gets a full company overview, a ten-year financial model, a discounted
 cash flow valuation, a comparable-companies set, an investment thesis, key
 risks, and a target price — all generated from one consistent model so the
@@ -158,7 +159,9 @@ are converted to US dollars, see `FOREIGN` in `fetch_history.py`.
 - Every rating and upside percentage, since those derive from price
 
 **Every Monday, and on any manual run:**
-- Revenue, share count and net debt for all 200 companies (`fetch_fundamentals.py`)
+- Revenue, share count and net debt for the 300 companies checked longest ago
+  (`fetch_fundamentals.py`). Other weekdays do another 120, so all of them come round
+  about once a week without the run getting near GitHub's 45-minute limit.
 
 Run `python fetch_fundamentals.py --dry-run` before trusting it. That prints
 every figure the feed disagrees with by more than 5x and would refuse to apply,
@@ -242,7 +245,7 @@ improvement in the businesses — the methodology page states this explicitly.
 
 ## The three tools
 
-**Stock screener** (`#/screener`) — filter all 100 companies on sector, rating,
+**Stock screener** (`#/screener`) — filter every company on sector, rating,
 minimum upside, market cap, EV/Sales, FCF yield, or net-cash-only, then sort by
 any column. Everything runs client-side over the same model output, so the
 comparisons are consistent.
@@ -329,7 +332,7 @@ is also run by `pipeline_test.py`.
 **Financial analysis** (a tab on every company page) — margin quality, leverage,
 capital structure, common-size revenue, and where each metric ranks against its
 own sector. Deliberately *not* a fabricated three-statement model: this library
-doesn't hold filed income statements for 100 companies, and inventing them would
+doesn't hold filed income statements for 800 companies, and inventing them would
 be worse than useless. Every figure traces to a model input or a market price.
 
 ---
@@ -456,7 +459,11 @@ but judgement does not:
 
 Two-stage unlevered DCF, applied identically to every company:
 
-1. **Years 1–5** — explicit revenue forecast, with the FCF margin gliding from
+0. **The cash flow it values** — reported free cash flow, plus interest after tax
+   (net debt is subtracted at the end, so interest would otherwise count twice),
+   minus pay in shares (a real cost that cash flow leaves out). `owner_cash()` in
+   `build.py`; every company page shows the steps.
+1. **Years 1–5** — explicit revenue forecast, with that margin gliding from
    today's level to a year-5 target.
 2. **Years 6–10** — growth fades in a straight line to the terminal rate.
 3. **Discounting** — mid-year convention, at each company's WACC.
@@ -473,6 +480,16 @@ equity − cost of equity) × book value, ten years explicit plus a terminal val
 Inputs (book value, return on equity now and in year 5, payout) are in
 `companies/bank_inputs.py`; the cost of equity is the company's discount rate.
 The old cash-flow DCF is still computed and shown on each page as a cross-check.
+Regulated US electricity, gas and water companies use the same model, because the
+regulator lets them earn a set return on what they have invested.
+
+## Figures checked by hand
+
+`companies/checked.py` holds revenue, shares, net debt and free cash flow taken from
+filings, with the date they were read. For 200 days the daily feed may adjust those a
+little but not replace them; after that the feed takes over again. To re-check a
+company, change its line and `CHECKED_ON`. `companies/stock_pay.py` holds yearly pay in
+shares ($ millions), `companies/sp500.py` the S&P 500 members.
 
 ## File map
 
@@ -488,6 +505,9 @@ The old cash-flow DCF is still computed and shown on each page as a cross-check.
 | `docs/charts.js`      | Hand-built SVG charts and formatters        |
 | `docs/views.js`       | Page renderers                               |
 | `docs/app.js`         | Router, search, table sorting, tabs         |
+| `docs/sp500.js`       | "What is the S&P 500 worth?" (`#/sp500`)     |
+| `docs/build.js`       | The DCF Builder (`#/build`)                  |
+| `growth_test.py`, `sp500_test.js` | Checks for the checked figures, the daily run and the S&P 500 page |
 | `docs/account.js`     | Optional sign-in, sync, watchlist, saved cases, privacy page |
 | `docs/auth-config.js` | Your Firebase settings (null = no sign-in)  |
 | `foreign_listings.py` | Companies priced from a home exchange, and live exchange rates |
