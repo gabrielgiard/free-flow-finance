@@ -1038,6 +1038,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') (function 
       <div class="privacy">
         <h2>Without an account</h2>
         <p>Every page, tool and model on FreeFlow Finance works without signing in. Your portfolio, Monte Carlo settings, watchlist, Daily Ten results and saved “Your case” scenarios are kept in your own browser's storage on this device. They are not sent to us. Clearing your browser data removes them.</p>
+        <p>The same goes for the News page, which remembers the last prices and ratings of the companies you watch so it can show what changed, and for class quizzes: a student's name and answers stay on the student's screen, and the codes a teacher pastes stay on the teacher's.</p>
         <p>The site also remembers two display choices in the same place: which valuation model you picked, and whether glossary hints are on.</p>
 
         <h2>If you create an account</h2>
@@ -1056,14 +1057,14 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') (function 
         <p>Open your account (the circle at the top right) and choose <b>Delete my account</b>. Your login and your synced data are removed immediately. Signing out does not delete anything.</p>
 
         <h2>Other services</h2>
-        <p>The site is hosted on Cloudflare Pages, which keeps standard technical logs. Sign-in pages and scripts come from Google; see <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase's privacy information</a>.</p>
+        <p>The site is hosted on Cloudflare Pages, which keeps standard technical logs. When visits are counted, it is with Cloudflare Web Analytics, which sets no cookies and does not follow you to other sites. Sign-in pages and scripts come from Google; see <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase's privacy information</a>.</p>
 
         <h2>Age</h2>
         <p>Accounts are for people aged 13 and over.</p>
 
         <h2>Questions</h2>
         <p>Message us through the links on the <a href="#/about">About page</a>.</p>
-        <p class="privacy-date">Last updated November 2026.</p>
+        <p class="privacy-date">Last updated December 2026.</p>
       </div>
     </div></section>`;
   };

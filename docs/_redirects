@@ -1,2 +1,4 @@
 /data.csv   /company/_data/freeflow.csv   200
 /data.json  /company/_data/freeflow.json  200
+/feed.xml   /sector/news/feed.xml         200
+/news       /sector/news/                 200

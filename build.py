@@ -1255,7 +1255,7 @@ def write_site_data(docs, data):
         f.write(";\n")
     ddir = os.path.join(docs, "company", "_data")
     os.makedirs(ddir, exist_ok=True)
-    keep = {"all.js"}
+    keep = {"all.js", "brief.js"}
     for t, d in details.items():
         name = detail_file_name(t)
         keep.add(name)
@@ -1327,6 +1327,7 @@ def log_rating_changes(old_data_path, new_companies, revision=False):
 
     today = time.strftime("%Y-%m-%d")
     added = 0
+    fresh = []
     for c in new_companies:
         prev = old_ratings.get(c["t"])
         if prev is None or prev[0] == c["rating"]:
@@ -1340,6 +1341,7 @@ def log_rating_changes(old_data_path, new_companies, revision=False):
             # and not a call on the market. The site labels it as one.
             **({"rev": 1} if revision else {}),
         })
+        fresh.append(log[-1])
         added += 1
 
     if added:
@@ -1355,6 +1357,7 @@ def log_rating_changes(old_data_path, new_companies, revision=False):
             json.dump(log, f, separators=(",", ":"))
             f.write(";\n")
         print(f"Track record: {added} rating change(s) logged for {today}")
+    return fresh
 
 
 def main():
@@ -1536,6 +1539,12 @@ def main():
 
     # Second model: what each company is worth at its closest peers'
     # multiples. Also replaces the comparables list with those peers.
+    for c in out:
+        # Woodside building its Louisiana plant is the same case, with a target
+        # margin written by hand in its company file.
+        building = c["sec"] == "energy" and c["m1"] > 2 * c["m0"]
+        if ((c.get("br") or {}).get("way") == "norm" or building) and not c.get("ri") and c["m1"] > 0:
+            c["nf"] = round(c["rev"] * c["m1"], 4)
     try:
         import multiples
         multiples.apply(out)
@@ -1576,7 +1585,7 @@ def main():
         revision = 0 < seen < len(_fvh.MODEL_UPDATES)
     except Exception:
         revision = False
-    log_rating_changes(target, out, revision)
+    changed = log_rating_changes(target, out, revision)
 
     # Fair value over time, for the step line on the price charts. Read from
     # the data.js about to be replaced, then carried inside the new one.
@@ -1589,7 +1598,22 @@ def main():
         print(f"Fair value history skipped ({type(e).__name__}: {e}) — "
               f"charts show today's fair value only")
 
+    # The daily brief: what moved and what it did to our numbers (News page).
+    brief_ = None
+    try:
+        import brief as daily
+        brief_ = daily.make(data, _load_history_file(), changed or [])
+        if brief_:
+            data["brief"] = {k: brief_[k] for k in ("d", "head", "lines", "top")}
+    except Exception as e:
+        print(f"Daily brief skipped ({type(e).__name__}: {e})")
+
     write_site_data(docs, data)
+    if brief_:
+        daily.write(brief_)
+        data["_brief"] = brief_
+        print(f"Daily brief for {brief_['d']}: {brief_['head']} "
+              f"({len(brief_['fl'])} announcements, {len(brief_['st'])} stories)")
     try:
         import open_data
         open_data.write(docs, data)

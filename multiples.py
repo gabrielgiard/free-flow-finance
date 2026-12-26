@@ -38,6 +38,10 @@ THE RECIPE, stated once so it can be checked
    gives a value per share. The peers' 25th and 75th percentile multiples
    give the low and high ends.
 
+   A company whose free cash flow is unusually low (or high) this year is read
+   at its normal margin, the one its DCF returns to by year five; so are its
+   peers. The page labels that reading "in a normal year".
+
 4. Sales, only as a fallback. A company with no positive free cash flow is
    valued on EV / sales (trailing and forward), and the page says so: a sales
    multiple borrowed from higher-margin peers flatters a thin-margin or
@@ -119,8 +123,20 @@ def _own(v):
     return math.floor(v * 10 ** d + 0.5) / 10 ** d
 
 
+def cash(p):
+    """The yearly cash flow a multiple is read on. For a company in the middle
+    of a building programme (Meta's data centres) this year's figure says
+    little: 2% of sales now, about 20% in a normal year. The DCF returns to
+    the normal margin by year five; here both the company and its peers are
+    read at that margin ("nf", set by build.py). Without it Meta looked 93%
+    too expensive, and lent its peers a multiple of 900."""
+    return p["nf"] if p.get("nf") else p["ttm_fcf"]
+
+
 def _fwd(p, kind):
     """Next year's free cash flow (or sales): the model's year-one forecast."""
+    if kind == "fcf" and p.get("nf"):
+        return p["nf"] * (1 + (p.get("growth") or [0])[0])
     m = p.get("model") or []
     if m:
         return m[0]["fcf"] if kind == "fcf" else m[0]["rev"]
@@ -129,7 +145,7 @@ def _fwd(p, kind):
 
 
 def metric(p, kind, when):
-    return (p["ttm_fcf"] if kind == "fcf" else p["rev"]) if when == "ttm" else _fwd(p, kind)
+    return (cash(p) if kind == "fcf" else p["rev"]) if when == "ttm" else _fwd(p, kind)
 
 
 def multiple(p, kind, when, equity):
@@ -175,11 +191,11 @@ def regression(c, kind, equity, sector_members):
 def value(c, peers, sector_members):
     """The multiples valuation for one company, with all of its working."""
     equity = by_equity(c)
-    kind = "fcf" if c["ttm_fcf"] > 0 else "sales"
+    kind = "fcf" if cash(c) > 0 else "sales"
     pre = "P/" if equity else "EV/"
     unit = "FCF" if kind == "fcf" else "Sales"
     methods = []
-    for when, label in (("ttm", "trailing"), ("fwd", "forward")):
+    for when, label in (("ttm", "in a normal year" if kind == "fcf" and c.get("nf") else "trailing"), ("fwd", "forward")):
         own = metric(c, kind, when)
         if not own or own <= 0:
             continue
@@ -197,9 +213,9 @@ def value(c, peers, sector_members):
                         "q25": round(_quantile(vals, 0.25), 2),
                         "q75": round(_quantile(vals, 0.75), 2)})
     reg = regression(c, kind, equity, sector_members) if kind == "fcf" else None
-    if reg and reg["usable"] and c["ttm_fcf"] > 0:
+    if reg and reg["usable"] and cash(c) > 0:
         methods.append({"id": "reg", "k": f"{pre}{unit}, growth-adjusted", "w": WEIGHTS["reg"],
-                        "n": reg["n"], "from": "sector", "own": _own(c["ttm_fcf"]),
+                        "n": reg["n"], "from": "sector", "own": _own(cash(c)),
                         "med": reg["pred"], "q25": reg["lo"], "q75": reg["hi"]})
     if not methods:
         return None

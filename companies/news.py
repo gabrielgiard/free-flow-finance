@@ -5,6 +5,7 @@ including the Q3 2026 earnings season (Model update 3), with further passes
 to 15 December 2026 covering about 40 of the largest companies.
 Each item: d = date, h = one-line summary in our words, u = source.
 Refresh by re-running the review; keep at most four items a company.
+news_latest.py holds what came after; the two are joined at the end.
 """
 
 NEWS_ASOF = "2026-12-15"
@@ -3895,3 +3896,10 @@ NEWS = {
   }
  ]
 }
+
+try:
+    from .news_latest import LATEST
+except ImportError:
+    LATEST = {}
+for _t, _rows in LATEST.items():
+    NEWS[_t] = sorted(_rows + NEWS.get(_t, []), key=lambda n: n["d"], reverse=True)[:4]

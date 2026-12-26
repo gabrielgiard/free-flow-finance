@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://free-flow-finance.pages.dev/company/_cards/site.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a0912'/%3E%3Cpath d='M4 15c3-4 6 4 9 0s6-4 8 0' stroke='%23b9a3f5' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="FreeFlow Finance: the daily brief" href="sector/news/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fonts load without holding up the first paint; text shows in the
@@ -45,10 +46,10 @@
         </button>
         <div class="sector-menu" id="sector-menu"></div>
       </div>
+      <a href="#/news" data-nav="news">News</a>
       <a href="#/sp500" data-nav="sp500">S&amp;P 500</a>
       <a href="#/map" data-nav="map">Map</a>
       <a href="#/screener" data-nav="screener">Screener</a>
-      <a href="#/compare" data-nav="compare">Compare</a>
       <a href="#/portfolio" data-nav="portfolio">Portfolio</a>
       <a href="#/play" data-nav="play">Daily Ten</a>
       <div style="position:relative;">
@@ -57,6 +58,7 @@
         </button>
         <div class="sector-menu more-menu" id="more-menu">
           <a href="#/start" data-nav="start"><span class="sm-name">Your first valuation</span><span class="sm-meta">learn by doing, in three minutes</span></a>
+          <a href="#/compare" data-nav="compare"><span class="sm-name">Compare</span><span class="sm-meta">two companies side by side</span></a>
           <a href="#/build" data-nav="build"><span class="sm-name">DCF Builder</span><span class="sm-meta">value any company, even a private one</span></a>
           <a href="#/returns" data-nav="returns"><span class="sm-name">Five-Year Return</span><span class="sm-meta">what a buyer today would earn</span></a>
           <a href="#/factors" data-nav="factors"><span class="sm-name">Scorecard</span><span class="sm-meta">rank companies by what you care about</span></a>
@@ -67,6 +69,7 @@
           <a href="#/track-record" data-nav="track-record"><span class="sm-name">Track record</span><span class="sm-meta">how past calls turned out</span></a>
           <a href="#/methodology" data-nav="methodology"><span class="sm-name">Methodology</span><span class="sm-meta">how both models work</span></a>
           <a href="#/learn" data-nav="learn"><span class="sm-name">Glossary</span><span class="sm-meta">the jargon, in plain English</span></a>
+          <a href="#/class" data-nav="class"><span class="sm-name">For teachers</span><span class="sm-meta">three lessons and a class quiz</span></a>
           <a href="#/data" data-nav="data"><span class="sm-name">Use our data</span><span class="sm-meta">spreadsheet, JSON and cards for your site</span></a>
           <a href="#/about" data-nav="about"><span class="sm-name">About</span><span class="sm-meta">who built this, and why</span></a>
         </div>
@@ -135,6 +138,7 @@
       </div>
       <div>
         <h2>Site</h2>
+        <a href="#/news">News</a>
         <a href="#/sp500">What the S&amp;P 500 Is Worth</a>
         <a href="#/map">Market Map</a>
         <a href="#/screener">Stock Screener</a>
@@ -152,6 +156,7 @@
         <a href="#/methodology">Methodology</a>
         <a href="#/track-record">Track Record</a>
         <a href="#/data">Use Our Data</a>
+        <a href="#/class">For Teachers</a>
         <a href="#/learn">Glossary</a>
         <a href="#/about">About the Analyst</a>
         <a href="#/privacy">Privacy</a>
@@ -189,13 +194,17 @@ document.write(FF_DATA.meta && FF_DATA.meta.split
 <script src="views.js"></script>
 <script src="map.js"></script>
 <script src="play.js"></script>
+<script src="field.js"></script>
 <script src="compare.js"></script>
 <script src="glossary.js"></script>
 <script src="xlsx.js"></script>
 <script src="trust.js"></script>
 <script src="auth-config.js"></script>
+<script src="site-config.js"></script>
 <script src="account.js"></script>
 <script src="earnings.js"></script>
+<script src="news.js"></script>
+<script src="class.js"></script>
 <script src="terminal.js"></script>
 <script src="stress.js"></script>
 <script src="sp500.js"></script>

@@ -191,7 +191,7 @@ function playRoundHTML(run) {
   }
 
   return `
-  <div class="pl-top"><span>${run.practice ? 'Practice round' : playDateLabel(run.day)}</span><span>${i + 1} of ${run.picks.length}</span></div>
+  <div class="pl-top"><span>${run.klass ? escapeHtml(run.klass.me) : run.practice ? 'Practice round' : playDateLabel(run.day)}</span><span>${i + 1} of ${run.picks.length}</span></div>
   ${playDots(run, i)}
   <article class="pl-card">
     <div class="pl-id">
@@ -211,6 +211,7 @@ function playRoundHTML(run) {
 }
 
 function playResultHTML(run) {
+  if (run.klass && typeof classResultHTML === 'function') return classResultHTML(run);
   const n = run.picks.length, score = run.marks.filter(Boolean).length, today = FF_PLAY.day();
   const streak = FF_PLAY.streakNow(PLAY.store, today);
   const line = score === n ? 'Flawless. You read prices like the model does.'
@@ -243,7 +244,7 @@ function playResultHTML(run) {
 
 function viewPlay() {
   playLoad();
-  if (!PLAY.run || (!PLAY.run.practice && PLAY.run.day !== FF_PLAY.day())) playStart(false);
+  if (!PLAY.run || PLAY.run.klass || (!PLAY.run.practice && PLAY.run.day !== FF_PLAY.day())) playStart(false);
   return `
   <section class="co-hero">
     <div class="wrap">
@@ -260,7 +261,7 @@ function viewPlay() {
 
 function mountPlay(root) {
   (root || document).querySelectorAll('[data-play]').forEach(box => {
-    if (box._pl) return; box._pl = true;
+    if (box._pl || box.hidden) return; box._pl = true;
     const render = () => {
       const run = PLAY.run;
       if (!run.picks.length) { box.innerHTML = `<div class="pl-card"><p class="pl-desc">Today's set needs fair values that haven't loaded. Try again after the next daily update.</p></div>`; return; }
