@@ -56,7 +56,7 @@ const FF_TERM_CORE = (function () {
     FINANCIALS: 'FIN', PEERS: 'COMP', COMPS: 'COMP', IMPLIED: 'BET', FAIR: 'FVH', HISTORY: 'FVH', N: 'NEWS',
     THESIS: 'THES', RISK: 'THES', RISKS: 'THES', EARNINGS: 'EARN', MARKET: 'MKT', MON: 'MKT', MOVERS: 'MOV',
     MAP: 'HEAT', SCREEN: 'SCR', SCREENER: 'SCR', SCATTER: 'REL', VS: 'CMP', COMPARE: 'CMP', CALENDAR: 'CAL',
-    WATCH: 'WL', WATCHLIST: 'WL', PORTFOLIO: 'PORT', '?': 'HELP', H: 'HELP',
+    WATCH: 'WL', WATCHLIST: 'WL', PORTFOLIO: 'PORT', '?': 'HELP',
     INDICES: 'WORLD', WORLDS: 'WORLD', CURRENCIES: 'FX', CURRENCY: 'FX', FOREX: 'FX', COMMODITIES: 'COMM', COMMODITY: 'COMM',
     YIELDS: 'CURVE', RATES: 'CURVE', BONDS: 'CURVE', ECONOMY: 'MACRO', ECON: 'MACRO', FED: 'MACRO', NEWSWIRE: 'WIRE',
   };
@@ -170,7 +170,7 @@ const FF_TERM_CORE = (function () {
   // "Coca-Cola" and "coca cola", "Hermès" and "hermes" are the same name.
   function fold(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9.]+/g, ' ').trim(); }
   // Names people use that are not in the company's legal name.
-  const NICK = { tsmc: 'TSM', google: 'GOOGL', facebook: 'META', instagram: 'META', coke: 'KO', bofa: 'BAC', 'jp morgan': 'JPM', berkshire: 'BRK.B', 'j&j': 'JNJ', lilly: 'LLY', tiktok: null };
+  const NICK = { tsmc: 'TSM', google: 'GOOGL', facebook: 'META', instagram: 'META', coke: 'KO', 'coca cola': 'KO', bofa: 'BAC', 'jp morgan': 'JPM', berkshire: 'BRK.B', 'j&j': 'JNJ', lilly: 'LLY', tiktok: null };
   function nameSearch(q, ix, limit = 8) {
     const f = fold(q);
     if (!f) return [];
@@ -2253,48 +2253,6 @@ TFN.PORT = {
 };
 
 /* ---------------------------------------------- the homepage teaser --- */
-/* A small, real preview of the terminal for the homepage: today's numbers,
-   drawn with the terminal's own parts. The whole card opens #/terminal. */
-function homeTermHTML() {
-  try {
-    if (!TERM.ix) TERM.ix = FF_TERM_CORE.index(FF_DATA.companies);
-    const cs = FF_DATA.companies;
-    // Until every company's history has loaded (it only does on the pages
-    // that need it), use the index and the daily moves build.py worked out.
-    const full = typeof FFD === 'undefined' || FFD.ready('all');
-    const comp = full ? termComposite() : (FF_DATA.ffi ? { v: FF_DATA.ffi } : null);
-    const chg1 = c => full ? tChg(c, 1) : (c.mv && c.mv.c1 != null ? c.mv.c1 : null);
-    const ff = comp && comp.v.length > 1 ? comp.v.slice(-120) : null;
-    const ffCh = ff ? ff[ff.length - 1] / ff[ff.length - 2] - 1 : null;
-    const nv = tCo('NVDA') || cs[0], d = dcfOf(nv);
-    const movers = cs.map(c => ({ c, v: chg1(c) })).filter(r => r.v != null).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 4);
-    const big = cs.slice().sort((a, b) => b.mcap - a.mcap).slice(0, 16);
-    const tiles = big.map(c => { const v = chg1(c), f = typeof FF_MAP !== 'undefined' ? FF_MAP.fill(v, 0.03) : null; return `<i style="background:${f ? f.css : 'rgba(255,255,255,.06)'};flex-grow:${Math.max(1, Math.round(Math.sqrt(c.mcap)))}" title="${tEsc(c.t)}">${tEsc(c.t)}</i>`; }).join('');
-    return `
-  <section class="home-band">
-    <div class="wrap">
-      <a class="htm" href="#/terminal" aria-label="Open the FreeFlow Terminal">
-        <div class="htm-copy">
-          <div class="eyebrow">New · FreeFlow Terminal</div>
-          <h2>The whole library on one screen</h2>
-          <p class="sub">A trading-floor screen for the whole library: up to six linked panels, each with its own command line. Charts against fair value, the full model, peers, a screener and a heatmap, plus world indices, currencies, the Treasury curve, commodities and the Fed calendar. Type a ticker, a function or a menu number, press Enter.</p>
-          <div class="htm-cmds">${['NVDA DCF', 'SCR up>20 sec:semis', 'SPX', 'CURVE', 'HEAT'].map(q => `<code>${tEsc(q)}</code>`).join('')}</div>
-          <span class="htm-go">Open the terminal <span aria-hidden="true">→</span></span>
-        </div>
-        <div class="htm-screen" aria-hidden="true">
-          <div class="htm-bar"><b>FF</b><span class="htm-in">&gt; NVDA DCF<i></i></span><em>${FF_DATA.companies.length} cos</em></div>
-          <div class="htm-grid">
-            <div><h6>MKT <span>FreeFlow ${FF_DATA.companies.length}</span></h6>${ff ? tSpark(ff, '#b9a3f5') : ''}<p><b>${ff ? ff[ff.length - 1].toFixed(2) : '—'}</b> <span class="${tCls(ffCh)}">${tPct(ffCh, 2)}</span></p></div>
-            <div><h6>OV <span>${tEsc(nv.t)}</span></h6><p class="htm-px">${tPx(nv.price)}</p><p>Fair value <b class="gold">${fvStr(d.fv)}</b></p><p><span class="${tCls(d.upside)}">${tPct(d.upside, 1)}</span> ${tRate(d.rating)}</p></div>
-            <div><h6>MOV <span>1 day</span></h6>${movers.map(r => `<p class="htm-row"><b>${tEsc(r.c.t)}</b><span class="${tCls(r.v)}">${tPct(r.v, 1)}</span></p>`).join('')}</div>
-            <div><h6>HEAT <span>largest</span></h6><div class="htm-heat">${tiles}</div></div>
-          </div>
-        </div>
-      </a>
-    </div>
-  </section>`;
-  } catch (e) { return ''; }
-}
 
 /* ====================================================== market screens === */
 /* Indices, currencies, rates and commodities: one close a day, from the

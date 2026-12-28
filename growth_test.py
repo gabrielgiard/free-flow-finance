@@ -28,7 +28,7 @@ def ok(name, cond, extra=""):
 import build                                    # noqa: E402
 import engine                                   # noqa: E402
 import multiples                                # noqa: E402
-from companies.checked import CHECKED, NORMAL, KEEP, KEEP_MARGIN, GROWTH   # noqa: E402
+from companies.checked import CHECKED, CHECKED_ON, NORMAL, KEEP, KEEP_MARGIN, GROWTH   # noqa: E402, CHECKED_ON
 from companies.sp500 import SP500               # noqa: E402
 
 print("The cash flow the model values")
@@ -63,7 +63,8 @@ ok("every checked ticker exists", not ((set(CHECKED) | set(NORMAL) | set(KEEP) |
 co = {c["t"]: c for c in build.load_companies()}
 build._days_old = lambda d: 10 if isinstance(d, str) and len(d) >= 10 else 9999
 json.dump({"_fetched_at": "2026-12-23", "KO": {"cur": "USD", "mcap": 401.0, "rev": 90.0, "shares": 8.6, "netdebt": 300.0},
-           "PEP": {"cur": "USD", "mcap": 190.0, "rev": co["PEP"]["rev"] * 1.03, "shares": 1.35, "netdebt": 41.0}}, open("fundamentals.json", "w"))
+           "PEP": {"cur": "USD", "mcap": 190.0, "rev": co["PEP"]["rev"] * 1.03, "shares": 1.35, "netdebt": 41.0,
+                   "base": {"rev": co["PEP"]["rev"], "shares": 1.35, "on": CHECKED_ON}}}, open("fundamentals.json", "w"))
 rows = [dict(co["KO"]), dict(co["PEP"])]
 build.apply_fundamentals(rows)
 ok("a wild feed cannot move a checked company", rows[0]["rev"] == co["KO"]["rev"] and abs(rows[0]["shares"] / co["KO"]["shares"] - 1) < .02 and rows[0]["netdebt"] == co["KO"]["netdebt"], rows[0]["rev"])

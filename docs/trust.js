@@ -37,7 +37,7 @@ const FF_TRUST = (() => {
     if (!c.ri) {
       const ev = d.fv * c.shares + c.netdebt;      // the DCF's enterprise value
       if (ev > 0 && d.fv > 0 && c.netdebt / ev > 0.6) hit(25, 'Debt takes most of what the business is worth, so a small change in the forecast moves the share value a lot.');
-      if (c.m0 <= 0) hit(20, 'The company does not generate cash yet, so the value rests on a turnaround.');
+      if (c.m0 <= 0) hit(20, c.fcf_rep > 0 ? 'The company makes no cash once pay in shares is counted, so the value rests on that changing.' : 'The company does not generate cash yet, so the value rests on a turnaround.');
       else if (c.m0 < 0.04) hit(10, 'Cash margins are very thin, so a one-point error matters a lot.');
       if (c.sec === 'energy' && c.growth[0] >= 0.12 && c.growth[c.growth.length - 1] >= 0.08) hit(25, 'Recent revenue growth comes with a commodity upswing, and the forecast carries much of it forward for five years. Upswings rarely last that long.');
       if (c.growth[0] > 0.35) hit(10, 'Growth is so fast that any forecast is a guess.');
@@ -243,18 +243,3 @@ function mountExpectations(root) {
 }
 
 /* ============================== homepage ================================ */
-function homeExpectHTML() {
-  const rows = FF_DATA.companies.map(c => ({ c, ...trustOf(c) })).filter(r => r.imp && r.imp.kind === 'growth' && r.conf.level !== 'Low')
-    .sort((a, b) => b.c.mcap - a.c.mcap).slice(0, 5);
-  if (rows.length < 3) return '';
-  const top = Math.max(0.1, ...rows.flatMap(r => [r.imp.market, r.imp.ours])), w = v => Math.max(0.5, v / top * 100).toFixed(1) + '%';
-  return `<section class="home-band"><div class="wrap"><div class="card hx">
-    <div><h2>What is each price betting on?</h2>
-      <p>Every share price hides a growth forecast. We run our model backwards to find it, then put it next to our own.</p>
-      <a class="btn btn-violet" href="#/expectations">See all companies</a></div>
-    <div class="hx-list"><div class="hx-key"><span><i class="m"></i>Price implies</span><span><i class="o"></i>We forecast</span><em>growth a year</em></div>
-      ${rows.map(r => `<a class="hx-row" href="#/company/${encodeURIComponent(r.c.t)}"><span class="hx-n">${escapeHtml(shortName(r.c))}</span>
-        <span class="hx-b"><i class="m" style="width:${w(r.imp.market)}"></i><i class="o" style="width:${w(r.imp.ours)}"></i></span>
-        <span class="hx-v"><b>${trPct(r.imp.market)}</b><small>${trPct(r.imp.ours)}</small></span></a>`).join('')}</div>
-  </div></div></section>`;
-}

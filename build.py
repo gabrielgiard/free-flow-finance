@@ -151,10 +151,14 @@ def load_companies():
     from companies.expansion9 import EXPANSION9
     from companies.expansion10 import EXPANSION10
     from companies.expansion11 import EXPANSION11
+    from companies.expansion12 import EXPANSION12
+    from companies.expansion13 import EXPANSION13
+    from companies.expansion14 import EXPANSION14
     companies = (SEMIS + SOFTWARE + HEALTH + FINANCIALS + CONSUMER
                  + ENERGY + INDUSTRIALS + AUTOS + GLOBAL + FRONTIER + EXPANSION + EXPANSION2 + EXPANSION3
                  + EXPANSION4 + EXPANSION5 + EXPANSION6 + EXPANSION7 + EXPANSION8
-                 + EXPANSION9 + EXPANSION10 + EXPANSION11)
+                 + EXPANSION9 + EXPANSION10 + EXPANSION11
+                 + EXPANSION12 + EXPANSION13 + EXPANSION14)
     # Recent developments (dated, sourced headlines) for the Thesis tab.
     try:
         from companies.news import NEWS
@@ -172,7 +176,11 @@ def load_companies():
     from share_corrections import apply_share_corrections
     apply_share_corrections(companies)
     # Figures read from company filings (companies/checked.py).
-    apply_checked(companies, {c["t"] for c in EXPANSION9 + EXPANSION10 + EXPANSION11})
+    latest = {c["t"] for c in EXPANSION12 + EXPANSION13 + EXPANSION14}
+    apply_checked(companies, {c["t"] for c in EXPANSION9 + EXPANSION10 + EXPANSION11} | latest, latest)
+    # Foreign companies' figures at today's exchange rate, like their prices.
+    from companies.home_figures import apply_home_figures
+    apply_home_figures(companies)
     from companies.sp500 import SP500
     for c in companies:
         if c["t"] in SP500:
@@ -180,21 +188,22 @@ def load_companies():
     return companies
 
 
-def apply_checked(companies, new=()):
+def apply_checked(companies, new=(), latest=()):
     """Put the figures checked against company filings into the model.
 
     `new` are the companies whose entry in companies/*.py was itself written
     from those filings; they get the same protection from odd feed values.
+    `latest` are those written on LATEST_ON, a few days after the rest.
     c["ck"] is the day the figures were checked, c["_way"] how the cash margin
     is treated: "keep" (reported cash flow is not a guide), "norm" (starts at
     the reported margin and returns to a normal one) or None.
     """
-    from companies.checked import CHECKED, CHECKED_ON, NORMAL, KEEP, KEEP_MARGIN, GROWTH
+    from companies.checked import CHECKED, CHECKED_ON, NORMAL, KEEP, KEEP_MARGIN, GROWTH, LATEST_ON, KEEP_NEW
     for c in companies:
         t = c["t"]
         row = CHECKED.get(t)
         if row or t in new:
-            c["ck"] = CHECKED_ON
+            c["ck"] = LATEST_ON if t in latest else CHECKED_ON
         if row:
             price, shares, rev, nd, m = row
             c["price"], c["shares"] = price, shares
@@ -213,10 +222,14 @@ def apply_checked(companies, new=()):
             c["_way"], c["_why"] = "keep", KEEP[t]
             if t in KEEP_MARGIN:
                 c["m0"], c["m1"] = KEEP_MARGIN[t]
+        if t in KEEP_NEW:
+            c["_way"], c["_why"] = "keep", KEEP_NEW[t][1]
+            if KEEP_NEW[t][0] is not None:
+                c["_reported"] = KEEP_NEW[t][0]
         if t in NORMAL:
             c["_way"] = "norm"
             c["m1"] = NORMAL[t]
-        elif t in new and not c.get("ri") and abs(c["m1"] - c["m0"]) > 0.0105:
+        elif t in new and t not in KEEP_NEW and not c.get("ri") and abs(c["m1"] - c["m0"]) > 0.0105:
             c["_way"] = "norm"              # a recovery written into the entry
         if t in GROWTH:
             a, b = GROWTH[t]
@@ -385,7 +398,29 @@ def finite(v):
     return v == v and v not in (float("inf"), float("-inf"))
 
 
-CHECKED_SHARES, CHECKED_REVENUE = 0.06, 0.12   # how far the feed may move a checked figure
+CHECKED_SHARES, CHECKED_REVENUE = 0.06, 0.35   # how far the feed may move a checked figure
+CHECKED_MARGIN = 0.06                           # and the cash margin, in points of revenue
+
+
+def follow_feed(got, field):
+    """How much the feed's figure has changed since the company was checked.
+
+    For a company whose figures were read from its filings, the feed is only
+    asked what CHANGED. Its level is often off: revenue is a per-share figure
+    times a share count, so it had Visa at $41.9bn when the annual report says
+    45.9, Tesla 12% too high and Accenture 11%. fetch_fundamentals.py keeps the
+    feed's own value from the time of the check ("base"); when the next quarter
+    comes out both sides of this ratio are wrong in the same way, and the error
+    cancels. Returns 1.0 when there is nothing to compare with.
+    """
+    from companies.checked import CHECKED_ON
+    base = got.get("base")
+    if not isinstance(base, dict) or base.get("on") != CHECKED_ON:
+        return 1.0
+    now, then = got.get(field), base.get(field)
+    if not (finite(now) and finite(then)) or then <= 0 or now <= 0:
+        return 1.0
+    return now / then
 
 
 def _checked_recently(c):
@@ -423,6 +458,7 @@ def apply_fundamentals(companies):
         got = fund.get(c["t"])
         if not isinstance(got, dict):
             continue
+        raw = got
         # Home currency to dollars, home shares to US-listed shares.
         got = feed_currency.fix(c["t"], got, c, fx)
         ref = hist_px.get(c["t"])
@@ -482,10 +518,32 @@ def apply_fundamentals(companies):
                 got = {k: x for k, x in got.items() if k != "netdebt"}
             else:
                 limit = max(10.0, 0.35 * (c.get("rev") or 0))
-                if abs(nd - c.get("netdebt", 0)) > limit:
+                # The feed counts cash in the bank but not cash parked in bonds
+                # and deposits: it has Alphabet $41bn in debt when its report
+                # shows $131bn of net cash. So it can only make a company look
+                # deeper in debt than it is. More cash than we have written
+                # down is news; much more debt is that gap.
+                more = nd - c.get("netdebt", 0)
+                size = (c.get("shares") or 0) * (ref_px or 0)
+                if more > 0 and (c.get("netdebt", 0) < 0 or more > 0.05 * size):
+                    got = {k: x for k, x in got.items() if k != "netdebt"}
+                elif abs(more) > limit:
                     out_of_range.append(f"{c['t']} net debt {nd:,.1f} vs stored "
                                         f"{c.get('netdebt', 0):,.1f}")
                     got = {k: x for k, x in got.items() if k != "netdebt"}
+
+        if guard:
+            # Checked against filings: keep the level, follow the change.
+            r = follow_feed(raw, "rev")
+            if "rev" in got and finite(c.get("rev")):
+                got = dict(got, rev=c["rev"] * r)
+            r = follow_feed(raw, "shares")
+            split = finite(got.get("shares")) and not 0.625 <= got["shares"] / c["shares"] <= 1.6
+            if "shares" in got and not split:
+                if abs(r - 1) > CHECKED_SHARES:
+                    out_of_range.append(f"{c['t']} share count changed {r - 1:+.1%} in the feed since it was checked")
+                    r = 1.0
+                got = dict(got, shares=c["shares"] * r)
 
         for field in ("rev", "shares", "netdebt"):
             v = got.get(field)
@@ -535,7 +593,7 @@ def apply_fundamentals(companies):
           f"{applied['netdebt']} net debt figures")
     n = sum(1 for c in companies if _checked_recently(c))
     print(f"  {n} companies use figures checked against their filings "
-          f"(companies/checked.py); the feed may only adjust those a little")
+          f"(companies/checked.py); the feed only tells those what changed since")
 
 
 def apply_earnings(companies, meta, today=None):
@@ -709,11 +767,23 @@ def recalibrate_model(companies):
         got = fund.get(c["t"])
         if not isinstance(got, dict) or c.get("ri") or c.get("_way") == "keep" or c["sec"] == "realestate":
             continue
+        base = got.get("base") if follow_feed(got, "rev") != 1.0 else None
+        raw_rev, raw_fcf = got.get("rev"), got.get("fcf")
         got = feed_currency.fix(c["t"], got, c, fx)
         rev, fcf = got.get("rev"), got.get("fcf")
         if not (finite(rev) and finite(fcf)) or rev <= 0:
             continue
         actual = fcf / rev
+        if _checked_recently(c):
+            # The margin came from the filings. Move it only by as much as the
+            # feed's own margin has moved since (see follow_feed).
+            if not base or not finite(base.get("fcf")) or not finite(raw_rev) or raw_rev <= 0:
+                continue
+            step = raw_fcf / raw_rev - base["fcf"] / base["rev"]
+            if abs(step) > CHECKED_MARGIN:
+                big_moves.append(f"{c['t']:6s} margin moved {step:+.1%} in the feed since it was checked")
+                continue
+            actual = c["m0"] + step
         # Impossible on its face, regardless of how far it moved.
         if not (MARGIN_FLOOR <= actual <= MARGIN_CEILING):
             implausible.append(f"{c['t']:6s} implied margin {actual:>8.1%}")
@@ -789,7 +859,11 @@ def _new_companies(_c={}):
         from companies.expansion9 import EXPANSION9
         from companies.expansion10 import EXPANSION10
         from companies.expansion11 import EXPANSION11
-        _c["t"] = {c["t"] for c in EXPANSION9 + EXPANSION10 + EXPANSION11}
+        from companies.expansion12 import EXPANSION12
+        from companies.expansion13 import EXPANSION13
+        from companies.expansion14 import EXPANSION14
+        _c["t"] = {c["t"] for c in EXPANSION9 + EXPANSION10 + EXPANSION11
+                   + EXPANSION12 + EXPANSION13 + EXPANSION14}
     return _c["t"]
 
 
@@ -941,7 +1015,10 @@ def recalibrate_forecasts(companies):
 
         # ---- growth path -------------------------------------------------
         g_actual = got.get("growth_ttm")
-        if c.get("_fixed_growth"):
+        # Banks, insurers and regulated utilities are valued on their equity,
+        # and the feed counts a bank's income one way one year and another the
+        # next (Truist +58%, HDFC Bank +47%). They keep the written growth.
+        if c.get("_fixed_growth") or c.get("ri"):
             g_actual = None
         if finite(g_actual) and abs(g_actual) > G1_REJECT_ABOVE:
             # Not a real growth rate. Keep the stored assumption.
@@ -1082,7 +1159,7 @@ def validate(companies):
 # below would only be noise for these.
 HIGH_PRICED = {"BKNG", "ASML", "MELI", "AZO", "FICO", "RMS", "CSU", "ADYEN", "RHM",
                "LONN", "MUV2", "GS", "BLK", "NVR", "MTD", "EQIX", "GWW", "TDG", "LLY", "KLAC", "MPWR",
-               "FCNCA", "MCK", "REGN", "SNDK"}
+               "FCNCA", "MKL", "MCK", "REGN", "SNDK"}
 
 
 def warn_implausible(companies):
@@ -1141,12 +1218,14 @@ def split_company(c):
     multiples on other companies' pages use every peer's year-one forecast."""
     core = {k: v for k, v in c.items() if k not in DETAIL_FIELDS and k != "ipo"}
     if core.get("ck"):
-        core["ck"] = 1              # the day itself is in meta.ck
+        from companies.checked import LATEST_ON
+        core["ck"] = 2 if core["ck"] == LATEST_ON else 1      # the days are in meta.ck and meta.ck2
     detail = {k: c[k] for k in DETAIL_FIELDS if k in c}
     if c.get("mx"):
         core["mx"] = {k: c["mx"][k] for k in MX_SUMMARY if k in c["mx"]}
     if c.get("model"):
-        core["model"] = c["model"][:1]
+        # multiples.js reads only these two from other companies
+        core["model"] = [{k: r[k] for k in ("rev", "fcf")} for r in c["model"][:1]]
     return core, detail
 
 
@@ -1564,8 +1643,8 @@ def main():
 
     meta.update(coverage_stats(out, sectors))
     apply_earnings(out, meta)
-    from companies.checked import CHECKED_ON
-    meta["ck"] = CHECKED_ON
+    from companies.checked import CHECKED_ON, LATEST_ON
+    meta["ck"], meta["ck2"] = CHECKED_ON, LATEST_ON
     meta["n_checked"] = sum(1 for c in out if c.get("ck"))
     meta["rf"] = round(RF_USED if RF_USED is not None else BASE_RISK_FREE, 4)
     data = {"sectors": sectors, "companies": out, "meta": meta}

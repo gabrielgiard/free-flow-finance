@@ -43,6 +43,8 @@ MODEL_UPDATES = [
     (None, "Banks and insurers now valued on book value and return on equity (excess-return model); 100 global companies added"),
     (None, "December 2026 review: foreign market values and revenue converted to dollars, net debt and cash margins corrected, commodity forecasts no longer extend a boom year"),
     (None, "Every S&P 500 company added. Figures for about 290 companies checked against their latest results; the cash flow valued is now before interest and after pay in shares; fast growth fades sooner"),
+    (None, "All 831 companies compared with SEC annual reports, Nasdaq market values and the latest results: foreign companies' figures now move with the exchange rate, sales updated for Samsung, SK hynix, CATL, BYD, TSMC and others, and the data feed can no longer overrule a figure read from a filing"),
+    (None, "169 companies added, from Anthropic and Snap to Burger King's owner and American Airlines: 1,000 in all"),
 ]
 
 MOVE = 0.01          # record a new point when fair value moves 1% or more

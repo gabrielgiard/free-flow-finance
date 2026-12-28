@@ -994,7 +994,7 @@ EXPANSION6 = [
       (4, 2, 3, 5)),
 
     C("ET", "Energy Transfer LP", "energy", "Dallas, Texas, USA", 1996,
-      "Tom Long and Mackie McCrea (co-chief executives)", "NYSE", 20.10, 3.443, 62.0, 107.4,
+      "Tom Long and Mackie McCrea (co-chief executives)", "NYSE", 20.10, 3.443, 67.9, 107.4,
       [0.03, 0.04, 0.04, 0.03, 0.03], 0.050, 0.060, 0.075, 0.022,
       "Founded in 1996 by Kelcy Warren, who remains executive chairman, and Ray Davis. Tom Long and Mackie McCrea are co-chief executives; Long becomes sole chief executive when McCrea steps down at the end of 2026. Energy Transfer owns one of the largest pipeline networks in the United States, more than 130,000 miles carrying natural gas, crude oil, gas liquids and refined fuels across 44 states, and also controls the fuel distributor Sunoco. It has grown through frequent acquisitions and is building pipelines to supply gas to power plants and data centres.",
       [("Gas liquids and refined products", 25), ("Midstream gathering and processing", 22), ("Crude oil", 20), ("Natural gas pipelines and storage", 18), ("Sunoco and compression", 15)],
@@ -1175,7 +1175,7 @@ EXPANSION6 = [
       (5, 3, 3, 5)),
 
     C("PCAR", "PACCAR Inc", "industrials", "Bellevue, Washington, USA", 1905,
-      "Preston Feight", "Nasdaq", 122.57, 0.526, -6.0, 27.8,
+      "Preston Feight (Kevin Baney from March 2027)", "Nasdaq", 122.57, 0.526, -6.0, 27.8,
       [0.03, 0.07, 0.05, 0.04, 0.04], 0.09, 0.11, 0.090, 0.024,
       "Founded in 1905 by William Pigott as a maker of railway wagons; the Pigott family is still involved. Preston Feight has been chief executive since 2019. PACCAR builds heavy lorries under the Kenworth and Peterbilt names in North America and DAF in Europe, sold at premium prices to owner-drivers and fleets. A growing parts business and a finance arm that lends to buyers make its profits steadier than the lorry cycle would suggest; it has made a profit every year since 1939.",
       [("Trucks", 71), ("Parts", 22), ("Financial services", 7)],
@@ -1464,7 +1464,7 @@ EXPANSION6 = [
       (2, 5, 3, 3)),
 
     C("SYM", "Symbotic Inc.", "frontier", "Wilmington, Massachusetts, USA", 2007,
-      "Rick Cohen", "Nasdaq", 42.63, 0.605, -1.2, 2.65,
+      "Rick Cohen", "Nasdaq", 42.63, 0.605, -1.2, 2.8,
       [0.28, 0.26, 0.22, 0.18, 0.14], 0.10, 0.15, 0.120, 0.032,
       "Founded by Rick Cohen, the owner of the grocery wholesaler C&S, who developed the technology in his own warehouses; he is chief executive and controls the company. Symbotic builds robotic systems that fill a warehouse with fast-moving autonomous vehicles and robot arms to store goods and assemble pallets for shops automatically. Walmart, which is fitting the system into all its regional distribution centres, is its largest customer and a shareholder, and a venture backed by SoftBank has placed a large order.",
       [("Systems", 94), ("Operation services", 4), ("Software and support", 2)],
@@ -1479,7 +1479,7 @@ EXPANSION6 = [
       (3, 5, 4, 3)),
 
     C("IREN", "IREN Limited", "frontier", "Sydney, Australia", 2018,
-      "Daniel Roberts and Will Roberts (co-chief executives)", "Nasdaq", 35.14, 0.394, 2.0, 0.71,
+      "Daniel Roberts and Will Roberts (co-chief executives)", "Nasdaq", 35.14, 0.394, 6.7, 0.71,
       [0.60, 0.60, 0.50, 0.35, 0.25], -0.50, 0.28, 0.140, 0.030,
       "Founded in 2018 by brothers Daniel and Will Roberts, who run it as co-chief executives, and known as Iris Energy until 2024. IREN builds and owns large data centres in Texas and British Columbia with their own grid connections. It began by mining bitcoin and is now converting those sites to house the graphics chips used for AI, which it rents out as a cloud service; a multi-year contract with Microsoft worth close to $10 billion signalled the change.",
       [("AI cloud services", 50), ("Bitcoin mining", 50)],

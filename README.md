@@ -114,11 +114,18 @@ workflow**. A manual run always does the full update.
 **Currencies:** the fundamentals feed quotes foreign companies in their home
 currency. `feed_currency.py` turns those figures into dollars and into US-listed
 shares. When you add a foreign company, check it there.
+`companies/home_figures.py` lists the currency each foreign company reports in, so
+its sales, debt and book value follow the exchange rate as its price does. After new
+annual results, change the company's line there, in its own currency.
+
+**Takeovers:** when a company buys or sells a large business, its growth over the last
+year says nothing about the next one. Add it to `MERGER` in `feed_currency.py` (keeps
+the written growth) or give it a figure in `GROWTH` in `companies/checked.py`.
 
 **Open data:** `open_data.py` writes the whole library as `/data.csv` and
 `/data.json`.
 
-**Tests:** `python feed_currency_test.py`, `node returns_test.js`,
+**Tests:** `python numbers_test.py`, `python feed_currency_test.py`, `node returns_test.js`,
 `python pipeline_test.py` (update pipeline, no network needed) and
 `python crash_test.py` (valuation engine).
 
@@ -422,6 +429,16 @@ The **earnings calendar** (`#/earnings`, also a line on each company page) comes
 `earnings.json`. It covers US listings only (Finnhub's free calendar). Until the first run the page
 says the dates are on their way.
 
+## The 169 companies of 28 December 2026
+
+`companies/expansion12.py`, `expansion13.py` and `expansion14.py` bring the library to 1,000. Prices,
+shares, debt, sales and cash flow are the latest reported figures in a market data table of that day;
+for about a hundred of them, debt, leases and pay in shares were taken from SEC filings. The year-five
+margins and the growth path are estimates, as for every other company. `KEEP_NEW` in
+`companies/checked.py` lists the ones whose reported cash flow is no guide to a normal year, and why.
+For Anthropic (ANT) the first two years of growth follow the average analyst forecast and the rate
+then halves every year.
+
 ## Adding a new company
 
 1. Open the right file in `companies/` (or create a new one).
@@ -509,8 +526,8 @@ regulator lets them earn a set return on what they have invested.
 ## Figures checked by hand
 
 `companies/checked.py` holds revenue, shares, net debt and free cash flow taken from
-filings, with the date they were read. For 200 days the daily feed may adjust those a
-little but not replace them; after that the feed takes over again. To re-check a
+filings, with the date they were read. For 200 days the daily feed may only report what
+changed since that date (3% more sales in the feed means 3% more here), never the level; after that the feed takes over again. To re-check a
 company, change its line and `CHECKED_ON`. `companies/stock_pay.py` holds yearly pay in
 shares ($ millions), `companies/sp500.py` the S&P 500 members.
 

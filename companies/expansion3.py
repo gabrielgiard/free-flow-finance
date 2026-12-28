@@ -127,7 +127,7 @@ EXPANSION3 = [
       (5, 5, 4, 4)),
 
     C("TEAM", "Atlassian Corporation", "software", "Sydney, Australia", 2002,
-      "Mike Cannon-Brookes", "Nasdaq", 180.00, 0.26, -1.2, 5.2,
+      "Mike Cannon-Brookes", "Nasdaq", 180.00, 0.26, -0.6, 5.2,
       [0.19, 0.17, 0.15, 0.13, 0.11], 0.20, 0.27, 0.105, 0.030,
       "Founded in 2002 in Sydney by Mike Cannon-Brookes and Scott Farquhar, funded initially on credit cards. Cannon-Brookes is now sole CEO. Atlassian makes Jira and Confluence, the issue tracking and documentation tools that a large share of software teams run on. Its unusual history is that it grew for years with essentially no sales force, relying on developers adopting the tools themselves.",
       [("Subscription", 92), ("Maintenance & Other", 8)],

@@ -82,7 +82,7 @@ function viewBuild() {
   <section class="co-hero">
     <div class="wrap">
       ${crumbs({ href: '#/', label: 'Home' }, { label: 'DCF Builder' })}
-            <h1 style="font-size:38px;max-width:760px;">Value any company. Yours, a private one, or one of the ${FF_DATA.companies.length} here.</h1>
+            <h1 style="font-size:38px;max-width:760px;">Value any company. Yours, a private one, or one of the ${FF_DATA.companies.length.toLocaleString('en-US')} here.</h1>
       <p style="max-width:680px;font-size:15px;">The same discounted cash flow engine behind every fair value on this site, opened up. Fill in five steps, or start from a company we cover and the builder reproduces its page to the cent. Then change anything and watch the value move. Your model lives in the link, so you can send it to anyone.</p>
       <div class="bd-start" role="group" aria-label="Starting point">
         <span class="lbl">Start from</span>

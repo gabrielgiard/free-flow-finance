@@ -165,7 +165,7 @@ function rtBarsHTML(x) {
 function rtCoBody(c) {
   const x = FF_RETURNS.run(c, RT.co), nm = escapeHtml(shortName(c));
   const pick = `<div class="pc-ranges rt-pick" role="group" aria-label="Multiple in year five">${FF_RETURNS.EXITS.map(e => `<button type="button" class="pc-range${e.id === RT.co ? ' on' : ''}" data-rt-c="${e.id}" aria-pressed="${e.id === RT.co}">${e.n}</button>`).join('')}</div>`;
-  if (!x) return `<div><h2>If you bought today</h2><p>${nm} does not generate cash yet, so there is no multiple to start from and no return to work out.</p><a class="section-link" href="#/returns">See the companies that do</a></div>`;
+  if (!x) return `<div><h2>If you bought today</h2><p>${nm} ${c.fcf_rep > 0 ? 'makes no cash once pay in shares is counted' : 'does not generate cash yet'}, so there is no multiple to start from and no return to work out.</p><a class="section-link" href="#/returns">See the companies that do</a></div>`;
   if (x.wiped) return `<div><h2>If you bought today</h2><p>On this forecast, ${nm}’s debt is larger than everything the business would be worth in five years, so shareholders would be left with nothing.</p>${pick}<a class="section-link" href="#/returns">Compare every company</a></div>`;
   const good = x.r >= x.need, kind = x.bank ? 'book value' : 'free cash flow';
   return `<div><h2>If you bought today</h2>
@@ -177,18 +177,3 @@ function rtCoBody(c) {
 }
 function rtPanelHTML(c) { RT.co = 'half'; return `<section class="card rt-co" aria-label="Five-year return" data-rt-co="${escapeHtml(c.t)}">${rtCoBody(c)}</section>`; }
 function rtHomeBody(c) { const x = FF_RETURNS.run(c); return x && x.parts ? `<div class="rt-big"><b>${rtPct(x.r)}</b><span>a year from ${escapeHtml(shortName(c))}, if our forecast comes true</span></div>${rtBarsHTML(x)}` : ''; }
-function homeReturnsHTML() {
-  const L = [...FF_DATA.companies].sort((a, b) => b.mcap - a.mcap).filter(c => { const x = FF_RETURNS.run(c); return x && x.parts && trustOf(c).conf.level !== 'Low'; }).slice(0, 6);
-  if (!L.length) return '';
-  return `<div class="card hx rt-home" data-rt-home><div><h2>Buy today, sell in five years. What would you earn?</h2><p>Pick a company to see the yearly return and what it is made of.</p>
-      <div class="rt-chips">${L.map((c, i) => `<button type="button" class="filter-pill" data-rt-h="${escapeHtml(c.t)}" aria-pressed="${!i}">${escapeHtml(shortName(c))}</button>`).join('')}</div>
-      <a class="btn btn-violet" href="#/returns">See all companies</a></div><div data-rt-hb>${rtHomeBody(L[0])}</div></div>`;
-}
-/* Homepage: the three questions share one place instead of three long bands. */
-function homeQuestionsHTML() {
-  const bare = h => h.replace(/^\s*<section class="home-band"><div class="wrap">/, '').replace(/<\/div><\/section>\s*$/, '');
-  const T = [['earn', 'Return', homeReturnsHTML()], ['bet', 'Expectations', typeof homeExpectHTML === 'function' ? bare(homeExpectHTML()) : ''], ['rates', 'Interest rates', typeof homeStressHTML === 'function' ? bare(homeStressHTML()) : '']].filter(t => t[2]);
-  return `<section class="home-band"><div class="wrap" data-hq><div class="hb-head"><div><h2>Ask the model something</h2></div></div>
-    <div class="hq-tabs" role="tablist" aria-label="Questions">${T.map((t, i) => `<button type="button" role="tab" id="hq-t-${t[0]}" aria-controls="hq-${t[0]}" data-hq-t="${t[0]}" aria-selected="${!i}">${t[1]}</button>`).join('')}</div>
-    ${T.map((t, i) => `<div role="tabpanel" id="hq-${t[0]}" aria-labelledby="hq-t-${t[0]}" data-hq-p="${t[0]}"${i ? ' hidden' : ''}>${t[2]}</div>`).join('')}</div></section>`;
-}

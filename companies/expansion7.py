@@ -424,7 +424,7 @@ EXPANSION7 = [
     # ================================ HEALTH ================================
 
     C("ROG", "Roche Holding AG", "health", "Basel, Switzerland", 1896,
-      "Thomas Schinecker", "SIX Swiss", 337.00, 0.80, 22.0, 77.5,
+      "Thomas Schinecker", "SIX Swiss", 476.18, 0.80, 22.0, 77.5,
       [0.05, 0.05, 0.05, 0.045, 0.04], 0.24, 0.26, 0.075, 0.022,
       "Founded in Basel in 1896 by Fritz Hoffmann-La Roche and still controlled by his descendants through voting shares. Thomas Schinecker has been CEO since 2023. Roche is both the world's largest maker of cancer medicines and the world's largest diagnostics company, with drugs such as Ocrevus, Hemlibra and Vabysmo and lab equipment in most hospitals. It is building an obesity pipeline through acquisitions. Priced in Swiss francs, converted to dollars.",
       [("Pharmaceuticals", 75), ("Diagnostics", 25)],
@@ -484,9 +484,9 @@ EXPANSION7 = [
       (3, 2, 3, 3)),
 
     C("CSL", "CSL Limited", "health", "Melbourne, Australia", 1916,
-      "Paul McKenzie", "ASX", 123.50, 0.484, 11.5, 15.5,
+      "Gordon Naylor (interim; Deborah Waterhouse from February 2027)", "ASX", 123.50, 0.484, 11.5, 15.5,
       [0.04, 0.06, 0.07, 0.07, 0.06], 0.18, 0.22, 0.080, 0.025,
-      "Founded in 1916 as the Commonwealth Serum Laboratories, a government vaccine maker, and privatised in 1994. Paul McKenzie has been CEO since 2023. CSL Behring is the world's leading maker of medicines from donated blood plasma, for immune deficiencies and bleeding disorders; CSL Seqirus is a top-two flu vaccine maker; CSL Vifor sells kidney and iron treatments. Priced in Australian dollars, converted to dollars.",
+      "Founded in 1916 as the Commonwealth Serum Laboratories, a government vaccine maker, and privatised in 1994. Gordon Naylor is running it until Deborah Waterhouse arrives in February 2027. CSL Behring is the world's leading maker of medicines from donated blood plasma, for immune deficiencies and bleeding disorders; CSL Seqirus is a top-two flu vaccine maker; CSL Vifor sells kidney and iron treatments. Priced in Australian dollars, converted to dollars.",
       [("CSL Behring (plasma therapies)", 72), ("CSL Seqirus (flu vaccines)", 16), ("CSL Vifor (kidney, iron)", 12)],
       ["Plasma therapies are hard to copy and demand grows every year.",
        "New collection technology should lower plasma costs.",
@@ -970,7 +970,7 @@ EXPANSION7 = [
       (5, 4, 4, 5)),
 
     C("CHKP", "Check Point Software Technologies Ltd.", "software", "Tel Aviv, Israel", 1993,
-      "Nadav Zafrir", "Nasdaq", 200.00, 0.108, -3.0, 2.8,
+      "Nadav Zafrir", "Nasdaq", 200.00, 0.108, -2.0, 2.8,
       [0.06, 0.06, 0.06, 0.055, 0.05], 0.39, 0.38, 0.085, 0.025,
       "Founded in 1993 by Gil Shwed, who invented the commercial firewall. Nadav Zafrir became CEO in 2024, with Shwed as executive chairman. Check Point sells network firewalls, cloud and email security and the Infinity platform to large companies and governments, with some of the highest margins in software.",
       [("Products & licences", 20), ("Security subscriptions", 40), ("Support & maintenance", 40)],

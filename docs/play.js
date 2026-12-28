@@ -321,25 +321,3 @@ function mountPlay(root) {
   });
 }
 
-/* The homepage card: an invitation before you have played, your score after. */
-function homePlayHTML() {
-  playLoad();
-  const today = FF_PLAY.day(), done = PLAY.store.days[today], streak = FF_PLAY.streakNow(PLAY.store, today);
-  const mid = PLAY.cur && PLAY.cur.day === today && PLAY.cur.marks && PLAY.cur.marks.length && !done;
-  return `
-  <section class="home-band pl-home">
-    <div class="wrap">
-      <div class="pl-promo" data-route="play" role="link" tabindex="0">
-        <div class="pl-promo-l">
-          <div class="eyebrow">The Daily Ten</div>
-          <h2>${done ? `You scored ${done.filter(Boolean).length} out of ${done.length} today.` : 'Cheap or expensive? Ten companies, one call each.'}</h2>
-          <p>${done ? `A new ten arrives tomorrow.${streak > 1 ? ` You are on a ${streak}-day streak.` : ''}` : `Same ten for everyone, new every day. Read the clues, make the call, see what the model says.${streak > 0 ? ` Your streak: ${streak} day${streak === 1 ? '' : 's'}.` : ''}`}</p>
-        </div>
-        <div class="pl-promo-r">
-          <div class="pl-squares sm" aria-hidden="true">${(done || new Array(10).fill(null)).map(m => `<i class="${m == null ? '' : m ? 'ok' : 'no'}"></i>`).join('')}</div>
-          <span class="btn btn-violet">${done ? 'See today’s answers' : mid ? 'Carry on' : 'Play today’s ten'} ${ICN.arrow.replace('currentColor', '#fff')}</span>
-        </div>
-      </div>
-    </div>
-  </section>`;
-}

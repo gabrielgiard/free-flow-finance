@@ -80,7 +80,7 @@ EXPANSION2 = [
 
     # ===================== SOFTWARE & INTERNET =====================
     C("SNOW", "Snowflake Inc.", "software", "Bozeman, Montana, USA", 2012,
-      "Sridhar Ramaswamy", "NYSE", 282.9, 0.33, -4.0, 4.0,
+      "Sridhar Ramaswamy", "NYSE", 282.9, 0.33, -1.5, 4.0,
       [0.26, 0.23, 0.19, 0.16, 0.13], 0.24, 0.28, 0.110, 0.032,
       "Founded in 2012 by two former Oracle engineers, Benoit Dageville and Thierry Cruanes. Sridhar Ramaswamy, previously head of Google's advertising business, became CEO in 2024. Snowflake sells a cloud data platform that separates storage from compute, letting customers scale each independently and pay only for what they use. That consumption model means revenue tracks customer usage directly rather than seats, which cuts both ways.",
       [("Product Revenue", 95), ("Professional Services", 5)],
@@ -201,7 +201,7 @@ EXPANSION2 = [
 
     # ===================== HEALTHCARE =====================
     C("SYK", "Stryker Corporation", "health", "Kalamazoo, Michigan, USA", 1941,
-      "Kevin Lobo", "NYSE", 400.00, 0.383, 12.0, 23.0,
+      "Kevin Lobo (Spencer Stiles from January 2027)", "NYSE", 400.00, 0.383, 12.0, 23.0,
       [0.09, 0.09, 0.08, 0.08, 0.07], 0.17, 0.21, 0.080, 0.027,
       "Founded in 1941 by orthopaedic surgeon Homer Stryker, who invented better hospital beds and surgical tools because the existing ones frustrated him. Kevin Lobo has been CEO since 2012 and hands over to Spencer Stiles at the end of 2026. Stryker makes orthopaedic implants, surgical equipment and neurotechnology products, and its Mako robotic surgery platform has become the leading system for joint replacement. Once a hospital installs a Mako, it buys Stryker implants — an unusually effective razor-and-blade structure.",
       [("MedSurg & Neurotechnology", 57), ("Orthopaedics", 33), ("Spine & Other", 10)],
@@ -716,7 +716,7 @@ EXPANSION2 = [
       (3, 2, 2, 3)),
 
     C("RIVN", "Rivian Automotive, Inc.", "autos", "Irvine, California, USA", 2009,
-      "RJ Scaringe", "Nasdaq", 15.00, 1.15, -5.0, 5.2,
+      "RJ Scaringe", "Nasdaq", 15.00, 1.15, -1.8, 5.2,
       [0.28, 0.35, 0.30, 0.24, 0.19], -0.30, 0.05, 0.135, 0.032,
       "Founded in 2009 by RJ Scaringe, who still runs it. Rivian makes electric pickup trucks and SUVs, plus delivery vans for Amazon, which is also a major shareholder. Its R2 platform, a smaller and substantially cheaper vehicle, is the company's attempt to reach a mainstream market — the current R1 vehicles are premium-priced and volumes are far too low to cover fixed costs. Volkswagen has invested in a joint venture for Rivian's software and electrical architecture.",
       [("Vehicle Sales", 88), ("Software & Services", 12)],

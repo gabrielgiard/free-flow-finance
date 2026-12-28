@@ -137,7 +137,7 @@ function viewStress() {
   return `<section class="co-hero"><div class="wrap">
       ${crumbs({ href: '#/', label: 'Home' }, { label: 'Stress Lab' })}
       <h1 style="font-size:clamp(30px,4vw,42px);max-width:760px;">What breaks if you are wrong about the world?</h1>
-      <p style="max-width:640px;font-size:15px;">Change the economy and watch all ${FF_DATA.companies.length} fair values move at once. A value that survives a bad scenario deserves more trust than one that needs everything to go right.</p>
+      <p style="max-width:640px;font-size:15px;">Change the economy and watch all ${FF_DATA.companies.length.toLocaleString('en-US')} fair values move at once. A value that survives a bad scenario deserves more trust than one that needs everything to go right.</p>
     </div></section>
     <section style="padding-top:12px;"><div class="wrap" data-lab>
       <div class="lab-presets" role="group" aria-label="Scenarios">${FF_LAB.PRESETS.map(p => `<button type="button" class="filter-pill" data-lab-p="${p.id}">${p.n}</button>`).join('')}</div>
@@ -208,7 +208,7 @@ function labSplit(c) {
 function labPanelHTML(c) {
   const s = labSplit(c), nm = escapeHtml(shortName(c)), base = (c._dcf || c).fv;
   const t = s ? Math.round(s.today * 100) : 0;
-  const say = !s ? `${nm} does not generate cash yet, so the whole price is a bet on the future.`
+  const say = !s ? `${nm} ${c.fcf_rep > 0 ? 'makes no cash once pay in shares is counted' : 'does not generate cash yet'}, so the whole price is a bet on the future.`
     : s.over ? `${c.ri ? 'Today’s profits' : 'Today’s cash flow'}, held flat forever, would already be worth ${FMT.usd(s.n)} a share. At ${FMT.usd(c.price)} you pay nothing for growth. The market expects ${c.ri ? 'profits' : 'cash flow'} to shrink, or sees a risk the model does not.`
     : s.n <= 0 ? `After paying its debts, ${nm}’s current cash flow is worth nothing to shareholders. The whole price is a bet on growth.`
     : `If ${c.ri ? 'profits' : 'cash flow'} never grew again, a share would be worth ${FMT.usd(s.n)}. The other ${FMT.usd(c.price - s.n)} of the price is paid for growth that has not happened yet.`;
@@ -218,7 +218,7 @@ function labPanelHTML(c) {
       <div class="lab-split" role="img" aria-label="${t}% of the price is covered by today's business, ${100 - t}% is paid for growth">${t ? `<i class="a" style="flex:${t}"></i>` : ''}${t < 100 ? `<i class="b" style="flex:${100 - t}"></i>` : ''}</div>
       <div class="lab-sk"><span><i class="a"></i>Today’s business <b>${t}%</b></span><span><i class="b"></i>Growth to come <b>${100 - t}%</b></span></div>
       <p>${say}</p>
-      ${ST.length ? `<h3>If the world changes</h3><div class="lab-st">${ST.map(x => `<a href="#/stress?s=${x.p.id}"><span>${x.p.n}</span><b class="${labCls(x.chg)}">${Math.abs(x.chg) < 0.0005 ? 'no change' : labPct(x.chg)}</b></a>`).join('')}</div><p class="tr-note">Change in our fair value. Open one to see all ${FF_DATA.companies.length} companies.</p>` : ''}
+      ${ST.length ? `<h3>If the world changes</h3><div class="lab-st">${ST.map(x => `<a href="#/stress?s=${x.p.id}"><span>${x.p.n}</span><b class="${labCls(x.chg)}">${Math.abs(x.chg) < 0.0005 ? 'no change' : labPct(x.chg)}</b></a>`).join('')}</div><p class="tr-note">Change in our fair value. Open one to see all ${FF_DATA.companies.length.toLocaleString('en-US')} companies.</p>` : ''}
     </div>
     <div class="lab-co2"><h2>Every way we value it</h2>${labFieldHTML(c)}
       <a class="section-link" href="#/tearsheet/${encodeURIComponent(c.t)}">One-page tear sheet</a></div>
@@ -260,13 +260,6 @@ function viewTearsheet(t) {
 }
 
 /* ============================ homepage band ============================= */
-function homeStressHTML() {
-  return `<section class="home-band"><div class="wrap"><div class="card hx lab-home" data-lab-home>
-    <div><h2>What if rates rise?</h2><p>Drag the slider. Every company on the site is revalued as you move it.</p>
-      <div class="lab-dial"><label for="lab-h">Discount rate</label><output for="lab-h"></output><input id="lab-h" type="range" min="-2" max="3" step="0.25" value="1"></div>
-      <p class="lab-hs" role="status"></p><a class="btn btn-violet" href="#/stress">Open the Stress Lab</a></div>
-    <div class="lab-hr"></div></div></div></section>`;
-}
 function mountLab(root) {
   mountStress(root);
   const h = root.querySelector('[data-lab-home]');
@@ -335,5 +328,5 @@ function labPageTitle(route, arg) {
   if (route === 'terminal') return;
   const c = (route === 'company' || route === 'tearsheet') && arg ? byT(arg) : null;
   const n = c ? `${shortName(c)} (${c.t}) ${route === 'company' ? 'fair value' : 'tear sheet'}` : route === 'sector' && arg ? fmtSector(arg) : (QF_PAGES.find(p => p[1] === route) || [])[0];
-  document.title = n ? `${n} | ${LAB_SITE}` : `${LAB_SITE}: fair values for ${FF_DATA.companies.length} companies`;
+  document.title = n ? `${n} | ${LAB_SITE}` : `${LAB_SITE}: fair values for ${FF_DATA.companies.length.toLocaleString('en-US')} companies`;
 }

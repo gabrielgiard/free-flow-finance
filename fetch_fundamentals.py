@@ -58,6 +58,21 @@ WEEKLY, DAILY = 300, 120        # companies per run: Mondays and by hand; other 
 OUT = os.path.join(HERE, "fundamentals.json")
 
 MAX_MINUTES = 16     # a hard stop, so a slow day cannot use up the whole run
+STOP_AT = 37         # minutes after GitHub started the run (it is cut off at 45)
+
+
+def minutes_allowed(started, now=None):
+    """How long this step may take. With 1,000 companies a slow day for prices
+    leaves less time here, and building and saving the site must always fit."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return MAX_MINUTES
+    try:                                    # written when the run checked out the code
+        begun = os.path.getmtime(os.path.join(HERE, ".git", "config"))
+    except OSError:
+        return MAX_MINUTES
+    used = ((now or time.time()) - begun) / 60 + 1
+    return max(0.0, min(MAX_MINUTES, STOP_AT - used)) if 0 <= used < 60 else MAX_MINUTES
+
 
 # A fetched figure this far from the modelled one is more likely a units
 # problem or a bad response than a real correction, so we flag rather than
@@ -167,6 +182,18 @@ def fundamentals_for(symbol, key):
     return (out or None), (", ".join(notes) or None)
 
 
+def feed_base(got, old):
+    """What the feed said when this company was last checked against filings.
+
+    build.py compares later values with it, so that a feed whose level is wrong
+    can still report a change (build.follow_feed). A new CHECKED_ON date in
+    companies/checked.py starts a new base."""
+    from companies.checked import CHECKED_ON
+    if isinstance(old, dict) and old.get("on") == CHECKED_ON:
+        return old
+    return dict({k: got[k] for k in ("rev", "shares", "fcf") if isinstance(got.get(k), (int, float))}, on=CHECKED_ON)
+
+
 def load_saved():
     try:
         with open(OUT) as f:
@@ -199,6 +226,7 @@ def refresh(key, count=None, dry=False):
     today = time.strftime("%Y-%m-%d", time.gmtime())
     fresh, big_moves, failures = 0, [], []
     started, in_a_row = time.time(), 0
+    allowed = minutes_allowed(started)
     for i, c in enumerate(companies, 1):
         sym = SYMBOL_MAP.get(c["t"], c["t"])
         got, note = fundamentals_for(sym, key)
@@ -230,12 +258,13 @@ def refresh(key, count=None, dry=False):
                     got.pop(field)      # too far out to trust; keep the model value
 
         got["at"] = today
+        got["base"] = feed_base(got, (saved.get(c["t"]) or {}).get("base"))
         data[c["t"]] = got
         fresh += 1
         if i % 20 == 0 or i == len(companies):
             print(f"  {i:3d}/{len(companies)}  {fresh} ok, {len(failures)} failed")
-        if time.time() - started > MAX_MINUTES * 60:
-            print(f"  Stopped after {MAX_MINUTES} minutes; the rest are first in line next time.")
+        if time.time() - started > allowed * 60:
+            print(f"  Stopped after {allowed:.0f} minutes; the rest are first in line next time.")
             break
 
     if big_moves:

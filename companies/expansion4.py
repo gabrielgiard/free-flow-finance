@@ -431,7 +431,7 @@ EXPANSION4 = [
 
     # ===================== FRONTIER & HIGH-MOMENTUM =====================
     C("NBIS", "Nebius Group N.V.", "frontier", "Amsterdam, Netherlands", 2024,
-      "Arkady Volozh", "Nasdaq", 100.00, 0.25, 0.0, 1.2,
+      "Arkady Volozh", "Nasdaq", 100.00, 0.25, 6.8, 1.2,
       [0.60, 0.55, 0.45, 0.35, 0.25], -0.20, 0.20, 0.140, 0.030,
       "Nebius is what remained of Yandex N.V. after the company sold all of its Russian businesses in 2024; Arkady Volozh, who co-founded Yandex, leads it as chief executive from Amsterdam. Nebius builds and rents out AI data centres full of NVIDIA graphics processors, competing with CoreWeave as a specialist cloud for training and running AI models. It signed a multi-year capacity deal with Microsoft in September 2025 worth up to about $19 billion, and a further deal with Meta. It also owns stakes in Toloka and ClickHouse and the self-driving business Avride.",
       [("AI cloud infrastructure", 90), ("Avride, TripleTen & other", 10)],

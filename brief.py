@@ -250,7 +250,8 @@ def make(data, hist, rating_changes=()):
         s = f"{short(c)} had the biggest move among companies worth more than ${HUGE} billion: {'up' if moves[lead] > 0 else 'down'} {pct(moves[lead])}."
         if c["fv"] > 0:
             k = c["price"] / c["fv"]
-            s += (f" It costs {k:.1f} times what we think it is worth." if k >= 1.95
+            s += (" It costs about what we think it is worth." if abs(k - 1) < 0.01
+                  else f" It costs {k:.1f} times what we think it is worth." if k >= 1.95
                   else f" It costs {abs(k - 1) * 100:.0f}% {'more' if k > 1 else 'less'} than we think it is worth.")
         lines.append(s)
     if gap is not None:

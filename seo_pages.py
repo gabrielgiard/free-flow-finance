@@ -497,7 +497,7 @@ def not_found_page(companies, sectors):
 <main class="nf">
   <h1>Page not found</h1>
   <p id="nf-why">This address doesn't match any page on FreeFlow Finance.</p>
-  <p><a class="btn btn-violet" href="/">Go to the homepage</a> &nbsp; <a class="btn" href="/#/screener">Search all {len(companies)} companies</a></p>
+  <p><a class="btn btn-violet" href="/">Go to the homepage</a> &nbsp; <a class="btn" href="/#/screener">Search all {len(companies):,} companies</a></p>
   <h2>Largest companies</h2>
   <div class="nf-chips">{chips}</div>
   <h2>Sectors</h2>

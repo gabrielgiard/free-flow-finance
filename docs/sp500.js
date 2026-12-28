@@ -235,18 +235,3 @@ function mountSp500(root) {
   });
 }
 
-/* homepage band */
-function homeSp500HTML() {
-  if (typeof FF_LAB === 'undefined' || FF_SP.list().length < 100 || !FF_SP.level()) return '';
-  const x = FF_SP.run(null);
-  return `
-  <section class="home-band">
-    <div class="wrap"><a class="sp-home card" href="#/sp500">
-      <div class="sp-home-t"><div class="eyebrow">The whole index, one company at a time</div>
-        <h2>What is the S&amp;P 500 worth?</h2>
-        <p>We value all ${x.rows.length} companies and add them up. Today that comes to <b>${spN(x.value)}</b>, against an index at <b>${spN(x.base)}</b>.</p>
-        <span class="section-link">See which companies make the difference</span></div>
-      <div class="sp-home-g"><div class="sp-home-n"><b class="${spCls(x.up)}">${spPct(x.up)}</b><span>our value against the price</span></div>${spGaugeHTML(x, true)}</div>
-    </a></div>
-  </section>`;
-}

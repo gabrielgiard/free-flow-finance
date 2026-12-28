@@ -155,4 +155,16 @@ BANK = {
     "EG": dict(kind="insurer", bv=14.1, roe0=0.129, roe1=0.125, pay=0.60),
     "GL": dict(kind="insurer", bv=6.6, roe0=0.189, roe1=0.195, pay=0.85),
     "L": dict(kind="insurer", bv=19.1, roe0=0.097, roe1=0.105, pay=0.55),
+    # Added 28 December 2026: book value per share and return on equity from the
+    # latest quarter; for RenaissanceRe and Unum today's return is an average.
+    "CM": dict(kind="bank", bv=42.01, roe0=0.157, roe1=0.138, pay=0.55),
+    "EWBC": dict(kind="bank", bv=9.04, roe0=0.166, roe1=0.150, pay=0.40),
+    "FCNCA": dict(kind="bank", bv=19.26, roe0=0.110, roe1=0.115, pay=0.75),
+    "ALLY": dict(kind="bank", bv=12.98, roe0=0.099, roe1=0.115, pay=0.55),
+    "MKL": dict(kind="insurer", bv=18.47, roe0=0.096, roe1=0.100, pay=0.30),
+    "RNR": dict(kind="insurer", bv=10.49, roe0=0.130, roe1=0.125, pay=0.65),
+    "UNM": dict(kind="insurer", bv=10.68, roe0=0.090, roe1=0.115, pay=0.75),
+    "KNSL": dict(kind="insurer", bv=1.84, roe0=0.278, roe1=0.210, pay=0.25),
+    "OGE": dict(kind="utility", bv=5.22, roe0=0.110, roe1=0.112, pay=0.55),
+    "FTS": dict(kind="utility", bv=17.08, roe0=0.076, roe1=0.088, pay=0.55),
 }

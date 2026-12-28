@@ -767,7 +767,7 @@ EXPANSION9 = [
        (4, 4, 3, 4)),
 
     C("EIX", "Edison International", "utilities", "Rosemead, California", 1886,
-       "Pedro Pizarro", "NYSE", 63.7, 0.38477, 0, 19.42,
+       "Pedro Pizarro (Steven Powell from February 2027)", "NYSE", 63.7, 0.38477, 0, 19.42,
        [0.0566, 0.0554, 0.0542, 0.0529, 0.0517], 0.0428, 0.042, 0.083, 0.022,
        "Edison International owns Southern California Edison, which delivers electricity to "
        "15 million people. Its equipment is under investigation over the Eaton fire, which "
@@ -1186,7 +1186,7 @@ EXPANSION9 = [
        (4, 4, 5, 5)),
 
     C("HIG", "The Hartford Insurance Group, Inc.", "financials", "Hartford, Connecticut", 1810,
-       "Christopher Swift", "NYSE", 124.31, 0.2674, 0, 29.59,
+       "Christopher Swift (Mo Tooker from March 2027)", "NYSE", 124.31, 0.2674, 0, 29.59,
        [0.072, 0.0707, 0.0695, 0.0682, 0.067], 0.1204, 0.1013, 0.088, 0.022,
        "The Hartford insures small businesses, workers and homes and has done so since 1810; "
        "Abraham Lincoln was a customer. It is one of the leading insurers of small American "
@@ -1428,7 +1428,7 @@ EXPANSION9 = [
        (4, 3, 4, 4)),
 
     C("ERIE", "Erie Indemnity Company", "financials", "Erie, Pennsylvania", 1925,
-       "Timothy NeCastro", "Nasdaq", 255.04, 0.05231, -0.24, 4.12,
+       "Brian Bolash (interim)", "Nasdaq", 255.04, 0.05231, -0.24, 4.12,
        [0.06, 0.0575, 0.055, 0.0525, 0.05], 0.135, 0.145, 0.083, 0.025,
        "Erie Indemnity manages the Erie Insurance Exchange, which insures cars and homes in "
        "12 states and is owned by its policyholders. Erie Indemnity simply takes a fee of 25% "

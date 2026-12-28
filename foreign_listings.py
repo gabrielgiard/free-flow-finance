@@ -8,7 +8,9 @@ dollars. Each entry: site ticker -> (Yahoo symbol, currency).
 Currency "GBp" means British pence (London quotes most shares in pence), so
 the pound rate is divided by 100. A few London shares are quoted in dollars:
 Compass Group switched on 1 April 2026, and reading its dollar price as pence
-put it on the site at $0.46 with +5,896% upside.
+put it on the site at $0.46 with +5,896% upside. Tickers move too: Roche's
+non-voting shares became ROP on 17 March 2026, and its price stood still on the
+site until the symbol was changed here.
 
 Exchange rates are fetched once per run (Yahoo, e.g. "EURUSD=X"). If that
 fails, or the answer is more than 30% away from the fallback below, the
@@ -49,7 +51,7 @@ FOREIGN_LISTINGS = {
     "1299": ("1299.HK", "HKD"), "2318": ("2318.HK", "HKD"), "8766": ("8766.T", "JPY"),
     "LSEG": ("LSEG.L", "GBp"), "ADYEN": ("ADYEN.AS", "EUR"),
     # health
-    "ROG": ("ROG.SW", "CHF"), "CSL": ("CSL.AX", "AUD"), "4568": ("4568.T", "JPY"),
+    "ROG": ("ROP.SW", "CHF"), "CSL": ("CSL.AX", "AUD"), "4568": ("4568.T", "JPY"),
     "LONN": ("LONN.SW", "CHF"), "EL.PA": ("EL.PA", "EUR"),
     # industrials
     "AIR": ("AIR.PA", "EUR"), "SAF": ("SAF.PA", "EUR"), "SU.PA": ("SU.PA", "EUR"),
@@ -116,7 +118,7 @@ FOREIGN_LISTINGS = {
 # rates of 21 December 2026 (Taiwan and Saudi Arabia are not on its list).
 FALLBACK_USD = {
     "USD": 1.0, "EUR": 1.0707, "GBP": 1.2786, "CHF": 1.1542, "JPY": 0.006187, "HKD": 0.12771,
-    "CNY": 0.14916, "KRW": 0.00075, "TWD": 0.031, "INR": 0.010825, "SGD": 0.76841,
+    "CNY": 0.14916, "KRW": 0.00075, "TWD": 0.0315, "INR": 0.010825, "SGD": 0.76841,
     "AUD": 0.64824, "CAD": 0.69386, "SEK": 0.095203, "DKK": 0.143224, "SAR": 0.2667,
     "NOK": 0.100502,
 }

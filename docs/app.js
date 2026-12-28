@@ -424,14 +424,6 @@ document.addEventListener('click', (e) => {
     } else go();
     return;
   }
-  // A rating on the homepage opens the screener filtered to it.
-  const rateEl = e.target.closest('[data-screen-rating]');
-  if (rateEl) {
-    SCREEN.sectors.clear(); SCREEN.ratings.clear();
-    SCREEN.ratings.add(rateEl.dataset.screenRating);
-    go('#/screener');
-    return;
-  }
   const navEl = e.target.closest('[data-route]');
   if (navEl) {
     const r = navEl.dataset.route;
@@ -581,7 +573,7 @@ backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'sm
   matchMedia('(max-width: 480px)').addEventListener?.('change', setPh);
   const foot = document.getElementById('footer-count');
   if (foot) foot.textContent =
-    `An independent, educational equity research library covering ${n} global ` +
+    `An independent, educational equity research library covering ${n.toLocaleString('en-US')} global ` +
     `companies — two consistent models, DCF and peer multiples, built and maintained by a high school student.`;
 })();
 
@@ -625,7 +617,7 @@ function refreshScreener(keepLimit) {
   const count = document.getElementById('screen-count');
   if (count) {
     const n = screenerResults().length;
-    count.textContent = `${n} of ${FF_DATA.companies.length} companies match`;
+    count.textContent = `${n} of ${FF_DATA.companies.length.toLocaleString('en-US')} companies match`;
   }
 }
 

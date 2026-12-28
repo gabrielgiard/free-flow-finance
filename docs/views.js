@@ -105,13 +105,10 @@ function coverageStats() {
 }
 
 /* ============================== HOMEPAGE ==============================
-   Top to bottom, one idea per band:
-     markets      the indices, oil, gold, the 10-year: what moved today
-     hero         what this site is, beside a live company chart
-     the library  how the ratings split, under whichever model is selected
-     top ideas    most upside / most downside, one table with a switch
-     sectors      every sector as a compact tile
-     about        who built it and how the model works                    */
+   Kept short on purpose: every company as a dot, one line of markets, what
+   moved today, six ideas, three ways in, and who made it. The sectors are in
+   the sidebar; the map, the stress lab and the rest have their own pages, in
+   the top bar.                                                        */
 
 /* Keep in step with MARKET in fetch_history.py. */
 const MARKETS = [
@@ -137,35 +134,24 @@ function marketRows() {
   }).filter(Boolean);
 }
 
-function mktSpark(r) {
-  const v = r.s.closes.slice(-23), w = 96, h = 26;
-  const lo = Math.min(...v), hi = Math.max(...v), sp = (hi - lo) || 1;
-  const pts = v.map((x, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 2 - (x - lo) / sp * (h - 4)).toFixed(1)}`);
-  // same colour as the day's change beside it, so a tile never says two things
-  const good = (r.chg >= 0) !== !!r.inv;
-  return `<svg class="mkt-sp ${good ? 'up' : 'down'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.join(' L')}"/></svg>`;
-}
-
 function marketStripHTML() {
   const rows = marketRows();
   if (!rows.length) return '';
   const asof = rows.find(r => r.k === '^GSPC') || rows[0];
   const tiles = rows.map(r => {
     const good = (r.chg >= 0) !== !!r.inv;
-    const chg = r.u === 'pct' ? `${r.diff >= 0 ? '+' : '−'}${Math.abs(r.diff * 100).toFixed(Math.abs(r.diff * 100) < 10 ? 1 : 0)} bp` : `${r.chg >= 0 ? '+' : '−'}${Math.abs(r.chg * 100).toFixed(2)}%`;
+    const chg = r.u === 'pct' && Math.abs(r.diff * 100) < 0.05 ? 'unchanged' : r.u === 'pct' ? `${r.diff >= 0 ? '+' : '−'}${Math.abs(r.diff * 100).toFixed(Math.abs(r.diff * 100) < 10 ? 1 : 0)} bp` : `${r.chg >= 0 ? '+' : '−'}${Math.abs(r.chg * 100).toFixed(2)}%`;
     return `
       <button type="button" class="mkt-tile" data-mkt="${r.k}" aria-pressed="false" aria-label="${r.n}: ${pcFmtUnit(r.last, r.u)}, ${chg} on the day. Show the chart.">
         <span class="mkt-n">${r.n}</span>
         <span class="mkt-v">${pcFmtUnit(r.last, r.u)}</span>
-        <span class="mkt-c ${good ? 'up' : 'down'}">${r.chg >= 0 ? '▲' : '▼'} ${chg}</span>
-        ${mktSpark(r)}
+        <span class="mkt-c ${chg === 'unchanged' ? '' : good ? 'up' : 'down'}">${chg}</span>
       </button>`;
   }).join('');
   return `
   <section class="mkt-band" data-markets>
     <div class="wrap">
-      <div class="mkt-head"><span class="mkt-k">Markets</span><span class="mkt-when">close · ${pcFmtDate(asof.when, false)} · tap any to chart it</span></div>
-      <div class="mkt-row">${tiles}</div>
+      <div class="mkt-row" role="group" aria-label="Markets at the ${pcFmtDate(asof.when, false)} close. Press one to see its chart.">${tiles}</div>
       <div class="mkt-panel" hidden></div>
     </div>
   </section>`;
@@ -212,15 +198,13 @@ function ideaRows(kind) {
   const sub = c => kind === 'lbo'
     ? `<span title="The most a buyout firm could pay for a 20% return, versus today's price">LBO value ${FMT.pct(lboGap(c), 0)} vs price</span>`
     : fmtSector(c.sec);
-  return list.slice(0, 8).map((c, i) => `
+  return list.slice(0, 6).map(c => `
     <tr data-route="company" data-ticker="${c.t}">
-      <td class="idx hide-sm">${i + 1}</td>
       <td class="tk">${c.t}</td>
       <td title="${escapeHtml(c.n)}">${escapeHtml(shortName(c))}<div class="row-name">${sub(c)}</div></td>
       <td class="num hide-sm">${FMT.usd(c.price)}</td>
       <td class="num hide-sm" style="color:var(--gold-soft)">${fvStr(c.fv)}</td>
       ${upCellHTML(c)}
-      <td class="hide-sm"><span class="rating-pill ${ratingClass(c.rating)}">${c.rating}</span></td>
     </tr>`).join('');
 }
 
@@ -240,44 +224,29 @@ function mountHomeIdeas(root) {
 }
 
 const RATING_ORDER = ['Strong Buy', 'Buy', 'Hold', 'Reduce', 'Sell'];
-function sectorTileHTML(s) {
-  const cs = inSector(s.k);
-  const ups = cs.filter(c => c.fv > 0).map(c => c.upside).sort((a, b) => a - b);
-  const med = ups.length ? (ups.length % 2 ? ups[(ups.length - 1) / 2] : (ups[ups.length / 2 - 1] + ups[ups.length / 2]) / 2) : null;
-  const mix = RATING_ORDER.map(r => {
-    const n = cs.filter(c => c.rating === r).length;
-    return n ? `<i style="flex:${n};background:${ratingColor(r)}" title="${r}: ${n}"></i>` : '';
-  }).join('');
-  const w = med == null ? 0 : Math.min(1, Math.abs(med) / 0.4) * 50;
-  return `
-    <div class="st-tile" data-route="sector" data-key="${s.k}" tabindex="0" role="link">
-      <div class="st-top"><span class="st-ico">${SECTOR_ICONS[s.k] || ''}</span><span class="st-n">${s.count}</span></div>
-      <h3>${s.n}</h3>
-      <div class="st-mix" aria-hidden="true">${mix}</div>
-      <div class="st-row">
-        <span class="st-k">Median upside</span>
-        <span class="st-ub" aria-hidden="true"><i class="${med >= 0 ? 'pos' : 'neg'}" data-tw="st-${s.k}" style="${med >= 0 ? 'left:50%' : 'right:50%'};width:${w.toFixed(1)}%"></i></span>
-        <span class="st-v ${med == null ? '' : upClass(med)}" data-num="st-${s.k}" data-val="${med}" data-fmt="pct">${med == null ? '—' : FMT.pct(med)}</span>
-      </div>
-    </div>`;
+/* Three ways in for someone who did not come to look up a company. */
+function homeDoorsHTML() {
+  const doors = [];
+  if (typeof FF_SP !== 'undefined' && typeof FF_LAB !== 'undefined' && FF_SP.list().length > 100 && FF_SP.level()) {
+    const x = FF_SP.run(null);
+    doors.push(['#/sp500', 'What is the S&amp;P 500 worth?', `Add up our values for all ${x.rows.length} companies and you get ${spN(x.value)}. The index is at ${spN(x.base)}.`, 'See the gap']);
+  }
+  if (typeof viewStart === 'function') doors.push(['#/start', 'Value a company yourself', 'Three guesses, three minutes. Then see how close you came to our number and to the market’s.', 'Start the walkthrough']);
+  if (typeof viewPlay === 'function') {
+    playLoad();
+    const done = PLAY.store.days[FF_PLAY.day()];
+    doors.push(['#/play', 'Cheap or expensive?', done ? `You scored ${done.filter(Boolean).length} out of ${done.length} today. A new ten arrives tomorrow.` : 'The Daily Ten: ten companies, one call each. The same ten for everyone.', done ? 'See today’s answers' : 'Play today’s ten']);
+  }
+  return doors.length ? `
+  <section class="hm">
+    <div class="wrap hm-doors">${doors.map(d => `<a class="card" href="${d[0]}"><h2>${d[1]}</h2><p>${d[2]}</p><span>${d[3]}</span></a>`).join('')}</div>
+  </section>` : '';
 }
 
 function viewHome() {
   const m = FF_DATA.meta;
-  const cov = coverageStats();
-  const all = FF_DATA.companies;
-  const counts = {}; RATING_ORDER.forEach(r => counts[r] = 0);
-  all.forEach(c => counts[c.rating]++);
-  const total = all.length;
+  const n = FF_DATA.companies.length;
   const tab = STATE.homeIdeas || 'up';
-  const modelWord = MODEL.cur === 'mx' ? 'peer multiples' : 'the DCF';
-
-  const ratingSegs = RATING_ORDER.map(r => `
-    <button type="button" class="rb-seg" data-screen-rating="${r}" style="flex:${counts[r] || 0.001};--c:${ratingColor(r)}"
-      aria-label="${r}: ${counts[r]} companies. Open them in the screener.">
-      ${counts[r] / total > 0.07 ? `<span>${counts[r]}</span>` : ''}</button>`).join('');
-  const ratingKey = RATING_ORDER.map(r => `
-    <button type="button" class="rb-key" data-screen-rating="${r}"><i style="background:${ratingColor(r)}"></i>${r}<b>${counts[r]}</b></button>`).join('');
 
   return `
   ${heroFieldHTML()}
@@ -290,34 +259,11 @@ function viewHome() {
   ${marketStripHTML()}
   ${typeof homeNewsHTML === 'function' ? homeNewsHTML() : ''}
 
-  ${typeof homeMapHTML === 'function' ? homeMapHTML() : ''}
-
-  ${typeof homeSp500HTML === 'function' ? homeSp500HTML() : ''}
-
-  ${typeof homeStartHTML === 'function' ? homeStartHTML() : ''}
-
-  ${typeof homeQuestionsHTML === 'function' ? homeQuestionsHTML() : ''}
-
-  ${typeof homePlayHTML === 'function' ? homePlayHTML() : ''}
-
-  <section class="home-band">
+  <section class="hm">
     <div class="wrap">
-      <div class="hb-head">
-        <div><div class="eyebrow">The library today</div><h2>How ${total} companies are rated</h2>
-          <p class="sub">On the same five-point scale, from the upside under ${modelWord}. Click a rating to see those companies.</p></div>
-        <div class="hb-model"><span>Rated with</span>${modelSliderHTML('hdr')}</div>
-      </div>
-      <div class="rb" role="group" aria-label="Ratings across the library">${ratingSegs}</div>
-      <div class="rb-keys">${ratingKey}</div>
-    </div>
-  </section>
-
-  <section class="home-band">
-    <div class="wrap">
-      <div class="hb-head">
-        <div><div class="eyebrow">Ideas</div><h2>Where the model disagrees with the market</h2>
-          <p class="sub">Ranked by the gap between the price and the fair value under ${modelWord}.</p></div>
-        <span class="section-link" data-route="screener">Screen all ${cov.n} companies</span>
+      <div class="hm-head">
+        <h2>Where the model disagrees with the market</h2>
+        <a class="section-link" href="#/screener">Screen all ${n.toLocaleString('en-US')} companies</a>
       </div>
       <div class="ideas" data-ideas>
         <div class="pc-ranges" role="group" aria-label="Which list">
@@ -325,43 +271,20 @@ function viewHome() {
         </div>
         <div class="table-wrap">
           <table class="ff-table ideas-table">
-            <thead><tr><th class="hide-sm"><span class="sr-only">Rank</span></th><th>Ticker</th><th>Company</th><th class="num hide-sm">Price</th><th class="num hide-sm">Fair value</th><th class="num">Upside</th><th class="hide-sm">Rating</th></tr></thead>
+            <thead><tr><th>Ticker</th><th>Company</th><th class="num hide-sm">Price</th><th class="num hide-sm">Fair value</th><th class="num">Upside</th></tr></thead>
             <tbody>${ideaRows(tab)}</tbody>
           </table>
         </div>
-        ${typeof trustOf === 'function' ? `<p class="ideas-note">${all.filter(c => trustOf(c).conf.level === 'Low').length} low-confidence fair values are left out of the upside and downside lists. Each company page explains its own.</p>` : ''}
       </div>
     </div>
   </section>
 
-  ${typeof homeTermHTML === 'function' ? homeTermHTML() : ''}
+  ${homeDoorsHTML()}
 
-  <section class="home-band">
+  <section class="hm hm-about">
     <div class="wrap">
-      <div class="hb-head">
-        <div><div class="eyebrow">Coverage</div><h2>${cov.sectors} sectors</h2>
-          <p class="sub">Each bar is the sector's rating mix; open one for the full sortable list.</p></div>
-      </div>
-      <div class="st-grid">${FF_DATA.sectors.map(sectorTileHTML).join('')}</div>
-    </div>
-  </section>
-
-  <section class="home-band">
-    <div class="wrap">
-      <div class="two-col home-about">
-        <div class="card">
-          <span class="tag tag-lilac" style="margin-bottom:14px;">About the analyst</span>
-          <h2 style="font-size:22px;">Built by a 17-year-old who got a couple of stocks for Christmas.</h2>
-          <p>I'm Gabriel Giard, a high school senior. FreeFlow Finance is my attempt to build the kind of coverage a junior analyst at a bank would produce — for anyone to read, whether you know what a discount rate is or you're about to learn.</p>
-          <button class="btn btn-ghost" data-route="about">Read the full story ${ICN.arrow}</button>
-        </div>
-        <div class="card">
-          <span class="tag tag-lilac" style="margin-bottom:14px;">Methodology</span>
-          <h2 style="font-size:22px;">Same models, every time. On purpose.</h2>
-          <p>Every company runs through the identical two-stage discounted cash flow, and a second model values it at the multiples of its closest peers. No cherry-picked assumptions to hit a target: the models decide, then the pages explain what they decided. Flip between the two anywhere on the site.</p>
-          <button class="btn btn-ghost" data-route="methodology">See how it works ${ICN.arrow}</button>
-        </div>
-      </div>
+      <h2>Built by a 17-year-old who got a couple of stocks for Christmas.</h2>
+      <p>I'm Gabriel Giard, a high school senior. Every company here runs through the same two models, with no assumptions picked to hit a target. <a href="#/about">Read the full story</a> or <a href="#/methodology">see how it works</a>.</p>
     </div>
   </section>`;
 }
@@ -385,7 +308,7 @@ function heroFindDefault() {
 function heroFindHTML() {
   return `
   <div class="hfind" data-hfind>
-    <label class="hfind-k" for="hfind-q">Look up any of the ${FF_DATA.companies.length} companies</label>
+    <label class="hfind-k" for="hfind-q">Look up any of the ${FF_DATA.companies.length.toLocaleString('en-US')} companies</label>
     <div class="hfind-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input id="hfind-q" type="text" autocomplete="off" spellcheck="false" placeholder="Ticker or name, e.g. Apple" aria-describedby="hfind-cap">
@@ -729,16 +652,18 @@ function cashStepsHTML(c) {
   const b = c.br;
   if (!b || c.ri) return '';
   const re = c.sec === 'realestate', $ = m => (m < 0 ? '−' : '') + FMT.usdB(Math.abs(m * c.rev));
-  const act = b.act != null ? b.act : b.rep, keep = b.way === 'keep' && b.act != null;
+  const act = b.act != null ? b.act : b.rep, keep = b.way === 'keep';
   const row = (l, m, cls = '', sub = '') => `<div class="cs-row ${cls}"><span>${l}${sub ? `<small>${sub}</small>` : ''}</span><b class="mono">${$(m)}</b><i class="mono">${FMT.pctPlain(m)}</i></div>`;
   const step = (l, m, sub) => `<div class="cs-row step"><span>${l}<small>${sub}</small></span><b class="mono">${m < 0 ? '−' : '+'}${FMT.usdB(Math.abs(m * c.rev))}</b><i class="mono">${m < 0 ? '−' : '+'}${FMT.pctPlain(Math.abs(m))}</i></div>`;
   const notes = [];
-  if (keep) notes.push(`${shortName(c)} reports ${FMT.pctPlain(b.act)} of sales as free cash flow, but that is not a guide this year: ${b.why || 'it is distorted'}. We start from ${FMT.pctPlain(b.rep)} instead.`);
+  if (keep && b.act == null) notes.push(`${shortName(c)}'s reported cash flow is not a guide this year: ${b.why}. We start from ${FMT.pctPlain(b.rep)} of sales instead.`);
+  else if (keep) notes.push(`${shortName(c)} reports ${FMT.pctPlain(b.act)} of sales as free cash flow, but that is not a guide this year: ${b.why || 'it is distorted'}. We start from ${FMT.pctPlain(b.rep)} instead.`);
   else if (b.way === 'norm' && b.norm != null) notes.push(b.norm > b.rep
     ? `This is unusually low, as it often is during a building boom or a hard year. The model starts here and assumes a recovery to ${FMT.pctPlain(b.norm)}, before these steps, by year five.`
     : `This is unusually high. The model starts here and assumes ${FMT.pctPlain(b.norm)}, before these steps, by year five.`);
   if (re) notes.push('AFFO is the cash left after interest and the upkeep of the buildings. It is our estimate for 2026, from company guidance.');
-  if (c.ck && FF_DATA.meta.ck) notes.push(`Revenue, debt${re ? ' and shares' : ', shares and cash flow'} checked against the latest reported figures on ${ffDay(FF_DATA.meta.ck)}.`);
+  const ckDay = c.ck === 2 ? FF_DATA.meta.ck2 : FF_DATA.meta.ck;
+  if (c.ck && ckDay) notes.push(`Revenue, debt${re ? ' and shares' : ', shares and cash flow'} checked against the latest reported figures on ${ffDay(ckDay)}.`);
   return `
       <div class="card cash-steps">
         <div class="cs-h"><b>The cash flow we value</b><span>share of sales</span></div>
@@ -1235,7 +1160,7 @@ function viewAbout() {
           <h4>The Story</h4>
           <p>It started at Christmas in 2022, with a couple of stocks unwrapped without much fanfare. Most people would have let them sit in a brokerage account. Instead they turned into the question that built this entire site: what makes a company actually worth what the market says it's worth?</p>
           <p>Since then I've taken every finance, economics and sociology class my high school offers, and gone looking well beyond the classroom — including Yale's Financial Markets course on Coursera, taught by Nobel laureate Robert Shiller, which is where a lot of the thinking behind the discounted cash flow model on this site was sharpened.</p>
-          <p>FreeFlow Finance is the result: a self-built equity research shop covering ${FF_DATA.companies.length} companies, using the same rigor I'd want to apply if I were a junior analyst at a bank, explained clearly enough that a friend with zero finance background could open any page and actually follow it.</p>
+          <p>FreeFlow Finance is the result: a self-built equity research shop covering ${FF_DATA.companies.length.toLocaleString('en-US')} companies, using the same rigor I'd want to apply if I were a junior analyst at a bank, explained clearly enough that a friend with zero finance background could open any page and actually follow it.</p>
           <h4>Why "FreeFlow"</h4>
           <p>Free cash flow is the number at the center of almost every serious valuation — what's left over after a business pays for everything it needs to keep running and growing. The name is a small nod to that idea, and to the goal of making financial analysis flow more freely to anyone curious enough to look.</p>
         </div>
@@ -1244,7 +1169,7 @@ function viewAbout() {
             <div class="tl-item"><h4>The spark</h4><p>Given a couple of stocks as a Christmas gift in 2022, and started asking why they were priced the way they were.</p></div>
             <div class="tl-item"><h4>The classroom</h4><p>Took finance, economics and sociology courses in high school to build a foundation across markets and human behavior.</p></div>
             <div class="tl-item"><h4>Yale Financial Markets</h4><p>Completed the online course taught by Nobel Prize–winning economist Robert Shiller.</p></div>
-            <div class="tl-item"><h4>FreeFlow Finance</h4><p>Built a DCF library to apply everything learned, one ticker at a time. It started at 100 companies and now covers ${FF_DATA.companies.length}.</p></div>
+            <div class="tl-item"><h4>FreeFlow Finance</h4><p>Built a DCF library to apply everything learned, one ticker at a time. It started at 100 companies and now covers ${FF_DATA.companies.length.toLocaleString('en-US')}.</p></div>
           </div>
         </div>
       </div>
@@ -1360,7 +1285,7 @@ function viewMethodology() {
       ${crumbs({ href: '#/', label: 'Home' }, { label: 'Methodology' })}
       <div class="eyebrow">Methodology</div>
       <h1 style="font-size:36px;max-width:680px;">How every fair value on this site gets built.</h1>
-      <p style="max-width:600px;font-size:15px;">The same process, applied identically whether the company is a 150-year-old oil major or a rocket company that listed this year. Consistency is the entire point — it's what makes ${FF_DATA.companies.length} companies actually comparable.</p>
+      <p style="max-width:600px;font-size:15px;">The same process, applied identically whether the company is a 150-year-old oil major or a rocket company that listed this year. Consistency is the entire point — it's what makes ${FF_DATA.companies.length.toLocaleString('en-US')} companies actually comparable.</p>
     </div>
   </section>
   <section style="padding-top:10px;">
@@ -1417,10 +1342,10 @@ function viewMethodology() {
           <div class="label" style="font-size:12px;color:var(--text-muted);letter-spacing:.01em;margin-bottom:14px;">Updated automatically</div>
           <ul class="bullets cat">
             <li><strong style="color:var(--text)">Share prices</strong> — every weekday, from market data.</li>
-            <li><strong style="color:var(--text)">Revenue, share count and free cash flow</strong> — refreshed about once a week from a data feed. For ${(FF_DATA.meta.n_checked || 0) || 'many'} companies these figures and net debt were also checked against their latest reported results${FF_DATA.meta.ck ? ` in the ${ffDay(FF_DATA.meta.ck)} review` : ''}, and the feed may only move them a little. A bigger change is held back until someone checks it, because feeds make mistakes: this one has sent revenue in the wrong currency and share counts from before a split.</li>
+            <li><strong style="color:var(--text)">Revenue, share count and free cash flow</strong> — refreshed about once a week from a data feed. For ${(FF_DATA.meta.n_checked || 0) || 'many'} companies these figures and net debt were also checked against their latest reported results${FF_DATA.meta.ck ? ` in the ${ffDay(FF_DATA.meta.ck)} review${FF_DATA.meta.ck2 ? ` (${ffDay(FF_DATA.meta.ck2)} for the newest 169)` : ''}` : ''}, and since then the feed can only report a change: if it says sales rose 3%, ours rise 3%, whatever level it shows. A bigger change is held back until someone checks it, because feeds make mistakes: this one has sent revenue in the wrong currency and share counts from before a split. Companies that report in another currency are converted at the latest exchange rate.</li>
             <li><strong style="color:var(--text)">Discount rates</strong> — every WACC here was set against a 4.63% ten-year Treasury yield. When that rate moves, the cost of capital moves for everyone, so each company's WACC shifts by the same amount. Each keeps its own risk premium exactly as written, so the relative ranking between companies is unchanged.</li>
             <li><strong style="color:var(--text)">Starting cash margin</strong> — reported free cash flow divided by revenue, then the two corrections in step 1. Interest is taken at 4.5% of net debt, less 21% tax. The part of pay in shares above 10% of sales is assumed to halve by year five.</li>
-            <li><strong style="color:var(--text)">The five-year growth path</strong> — year one is set to the company's actual trailing revenue growth, then faded in a straight line. By year five it is halfway between the sector's long-run growth and the economy's 4.5%, never more than three quarters of a fast starting rate, and never far above what the company itself has managed over five years. Year one is clamped to a &minus;25% to +45% band and may not move more than 20 points in a single run. Commodity companies, property trusts and companies that have just merged keep a forecast written by hand.</li>
+            <li><strong style="color:var(--text)">The five-year growth path</strong> — year one is set to the company's actual trailing revenue growth, then faded in a straight line. By year five it is halfway between the sector's long-run growth and the economy's 4.5%, never more than three quarters of a fast starting rate, and never far above what the company itself has managed over five years. Year one is clamped to a &minus;25% to +45% band and may not move more than 20 points in a single run. Commodity companies, property trusts, banks, insurers, regulated utilities and companies that have just bought or sold a large business keep a forecast written by hand.</li>
             <li><strong style="color:var(--text)">The year-five margin target</strong> — set to the current margin plus one third of the gap to the sector median, capped at 8 points of movement either way. A company earning far below its peers is assumed to close part of that gap; one earning far above is assumed to give some back. Businesses that live on thin margins, such as drug distributors and grocers, are left where they are.</li>
           </ul>
           <p style="font-size:12px;color:var(--text-dim);margin:16px 0 0;">Every automatic change runs through guard rails. A figure that moves more than 15 percentage points, or produces a discount rate below the terminal growth rate, is reported and ignored rather than applied — those are almost always data problems, not real changes.</p>
@@ -1533,7 +1458,7 @@ function screenerTableHTML() {
   if (!rows.length) {
     return `<div class="empty-state">
       <h3 style="color:var(--text);font-size:18px;">No companies match those filters</h3>
-      <p>Try loosening one: the whole library is ${FF_DATA.companies.length} companies.</p>
+      <p>Try loosening one: the whole library is ${FF_DATA.companies.length.toLocaleString('en-US')} companies.</p>
     </div>`;
   }
   const cols = [
@@ -1583,7 +1508,7 @@ function viewScreener() {
     <div class="wrap">
       ${crumbs({ href: '#/', label: 'Home' }, { label: 'Screener' })}
       <div class="eyebrow">Stock Screener</div>
-      <h1 style="font-size:32px;max-width:680px;">Filter all ${FF_DATA.companies.length} companies on the model's own output.</h1>
+      <h1 style="font-size:32px;max-width:680px;">Filter all ${FF_DATA.companies.length.toLocaleString('en-US')} companies on the model's own output.</h1>
       <p style="max-width:600px;font-size:14.5px;">Every number here comes from the same ${MODEL.cur === 'mx' ? 'peer multiples model' : 'DCF'}, so the comparisons hold. Combine filters to find, say, every net-cash company trading below 5x sales with upside to fair value.</p>
     </div>
   </section>

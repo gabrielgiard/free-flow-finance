@@ -33,7 +33,7 @@ function viewData() {
       <p style="max-width:640px;font-size:15px;">Every fair value and the inputs behind it, free to use in class, in a newsletter or in your own project. We only ask for a link back.</p>
     </div></section>
     <section style="padding-top:12px;"><div class="wrap" data-dp>
-      <div class="dp-two"><div class="card"><h2>Spreadsheet</h2><p>${FF_DATA.companies.length} companies, one row each. Opens in Excel, Google Sheets or Numbers.</p>
+      <div class="dp-two"><div class="card"><h2>Spreadsheet</h2><p>${FF_DATA.companies.length.toLocaleString('en-US')} companies, one row each. Opens in Excel, Google Sheets or Numbers.</p>
           <div class="dp-f">${F.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
           <button type="button" class="btn btn-violet" data-dp-csv>Download the spreadsheet</button></div>
         <div class="card"><h2>For developers</h2><p>The same table as JSON, rebuilt after each US market close. No key, and any website may read it.</p>

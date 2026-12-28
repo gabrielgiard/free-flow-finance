@@ -11,8 +11,14 @@ net debt that swung by tens of billions overnight.
 
 CHECKED   ticker -> (price that day, shares bn, revenue $bn, net debt $bn,
                      free cash flow as a share of revenue)
-          Banks and insurers carry only price and shares; their inputs are in
+          Banks and insurers carry only price, shares and revenue (last annual
+          report, used for the sales ratios); their inputs are in
           bank_inputs.py.
+
+Every US row was compared again on 26 December 2026 with the annual reports
+filed with the SEC. Companies whose financial year ended in the autumn were
+moved to the new annual figure (Keysight, Ciena, Agilent, Air Products,
+Cencora, and Jacobs, Nordson, HP and Tyson in companies/expansion10-11.py).
 
 Net debt is borrowings minus cash and liquid securities. Rent commitments
 (operating leases) are left out, because rent is already paid out of cash flow;
@@ -36,7 +42,7 @@ CHECKED_ON = "2026-12-22"
 VALID_DAYS = 200          # after this the automatic feed is trusted on its own again
 
 CHECKED = {
-    "A": (184.58, 0.2819, 7.37, 2.39, 0.1723),
+    "A": (184.58, 0.2819, 7.55, 2.39, 0.1723),
     "AAPL": (337.76, 14.5942, 478.83, -42.46, 0.2842),
     "ABBV": (285.17, 1.7671, 66.01, 70.55, 0.2859),
     "ABNB": (184.37, 0.5896, 13.93, -10.07, 0.3597),
@@ -48,10 +54,10 @@ CHECKED = {
     "ADSK": (222.76, 0.209, 8.1, 2.8, 0.3593),
     "AEM": (178.44, 0.5056, 15.05, -3.3, 0.2771),
     "AEP": (124.0, 0.5445, None, None, None),
-    "AFL": (113.63, 0.5013, None, None, None),
+    "AFL": (113.63, 0.5013, 17.2, None, None),
     "AIG": (74.48, 0.5229, None, None, None),
     "AJG": (280.49, 0.2564, 15.11, 12.72, 0.1516),
-    "ALL": (256.24, 0.2529, None, None, None),
+    "ALL": (256.24, 0.2529, 67.7, None, None),
     "AMAT": (328.26, 0.7936, 34.45, -2.03, 0.18),
     "AMD": (512.84, 1.6325, 45.44, -7.72, 0.1554),
     "AME": (240.0, 0.2293, 8.19, 6.3, 0.2357),
@@ -59,7 +65,7 @@ CHECKED = {
     "AMZN": (264.38, 10.8131, 797.46, 99.78, -0.0588),
     "ANET": (226.2, 1.2612, 11.89, -14.36, 0.4222),
     "AON": (320.01, 0.2122, 17.58, 13.97, 0.1849),
-    "APD": (289.32, 0.2227, 12.6, 17.27, -0.0239),
+    "APD": (289.32, 0.2227, 12.99, 17.27, -0.0239),
     "APH": (78.62, 2.4693, 33.05, 12.57, 0.1549),
     "APO": (114.12, 0.5905, 26.1, 0.0, 0.266),
     "APP": (491.71, 0.3347, 7.61, 0.35, 0.6439),
@@ -67,12 +73,12 @@ CHECKED = {
     "ARES": (128.29, 0.3303, 4.98, 12.27, -0.1234),
     "AVGO": (391.05, 4.7736, 106.53, 28.77, 0.425),
     "AXON": (440.81, 0.0812, 3.42, 1.33, 0.0237),
-    "AXP": (302.22, 0.6705, None, None, None),
+    "AXP": (302.22, 0.6705, 77.1, None, None),
     "AZN": (174.63, 1.55, 62.38, 26.16, 0.1637),
     "AZO": (2929.2, 0.0161, 20.34, 9.57, 0.0895),
     "B": (34.94, 1.63, 21.58, -0.91, 0.2261),
     "BA": (156.34, 0.7925, 94.91, 27.79, 0.0002),
-    "BAC": (46.56, 6.9002, None, None, None),
+    "BAC": (46.56, 6.9002, 113.1, None, None),
     "BDX": (207.93, 0.2724, 19.46, 15.62, 0.1423),
     "BE": (212.87, 0.2957, 3.83, 0.3, 0.114),
     "BHP": (40.52, 2.5421, 58.76, 9.87, 0.1961),
@@ -83,17 +89,17 @@ CHECKED = {
     "BRK.B": (576.17, 2.0919, None, None, None),
     "BSX": (45.01, 1.4492, 21.07, 11.34, 0.158),
     "BX": (113.67, 1.2434, 15.47, 0.0, 0.3769),
-    "C": (110.44, 1.6552, None, None, None),
+    "C": (110.44, 1.6552, 85.2, None, None),
     "CAH": (268.2, 0.2316, 257.75, 2.61, 0.019),
     "CARR": (49.19, 0.8182, 22.79, 10.53, 0.1044),
     "CAT": (571.11, 0.4597, 77.77, 3.6, 0.1237),
-    "CB": (354.56, 0.3821, None, None, None),
+    "CB": (354.56, 0.3821, 59.4, None, None),
     "CCL": (31.25, 1.3446, 27.59, 22.72, 0.1153),
     "CDNS": (324.33, 0.2744, 6.13, 1.27, 0.2871),
     "CEG": (273.67, 0.3543, 34.25, 22.79, 0.0385),
     "CHTR": (183.91, 0.1636, 66.0, 114.0, 0.068),
     "CI": (254.72, 0.2642, 286.32, 23.84, 0.0289),
-    "CIEN": (293.31, 0.1418, 6.02, 0.66, 0.1353),
+    "CIEN": (293.31, 0.1418, 6.47, 0.66, 0.1353),
     "CL": (95.2, 0.7949, 21.29, 6.11, 0.178),
     "CLS": (285.98, 0.1205, 18.23, -3.14, 0.0299),
     "CMCSA": (26.62, 3.551, 123.01, 79.77, 0.1598),
@@ -101,11 +107,11 @@ CHECKED = {
     "CMG": (35.73, 1.265, 12.7, -0.6, 0.121),
     "CMI": (433.24, 0.1377, 35.83, 3.93, 0.0966),
     "CNC": (62.35, 0.49, 180.41, 15.54, 0.0218),
-    "COF": (170.95, 0.6015, None, None, None),
+    "COF": (170.95, 0.6015, 53.4, None, None),
     "COHR": (293.34, 0.1969, 7.91, 2.6, -0.2314),
     "COIN": (93.67, 0.2648, 5.44, -1.91, 0.2592),
     "COP": (129.81, 1.2013, 68.97, 13.33, 0.1611),
-    "COR": (351.93, 0.1908, 332.77, 11.64, 0.0122),
+    "COR": (351.93, 0.1908, 337.41, 11.64, 0.0122),
     "COST": (1041.02, 0.4431, 311.61, -17.34, 0.0304),
     "CPRT": (32.31, 0.8722, 4.72, -2.12, 0.25),
     "CRH": (85.83, 0.6652, 38.96, 16.47, 0.0652),
@@ -156,7 +162,7 @@ CHECKED = {
     "GM": (85.1, 0.8435, 186.95, -5.0, 0.055),
     "GOOGL": (282.49, 12.294, 471.1, -130.82, 0.0419),
     "GRMN": (274.54, 0.1927, 7.89, -3.8, 0.1863),
-    "GS": (822.92, 0.3, None, None, None),
+    "GS": (822.92, 0.3, 62.9, None, None),
     "GWW": (1427.24, 0.0471, 18.85, 2.21, 0.0801),
     "HCA": (490.26, 0.2089, 78.7, 49.39, 0.0759),
     "HD": (332.2, 0.9977, 171.22, 51.03, 0.0882),
@@ -179,9 +185,9 @@ CHECKED = {
     "JCI": (142.39, 0.6057, 25.67, 8.66, 0.1289),
     "JD": (25.06, 1.3831, 197.38, -19.54, 0.0113),
     "JNJ": (254.11, 2.4073, 99.34, 27.42, 0.2073),
-    "JPM": (304.23, 2.6582, None, None, None),
+    "JPM": (304.23, 2.6582, 182.4, None, None),
     "KDP": (33.32, 1.4277, 28.9, 30.95, 0.105),
-    "KEYS": (332.78, 0.1702, 6.58, 0.16, 0.2234),
+    "KEYS": (332.78, 0.1702, 7.16, 0.16, 0.2234),
     "KKR": (92.24, 0.8976, 20.5, 0.0, 0.0906),
     "KLAC": (152.82, 1.303, 14.51, 1.25, 0.2784),
     "KMI": (32.53, 2.2277, 18.34, 32.48, 0.1679),
@@ -205,7 +211,7 @@ CHECKED = {
     "MDLZ": (63.11, 1.2658, 39.68, 19.67, 0.0779),
     "MDT": (93.21, 1.2264, 37.95, 19.47, 0.1847),
     "MELI": (1456.61, 0.0507, 38.52, 9.03, 0.318),
-    "MET": (89.32, 0.6355, None, None, None),
+    "MET": (89.32, 0.6355, 77.1, None, None),
     "META": (712.46, 2.5962, 241.61, 3.54, 0.1186),
     "MMM": (185.43, 0.5167, 25.25, 8.2, 0.1061),
     "MNDY": (103.86, 0.0423, 1.37, -0.83, 0.2174),
@@ -216,7 +222,7 @@ CHECKED = {
     "MRK": (136.02, 2.4672, 67.38, 44.25, 0.2189),
     "MRNA": (240.76, 0.3992, 2.53, -4.45, -0.7787),
     "MRVL": (175.2, 0.8769, 10.53, 1.38, 0.1728),
-    "MS": (168.21, 1.565, None, None, None),
+    "MS": (168.21, 1.565, 77.0, None, None),
     "MSCI": (635.79, 0.0715, 3.43, 6.63, 0.4606),
     "MSFT": (452.15, 7.4262, 346.45, 51.23, 0.1731),
     "MSI": (558.38, 0.1655, 12.24, 8.91, 0.219),
@@ -247,11 +253,11 @@ CHECKED = {
     "PEP": (139.37, 1.3627, 98.24, 40.72, 0.1066),
     "PFE": (25.79, 5.6997, 63.62, 49.13, 0.1853),
     "PG": (174.28, 2.3178, 87.92, 22.85, 0.1745),
-    "PGR": (226.08, 0.5795, None, None, None),
+    "PGR": (226.08, 0.5795, 92.7, None, None),
     "PH": (939.69, 0.1261, 22.41, 16.77, 0.1722),
     "PLTR": (204.26, 2.4031, 7.29, -10.33, 0.5556),
     "PM": (180.94, 1.5587, 43.14, 41.04, 0.3153),
-    "PNC": (199.09, 0.3972, None, None, None),
+    "PNC": (199.09, 0.3972, 23.1, None, None),
     "PSX": (246.47, 0.3901, 168.19, 12.68, 0.0735),
     "PWR": (658.01, 0.1507, 37.29, 5.19, 0.0818),
     "PYPL": (55.37, 0.8307, 34.3, 3.24, 0.1837),
@@ -267,7 +273,7 @@ CHECKED = {
     "RSG": (242.76, 0.3046, 17.24, 14.18, 0.1485),
     "RTX": (201.7, 1.3494, 95.99, 28.08, 0.099),
     "SBUX": (104.88, 1.1401, 37.91, 9.91, 0.0981),
-    "SCHW": (92.78, 1.7293, None, None, None),
+    "SCHW": (92.78, 1.7293, 26.1, None, None),
     "SE": (76.13, 0.6125, 30.32, -4.66, 0.1316),
     "SHW": (340.77, 0.2416, 24.91, 12.71, 0.1236),
     "SLB": (44.82, 1.476, 36.89, 9.21, 0.1111),
@@ -287,14 +293,14 @@ CHECKED = {
     "TEL": (214.4, 0.2895, 19.89, 4.59, 0.1709),
     "TER": (245.48, 0.1561, 5.0, -0.49, 0.204),
     "TEVA": (39.79, 1.165, 17.32, 13.23, 0.0779),
-    "TFC": (42.1, 1.2216, None, None, None),
+    "TFC": (42.1, 1.2216, 20.3, None, None),
     "TGT": (166.83, 0.4543, 109.5, 11.04, 0.038),
     "TJX": (140.01, 1.1, 62.36, -2.39, 0.0943),
     "TKO": (212.88, 0.1893, 5.3, 4.36, 0.3151),
     "TMO": (712.39, 0.3705, 47.35, 35.31, 0.1605),
     "TMUS": (164.96, 1.0593, 93.82, 85.39, 0.1988),
     "TRI": (110.18, 0.4335, 8.01, 2.62, 0.2684),
-    "TRV": (380.27, 0.2049, None, None, None),
+    "TRV": (380.27, 0.2049, 48.8, None, None),
     "TSLA": (393.33, 3.9528, 103.57, -35.29, 0.0319),
     "TT": (396.3, 0.2189, 23.23, 2.99, 0.1644),
     "TTWO": (210.01, 0.187, 6.41, 1.24, 0.0098),
@@ -306,7 +312,7 @@ CHECKED = {
     "UNP": (281.92, 0.5942, 26.36, 27.35, 0.2538),
     "UPS": (109.9, 0.8508, 91.37, 19.87, 0.0695),
     "URI": (1103.7, 0.0619, 17.5, 14.45, 0.132),
-    "USB": (52.4, 1.558, None, None, None),
+    "USB": (52.4, 1.558, 28.7, None, None),
     "V": (428.21, 1.8587, 45.9, 8.88, 0.4806),
     "VEEV": (270.53, 0.1619, 3.46, -7.09, 0.474),
     "VLO": (357.36, 0.2789, 146.53, 1.16, 0.1029),
@@ -317,7 +323,7 @@ CHECKED = {
     "WDAY": (164.01, 0.241, 10.43, -0.16, 0.2867),
     "WDC": (365.1, 0.3743, 14.48, -0.39, 0.2963),
     "WDS": (22.41, 1.9, 13.84, 9.21, 0.0072),
-    "WFC": (78.4, 3.0019, None, None, None),
+    "WFC": (78.4, 3.0019, 83.7, None, None),
     "WM": (236.37, 0.3976, 26.07, 23.16, 0.1435),
     "WMB": (72.11, 1.2232, 12.68, 32.17, -0.1262),
     "WMT": (121.78, 7.9337, 745.18, 51.42, 0.0173),
@@ -339,6 +345,7 @@ NORMAL = {
     "MMM": 0.15, "MDLZ": 0.11, "APTV": 0.07, "ETN": 0.15, "AMAT": 0.25, "MPWR": 0.24,
     "TGT": 0.05, "CRWV": 0.2, "HON": 0.15, "TMO": 0.2, "ABT": 0.18, "FISV": 0.18, "LLY": 0.32,
     "AMD": 0.24, "GEV": 0.17, "DIS": 0.13,
+    "SWK": 0.08,        # operating cash flow was 6.4% of sales in the last annual report
 }
 
 KEEP = {
@@ -404,4 +411,37 @@ GROWTH = {
     "SWKS": (0.0, 0.02),
     "CHTR": (-0.01, 0.01),
     "CPRT": (0.03, 0.05),
+    # Added 26 December 2026. Part of last year's growth was bought or cannot
+    # happen twice; what is left is our estimate, not a reported figure.
+    "KEYS": (0.15, 0.06),    # Spirent
+    "PWR": (0.20, 0.06),     # Dynamic Systems and others
+    "ETN": (0.13, 0.05),     # Boyd Thermal
+    "HUM": (0.08, 0.05),     # a one-time jump in Medicare members
+    "MKC": (0.04, 0.035),    # took control of McCormick de Mexico
+    "SNY": (0.07, 0.03),     # sold Opella
+}
+
+# ---------------------------------------------------------------------------
+# The 169 companies added on 28 December 2026 (expansion12, 13 and 14). Their
+# figures are written straight into those files; this only says when, and for
+# which of them the reported cash flow is no guide to a normal year:
+# {ticker: (reported margin, or None if it was negative or not given, why)}.
+LATEST_ON = "2026-12-28"
+KEEP_NEW = {
+    "FN": (None, "it is putting its cash into a very large new factory"),
+    "SNX": (None, "fast growth ties up its cash in stock and unpaid bills"),
+    "TME": (None, "its purchase of Ximalaya makes this year's cash flow hard to compare"),
+    "CG": (0.18, "its accounts include money that belongs to the funds it manages"),
+    "FUTU": (None, "cash flow at a broker mostly shows customers moving their own money"),
+    "WSE": (0.32, "part of its cash flow is money that belongs to customers"),
+    "JBS": (None, "American cattle are at record prices, which squeezes its cash this year"),
+    "OSCR": (0.236, "insurers collect premiums long before they pay the bills, and fast growth makes that gap larger"),
+    "GH": (None, "it spends heavily to launch its Shield test"),
+    "FTAI": (None, "it is buying large numbers of engines to repair and resell"),
+    "SUNB": (0.293, "the reported figure leaves out the money it spends on new machines to rent"),
+    "AAL": (None, "new planes and high fuel costs are using up its cash"),
+    "ALK": (None, "it is paying for the merger with Hawaiian and for new planes"),
+    "VG": (None, "it is building its third plant, which costs far more than it earns today"),
+    "WPM": (None, "it spent heavily on new contracts this year"),
+    "MT": (None, "low steel prices and new furnaces are using up its cash"),
 }

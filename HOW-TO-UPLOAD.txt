@@ -1,59 +1,32 @@
-FreeFlow update: 831 companies, news, class mode and a new home page
-(23 December 2026)
+FreeFlow update: 1,000 companies, checked numbers, a calmer home page
+(28 December 2026)
 
-This is the only package you need. It contains everything from the two earlier
-ones, so ignore those. It also includes the LBO model, so the open LBO pull
-request on GitHub can be closed.
+This one zip has everything. Delete any older FreeFlow zip you still have.
 
-What's new
-  - New home page: every company is a dot, placed by how far its price is from
-    our value. Hover to see its name, click to open it, or light up one sector.
-  - News page: a brief the site writes itself after every close. The biggest
-    moves and why, sectors, new ratings, what changed in your watchlist, and
-    what companies told the US regulator. It has an RSS feed and a page a day
-    that Google can find.
-  - For teachers: a class quiz with a QR code, a page to collect the results,
-    and three printable 45-minute lessons.
-  - 231 new companies, 831 in total, including every company in the S&P 500.
-    New Real Estate section, and Utilities & Power has its own section.
-  - "What is the S&P 500 worth?", the DCF Builder and the LBO model.
-  - Numbers reviewed. Several share counts were wrong on the live site, and the
-    charts of Indian, Swedish and Danish companies were up to 8% off because
-    exchange rates were rounded too much.
-  - The valuation adds back interest and takes off pay in shares. About 220
-    ratings change because of this; the Track Record page says so.
+You need a computer for this, not a phone.
 
-How to upload (5 minutes, then about 35 minutes of waiting)
+How to upload (5 minutes, then about 45 minutes of waiting)
   1. Unzip this file. You get a folder called "freeflow-update".
   2. Open your FreeFlow Finance repository on github.com.
   3. Click "Add file", then "Upload files".
-  4. Open the "freeflow-update" folder on your computer, select EVERYTHING inside
-     it (not the folder itself) and drag it onto the GitHub page. Wait until
-     every file is listed.
-  5. Scroll down, write "December update" in the box, click "Commit changes".
+  4. Open the "freeflow-update" folder, select EVERYTHING inside it (not the
+     folder itself) and drag it onto the GitHub page. Wait until every file is
+     listed.
+  5. Scroll down, write "1,000 companies" in the box, click "Commit changes".
   6. Click the "Actions" tab, click "Update prices and rebuild site" on the left,
      then "Run workflow" on the right, then the green "Run workflow".
-     This run downloads everything for the new companies, so give it about
-     35 minutes. Until it finishes, the site keeps showing the old 600.
+     This adds the new companies and draws their charts.
   7. When there is a green tick, wait two minutes and open the site. Check that:
-       - the home page says 831 companies and shows the dots
-       - "News" opens and shows yesterday's or today's market
-       - searching "Welltower" opens a page with a price chart
+       - the home page says 1,000 companies
+       - typing QSR in the search box finds the owner of Burger King
+       - the side bar and top bar are the same as before
+       - Diageo (DEO) is no longer a Strong Buy
      If you still see the old version, reload with Ctrl+Shift+R (Cmd+Shift+R on
      a Mac).
 
+If the run in step 6 ends with a red cross, click "Run workflow" once more.
+
 If something looks wrong
-  Cloudflare can put yesterday's site back in one click: open your
-  free-flow-finance project on dash.cloudflare.com, click "Deployments", click
-  the three dots next to an older one, then "Rollback to this deployment".
-  Then tell me what you saw.
-
-Later, when you want them (each takes 5 to 15 minutes)
-  - Count real visitors: dash.cloudflare.com, "Web Analytics", add the site.
-  - Sign-in: follow SETUP-login.txt. The code is already in the site.
-  - Email sign-up: open an account with a newsletter service that can send your
-    RSS feed (https://free-flow-finance.pages.dev/feed.xml), then paste its
-    sign-up page address into docs/site-config.js. A "Get it by email" button
-    appears on the News page.
-
-You don't need to upload HOW-TO-UPLOAD.txt (it does no harm if you do).
+  Open your free-flow-finance project on dash.cloudflare.com, click
+  "Deployments", click the three dots next to an older one, then "Rollback to
+  this deployment". Then tell me what you saw.

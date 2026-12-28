@@ -700,7 +700,7 @@ _cos = _b.load_companies()
 _ri = [c for c in _cos if c.get("ri")]
 check("banks and insurers carry excess-return inputs", len(_ri) >= 55, len(_ri))
 check("every bank input passes validation", not [e for e in _b.validate(_cos) if "bank input" in e or "book value" in e])
-check("the library has 831 companies with unique tickers", len(_cos) == 831 and len({c["t"] for c in _cos}) == 831, len(_cos))
+check("the library has 1,000 companies with unique tickers", len(_cos) == 1000 and len({c["t"] for c in _cos}) == 1000, len(_cos))
 
 # Two-layer data: data.js stays light, each company's detail is its own file.
 import build as _b

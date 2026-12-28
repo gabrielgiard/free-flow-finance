@@ -333,7 +333,7 @@ EXPANSION11 = [
        (3, 3, 3, 4)),
 
     C("NDSN", "Nordson Corporation", "industrials", "Westlake, Ohio", 1935,
-       "Sundaram Nagarajan", "Nasdaq", 324.57, 0.05543, 1.71, 2.98,
+       "Sundaram Nagarajan", "Nasdaq", 324.57, 0.05543, 1.71, 3.08,
        [0.055, 0.0537, 0.0525, 0.0513, 0.05], 0.243, 0.243, 0.085, 0.025,
        "Nordson makes machines that apply glue, sealant and coatings very precisely: on "
        "cereal boxes, phones, nappies and computer chips. It also makes parts for medical "
@@ -423,7 +423,7 @@ EXPANSION11 = [
        (4, 3, 3, 4)),
 
     C("J", "Jacobs Solutions Inc.", "industrials", "Dallas, Texas", 1947,
-       "Robert Pragada", "NYSE", 145.85, 0.11601, 2.87, 14.22,
+       "Robert Pragada", "NYSE", 145.85, 0.11601, 2.87, 15.78,
        [0.07, 0.0663, 0.0625, 0.0588, 0.055], 0.0453, 0.06, 0.088, 0.023,
        "Jacobs designs water plants, airports, laboratories, chip factories and data centres. "
        "It has about 45,000 staff and took full ownership of the consultancy PA Consulting in "
@@ -707,7 +707,7 @@ EXPANSION11 = [
        (4, 2, 4, 4)),
 
     C("EXE", "Expand Energy Corporation", "energy", "Houston, Texas", 1989,
-       "Michael Wichterich", "Nasdaq", 83.0, 0.23096, 3.07, 12.66,
+       "Daniel Brown", "Nasdaq", 83.0, 0.23096, 3.07, 12.66,
        [0.03, 0.0287, 0.0275, 0.0263, 0.025], 0.2, 0.17, 0.094, 0.015,
        "Expand Energy is the largest producer of natural gas in the United States, formed "
        "when Chesapeake and Southwestern merged in 2024. Its fields in Louisiana are close to "
@@ -742,7 +742,7 @@ EXPANSION11 = [
        (4, 3, 4, 5)),
 
     C("HAL", "Halliburton Company", "energy", "Houston, Texas", 1919,
-       "Jeffrey Miller", "NYSE", 29.4, 0.82721, 5.53, 22.48,
+       "Jeffrey Miller (Shannon Slocum from February 2027)", "NYSE", 29.4, 0.82721, 5.53, 22.48,
        [0.02, 0.0225, 0.025, 0.0275, 0.03], 0.0712, 0.09, 0.096, 0.017,
        "Halliburton helps oil companies drill and complete wells, and is the leader in "
        "hydraulic fracturing in North America. It has a new business providing electricity "
@@ -990,7 +990,7 @@ EXPANSION11 = [
        (2, 2, 2, 2)),
 
     C("ALB", "Albemarle Corporation", "energy", "Charlotte, North Carolina", 1887,
-       "Kent Masters", "NYSE", 81.28, 0.11799, 0.15, 6.15,
+       "Kent Masters (Ragnar Udd from February 2027)", "NYSE", 81.28, 0.11799, 0.15, 6.15,
        [0.06, 0.0575, 0.055, 0.0525, 0.05], 0.13, 0.16, 0.11, 0.018,
        "Albemarle is the largest lithium producer in the world, with mines in Chile and "
        "Australia. Lithium is essential for electric cars and for the large batteries that "

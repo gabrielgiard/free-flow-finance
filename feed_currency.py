@@ -32,16 +32,20 @@ def _of(cur, tickers):
 
 # Currency the feed quotes the market value in.
 MCAP_CUR = {
-    **_of("CAD", "RY TD BMO BNS MFC SLF ENB CNQ SU CP CNI BCE TU TRI AEM B NTR FNV CLS"),
+    **_of("CAD", "RY TD BMO BNS MFC SLF ENB CNQ SU CP CNI BCE TU TRI AEM B NTR FNV CLS "
+                 "CM TRP IMO CVE RCI GIB FTS WPM MGA BAM"),
     **_of("GBP", "HSBC SHEL RIO GSK VOD UL BP RELX BTI DEO BCS LYG NWG PUK HLN NGG AZN"),
     **_of("EUR", "ASML SAP RACE STM PHG NOK DB RYAAY"),
     **_of("CHF", "NVS UBS ALC LOGI"), **_of("AUD", "BHP WDS"),
 }
 # Currency the feed quotes revenue in, where that is not dollars.
 REV_CUR = {
-    **_of("CAD", "RY TD BMO BNS MFC SLF ENB CNQ SU CP CNI BCE TU CCJ"),
+    **_of("CAD", "RY TD BMO BNS MFC SLF ENB CNQ SU CP CNI BCE TU CCJ "
+                 "CM TRP IMO CVE RCI GIB FTS"),
     **_of("GBP", "GSK RELX BTI HLN NGG LYG BCS NWG"),
-    **_of("EUR", "ASML RACE SPOT VOD PHG RYAAY NOK UL ING DB SAN BBVA"),
+    **_of("EUR", "ASML RACE SPOT VOD PHG RYAAY NOK UL ING DB SAN BBVA "
+                 "BIRK MICC FMS"),
+    "ONON": "CHF",
 }
 # Home-market shares in one US-listed share. Dividing the feed's own count by
 # this is exact; market value / price drifts with every currency move.
@@ -83,6 +87,48 @@ MERGER = {
     "NRG",      # LS Power's plants, early 2026
     "HONA", "FDXF", "VYLR", "HON",      # split up in 2026
     "SWKS", "KDP", "CHTR", "FDX", "APTV",
+    # added 26 December 2026: last year's growth was mostly a purchase, or the
+    # year before still contained a business that has since been sold
+    "AJG",      # AssuredPartners, Aug 2025
+    "BRO",      # Accession, Aug 2025
+    "APH",      # CommScope's cable business, Jan 2026
+    "SNPS",     # Ansys, Jul 2025
+    "PAYX",     # Paycor, Apr 2025
+    "PANW",     # CyberArk, Feb 2026
+    "CRM",      # Informatica, Nov 2025
+    "ABT",      # Exact Sciences, 2026
+    "BG",       # Viterra, Jul 2025
+    "FIS",      # Global Payments' issuer business, Jan 2026
+    "COF",      # Discover, May 2025
+    "DLTR",     # sold Family Dollar
+    "FTV",      # spun off Ralliant
+    "FERG",     # changed its financial year
+    "CNC",      # 2026 premiums are flat; last year's jump was a price rise
+    "Q",        # spun off from DuPont in Nov 2025
+    "IONQ",     # bought several companies in 2025-26
+    "DASH",     # Deliveroo, Oct 2025
+    "HPE",      # Juniper, Jul 2025
+    "KEYS",     # Spirent and Synopsys' optical business, Oct 2025
+    "BLK",      # HPS, Jul 2025
+    "VST",      # Lotus and Cogentrix power plants
+    "ZBRA",     # Elo Touch, Oct 2025
+    "CPAY",     # Alpha Group, Oct 2025
+    "J",        # sales jumped 31% in a year when its order book grew far less
+    "DEO",      # the feed says +49%; Diageo's sales are flat
+    "BDX",      # gave up the businesses that went to Waters
+    "UL",       # spun off its ice cream
+    "SOLV",     # sold its filtration business
+    "VOD",      # Three UK, 2025
+    "LOW",      # Foundation Building Materials and ADG, 2025
+    "GEN",      # MoneyLion, Apr 2025
+    "AME",      # FARO, Jul 2025, and others since
+    "TDG",      # Simmonds, Oct 2025, and others since
+    "WAB",      # Evident, Frauscher and Dellner, 2025-26
+    "WIT",      # Harman's digital services business; and a weaker rupee
+    "BUD", "TAK", "YUMC",               # mostly the exchange rate
+    # added 28 December 2026: purchases, sales or a change of accounts
+    "ANT", "SANM", "TIGO", "FWONK", "CG", "LPLA", "BAM", "CELH", "ELF", "JBS",
+    "DKS", "NBIX", "BMRN", "OSCR", "FTAI", "SUNB", "ITT", "TLN", "ALSN",
 }
 
 REV_TOLERANCE = 0.20       # a converted revenue further than this from the stored one is not used

@@ -231,23 +231,6 @@ function viewMap() {
   </section>`;
 }
 
-/* The homepage band: the same map, fixed to "market value, vs fair value". */
-function homeMapHTML() {
-  const lib = mapLibraryGap();
-  const modelWord = MODEL.cur === 'mx' ? 'peer multiples' : 'the DCF';
-  return `
-  <section class="home-band mm-home">
-    <div class="wrap">
-      <div class="hb-head">
-        <div><div class="eyebrow">Market map</div><h2>The whole library in one picture</h2>
-          <p class="sub"><span class="mm-cap-co">Each tile is a company, sized by market value.</span><span class="mm-cap-sec">Each tile is a sector, sized by market value.</span> Green is priced below our fair value under ${modelWord}, red is above. Taken together, the library trades <b class="${lib.gap >= 0 ? 'upside-pos' : 'upside-neg'}">${FMT.pct(Math.abs(lib.gap), 0).replace(/^[+-]/, '')} ${lib.gap >= 0 ? 'below' : 'above'}</b> fair value.</p></div>
-        <span class="section-link" data-route="map">Open the full map</span>
-      </div>
-      ${mapShellHTML('home')}
-      <div class="mm-legend">${mapLegendHTML('gap')}</div>
-    </div>
-  </section>`;
-}
 
 function mapTipHTML(c, mode) {
   const v = mapValue(c, mode);

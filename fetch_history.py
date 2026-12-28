@@ -94,6 +94,7 @@ YAHOO_ONLY = tuple(s for s in MARKET if s.startswith("^") or "=" in s or "-" in 
 # exchange suffixes. Each entry is (Yahoo symbol, rough FX rate to USD):
 # Yahoo quotes each listing in its LOCAL currency, so Samsung comes back in
 # won at ~76,500, which fed in as dollars is a $451 trillion market cap.
+import foreign_listings   # noqa: E402
 from foreign_listings import (FOREIGN_LISTINGS, live_rates, to_usd,   # noqa: E402
                               us_symbol, yahoo_symbol)
 
@@ -276,6 +277,11 @@ def save_history(hist, previous=None):
     out = dict(sorted(series.items()))
     out["_meta"] = {"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                     "series": len(series)}
+    # The rates these prices were converted at. build.py converts foreign
+    # companies' revenue and debt with the same ones (companies/home_figures.py).
+    fx = foreign_listings._LIVE["rates"] or ((previous or {}).get("_meta") or {}).get("fx")
+    if isinstance(fx, dict):
+        out["_meta"]["fx"] = {k: float(f"{v:.6g}") for k, v in sorted(fx.items())}
     os.makedirs(os.path.dirname(HISTORY_PATH), exist_ok=True)
     tmp = HISTORY_PATH + ".tmp"
     with open(tmp, "w") as f:

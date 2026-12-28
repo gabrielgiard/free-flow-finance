@@ -130,7 +130,7 @@ function viewFactors() {
   return `<section class="co-hero"><div class="wrap">
       ${crumbs({ href: '#/', label: 'Home' }, { label: 'Scorecard' })}
       <h1 style="font-size:clamp(30px,4vw,42px);max-width:760px;">What kind of investor are you?</h1>
-      <p style="max-width:640px;font-size:15px;">A fair value says what a share might be worth. This says what kind of company you are buying. Choose what matters to you and all ${FF_DATA.companies.length} are ranked again.</p>
+      <p style="max-width:640px;font-size:15px;">A fair value says what a share might be worth. This says what kind of company you are buying. Choose what matters to you and all ${FF_DATA.companies.length.toLocaleString('en-US')} are ranked again.</p>
     </div></section>
     <section style="padding-top:12px;"><div class="wrap" data-fx>
       <div class="lab-presets" role="group" aria-label="Styles">${FF_FACTORS.STYLES.map(s => `<button type="button" class="filter-pill" data-fx-s="${s.id}">${s.n}</button>`).join('')}</div>
@@ -192,6 +192,6 @@ function fxPanelHTML(c) {
   const say = s[lo.k] >= 50 ? `${nm} beats the middle of the library on all ${K.length}. Its strongest point is ${hi.n.toLowerCase()}.`
     : s[hi.k] < 50 ? `${nm} trails the middle of the library on all ${K.length}. ${lo.n} is its weakest point.`
     : `Its strongest point is ${hi.n.toLowerCase()}, ahead of ${Math.round(s[hi.k])}% of the library. Its weakest is ${lo.n.toLowerCase()}, ahead of ${Math.round(s[lo.k])}%.`;
-  return `<section class="card fx-co" aria-label="Scorecard"><div><h2>What kind of company is it?</h2><p>${say}</p><div class="fx-rk"><b>${at}</b><span>of ${R.length} overall, with all five counted equally</span></div><a class="section-link" href="#/factors">Open the Scorecard</a></div>
+  return `<section class="card fx-co" aria-label="Scorecard"><div><h2>What kind of company is it?</h2><p>${say}</p><div class="fx-rk"><b>${at}</b><span>of ${R.length.toLocaleString('en-US')} overall, with all five counted equally</span></div><a class="section-link" href="#/factors">Open the Scorecard</a></div>
     <div class="fx-bars">${FF_FACTORS.KEYS.map(f => `<div><span>${f.n}<small>${f.q}</small></span>${fxBar(f, s[f.k])}</div>`).join('')}<p class="fx-mid">The line marks the middle company.</p></div></section>`;
 }

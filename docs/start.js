@@ -175,9 +175,3 @@ function mountStart(root) {
   });
   fill();
 }
-/* Homepage: one band that opens the walkthrough with a company already chosen. */
-function homeStartHTML() {
-  return `<section class="home-band"><div class="wrap"><div class="card sv-home"><div><h2>New to this? Value a company yourself.</h2><p>Three guesses, three minutes. You see how close you land to our number and to the market’s.</p><a class="btn btn-violet" href="#/start">Start the walkthrough</a></div>
-    <div><p>Or go straight to one you know</p><div class="sv-chips">${['AAPL', 'NFLX', 'MCD', 'NKE', 'MC', 'SPOT'].map(byT).filter(stOk).map(c => `<a href="#/start?t=${encodeURIComponent(c.t)}"><span>${escapeHtml(shortName(c))}</span><small>${escapeHtml(c.t)}</small></a>`).join('')}</div>
-      <p class="sv-lg"><a href="#/start?l=fr" lang="fr">En français</a><a href="#/start?l=es" lang="es">En español</a></p></div></div></div></section>`;
-}

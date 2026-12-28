@@ -667,7 +667,7 @@ EXPANSION = [
       (4, 3, 4, 4)),
 
     C("GD", "General Dynamics Corporation", "industrials", "Reston, Virginia, USA", 1952,
-      "Phebe Novakovic", "NYSE", 320.00, 0.27, 8.0, 48.0,
+      "Phebe Novakovic (Danny Deep from January 2027)", "NYSE", 320.00, 0.27, 8.0, 48.0,
       [0.06, 0.06, 0.05, 0.05, 0.04], 0.08, 0.10, 0.080, 0.024,
       "Formed in 1952, with roots in the Electric Boat Company founded in 1899. Phebe Novakovic has been CEO since 2013; in October 2026 the board elected president Danny Deep to succeed her on 1 January 2027, when she becomes executive chairman. General Dynamics builds nuclear submarines through Electric Boat, combat vehicles including the Abrams tank, and IT systems for government — and separately owns Gulfstream, the business jet manufacturer. That combination of defence and luxury aviation is unique among the primes and gives it a quite different profile from Lockheed or Northrop.",
       [("Aerospace (Gulfstream)", 25), ("Marine Systems", 29), ("Combat Systems", 18), ("Technologies", 28)],

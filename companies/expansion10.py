@@ -173,7 +173,7 @@ EXPANSION10 = [
        (3, 3, 4, 3)),
 
     C("COO", "The Cooper Companies, Inc.", "health", "San Ramon, California", 1958,
-       "Albert White", "Nasdaq", 58.03, 0.18714, 2.95, 4.25,
+       "Successor being sought", "Nasdaq", 58.03, 0.18714, 2.95, 4.25,
        [0.05, 0.05, 0.05, 0.05, 0.05], 0.1595, 0.1595, 0.085, 0.024,
        "Cooper makes one in four contact lenses worn in the world and sells products for "
        "fertility clinics and women's health. It is reviewing whether to separate the two. It "
@@ -190,7 +190,7 @@ EXPANSION10 = [
        (4, 3, 4, 4)),
 
     C("ALGN", "Align Technology, Inc.", "health", "Tempe, Arizona", 1997,
-       "Joseph Hogan", "Nasdaq", 144.48, 0.07046, -0.98, 4.14,
+       "Joseph Hogan (Jennifer Davis from January 2027)", "Nasdaq", 144.48, 0.07046, -0.98, 4.14,
        [0.045, 0.0488, 0.0525, 0.0562, 0.06], 0.153, 0.153, 0.105, 0.025,
        "Align makes Invisalign clear teeth aligners, used by more than 20 million people, and "
        "the iTero scanner that dentists use instead of moulds. It is the largest user of 3D "
@@ -593,7 +593,7 @@ EXPANSION10 = [
        (4, 3, 3, 4)),
 
     C("TSN", "Tyson Foods, Inc.", "consumer", "Springdale, Arkansas", 1935,
-       "Jeffrey Schomburger", "NYSE", 62.48, 0.34523, 7.18, 55.69,
+       "Jeffrey Schomburger", "NYSE", 62.48, 0.34523, 7.18, 56.42,
        [0.015, 0.0175, 0.02, 0.0225, 0.025], 0.0208, 0.028, 0.082, 0.017,
        "Tyson produces about one fifth of the beef, pork and chicken eaten in the United "
        "States, plus Jimmy Dean sausages and Hillshire Farm ham. The Tyson family controls "
@@ -663,7 +663,7 @@ EXPANSION10 = [
        (3, 1, 4, 4)),
 
     C("GIS", "General Mills, Inc.", "consumer", "Minneapolis, Minnesota", 1866,
-       "Jeffrey Harmening", "NYSE", 29.93, 0.53491, 13.19, 18.3,
+       "Jeffrey Harmening (Dana McNabb from January 2027)", "NYSE", 29.93, 0.53491, 13.19, 18.3,
        [-0.025, -0.0163, -0.0075, 0.0013, 0.01], 0.0847, 0.0847, 0.077, 0.01,
        "General Mills makes Cheerios, Häagen-Dazs (outside the US), Old El Paso, Pillsbury "
        "and Blue Buffalo pet food. It has sold its yogurt business and is cutting prices to "
@@ -750,7 +750,7 @@ EXPANSION10 = [
        (3, 2, 2, 4)),
 
     C("CLX", "The Clorox Company", "consumer", "Oakland, California", 1913,
-       "Linda Rendle", "NYSE", 109.17, 0.12119, 5.46, 6.72,
+       "Linda Rendle (Fabian Garcia from January 2027)", "NYSE", 109.17, 0.12119, 5.46, 6.72,
        [0.02, 0.0213, 0.0225, 0.0238, 0.025], 0.0603, 0.115, 0.079, 0.019,
        "Clorox makes bleach and wipes, and also Glad bags, Hidden Valley dressing, Brita "
        "filters and Burt's Bees. In 2026 it bought Gojo, the inventor of Purell hand "
@@ -1248,7 +1248,7 @@ EXPANSION10 = [
     # ============================== SEMIS ==============================
 
     C("HPQ", "HP Inc.", "semis", "Palo Alto, California", 1939,
-       "Bruce Broussard (interim)", "NYSE", 29.85, 0.88576, 5.32, 59.16,
+       "Bruce Broussard (Emma Walmsley from January 2027)", "NYSE", 29.85, 0.88576, 5.32, 60.53,
        [0.03, 0.0262, 0.0225, 0.0187, 0.015], 0.0656, 0.055, 0.098, 0.015,
        "HP is the world's second-largest maker of personal computers and the largest maker of "
        "printers. It has been split from Hewlett Packard Enterprise since 2015. Emma "

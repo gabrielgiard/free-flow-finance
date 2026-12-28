@@ -55,11 +55,11 @@ function heroFieldHTML() {
   return `
   <section class="ffield" data-field>
     <div class="wrap">
-      <div class="ff-top">
-        <h1>Is the price right? ${FF_DATA.companies.length} companies, valued one by one.</h1>
+      <div class="fh-top">
+        <h1>Is the price right? ${FF_DATA.companies.length.toLocaleString('en-US')} companies, valued one by one.</h1>
         <div class="ff-side"><p>Each dot is a company. On the line, its price equals what we think it is worth. Further left, it costs more than that. Further right, less.</p>
           <div class="ff-find" data-hfind>
-            <label class="sr-only" for="hfind-q">Look up any of the ${FF_DATA.companies.length} companies</label>
+            <label class="sr-only" for="hfind-q">Look up any of the ${FF_DATA.companies.length.toLocaleString('en-US')} companies</label>
             <div class="hfind-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
               <input id="hfind-q" type="text" autocomplete="off" spellcheck="false" placeholder="Find a company, e.g. Apple" aria-describedby="hfind-cap"></div>
             <div class="ff-hits" hidden><div class="hfind-head"><span id="hfind-cap"></span><span>our value against the price</span></div><div class="hfind-list"></div></div>
@@ -68,8 +68,6 @@ function heroFieldHTML() {
       <div class="ff-plot"><canvas role="img" aria-label="${over} companies cost more than our value and ${under} cost less. Use the search box or the screener to find one."></canvas>
         <div class="ff-tip" hidden></div></div>
       <div class="ff-axis" aria-hidden="true"><span style="--at:-1.45">4× or more</span><span style="--at:-1.099">3× our value</span><span style="--at:-.693">2× our value</span><span class="mid" style="--at:0">Price = our value</span><span style="--at:.693">Half our value</span></div>
-      <div class="ff-keys"><div class="ff-secs" role="group" aria-label="Light up one sector">${FF_DATA.sectors.map(s => `<button type="button" data-ff-sec="${s.k}" aria-pressed="false">${escapeHtml(s.n.split(/,| & /)[0])}</button>`).join('')}</div>
-        <div class="ff-go"><a class="btn btn-violet" href="#/screener">Screen all ${FF_DATA.companies.length}</a><a class="btn btn-ghost" href="#/start">Value one yourself</a></div></div>
     </div>
   </section>`;
 }
@@ -142,12 +140,13 @@ function mountField(root) {
     if (matchMedia('(hover: none)').matches && n !== cv._last) { cv._last = n; hot = null; show(n); return; }
     location.hash = '#/company/' + encodeURIComponent(n.d.c.t);
   });
-  box.querySelector('.ff-secs').addEventListener('click', e => {
-    const b = e.target.closest('[data-ff-sec]'); if (!b) return;
-    sec = sec === b.dataset.ffSec ? null : b.dataset.ffSec; show(null);
-    box.querySelectorAll('[data-ff-sec]').forEach(x => { const on = x.dataset.ffSec === sec; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-    again();
-  });
+  // pointing at a sector in the sidebar lights up its companies
+  const side = document.getElementById('sidebar'), at = e => {
+    const g = e.type === 'pointerleave' ? null : e.target.closest('.sb-group'), k = g ? g.dataset.group : null;
+    if (!box.isConnected) { side.removeEventListener('pointerover', at); side.removeEventListener('pointerleave', at); return; }
+    if (k !== sec) { sec = k; show(null); again(); }
+  };
+  if (side && matchMedia('(hover: hover)').matches) { side.addEventListener('pointerover', at); side.addEventListener('pointerleave', at); }
   const q = box.querySelector('#hfind-q'), hits = box.querySelector('.ff-hits');
   q.addEventListener('input', () => { hits.hidden = !q.value.trim(); });
   document.addEventListener('click', function off(e) { if (!box.isConnected) document.removeEventListener('click', off); else if (!e.target.closest('.ff-find')) hits.hidden = true; });
