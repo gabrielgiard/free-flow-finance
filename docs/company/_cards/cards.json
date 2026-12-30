@@ -2,19 +2,19 @@
 "cards":{
 "000660":{
 "design":1,
-"fv":1194.1,
+"fv":1188.1,
 "n":"SK hynix Inc.",
 "rating":"Strong Buy",
-"up":0.3611,
-"v":"2026-12-28"
+"up":0.4153,
+"v":"2026-12-29"
 },
 "005380":{
 "design":1,
-"fv":244.19,
+"fv":243.78,
 "n":"Hyundai Motor Company",
 "rating":"Hold",
-"up":0.0517,
-"v":"2026-12-24"
+"up":0.023,
+"v":"2026-12-29"
 },
 "005930":{
 "design":1,
@@ -50,19 +50,19 @@
 },
 "1810":{
 "design":1,
-"fv":5.1,
+"fv":5.09,
 "n":"Xiaomi Corporation",
 "rating":"Strong Buy",
-"up":0.6468,
-"v":"2026-12-28"
+"up":0.6691,
+"v":"2026-12-29"
 },
 "2222":{
 "design":1,
-"fv":5.3,
+"fv":5.31,
 "n":"Saudi Arabian Oil Company (Saudi Aramco)",
 "rating":"Reduce",
-"up":-0.2427,
-"v":"2026-12-21"
+"up":-0.2643,
+"v":"2026-12-29"
 },
 "2317":{
 "design":1,
@@ -74,11 +74,11 @@
 },
 "2318":{
 "design":1,
-"fv":8.4,
+"fv":8.39,
 "n":"Ping An Insurance (Group) Company of China",
 "rating":"Buy",
-"up":0.2792,
-"v":"2026-12-24"
+"up":0.2586,
+"v":"2026-12-29"
 },
 "2454":{
 "design":1,
@@ -90,11 +90,11 @@
 },
 "300750":{
 "design":1,
-"fv":68.06,
+"fv":67.96,
 "n":"Contemporary Amperex Technology Co., Limited (CATL)",
 "rating":"Strong Buy",
-"up":1.1773,
-"v":"2026-12-24"
+"up":1.1377,
+"v":"2026-12-29"
 },
 "3690":{
 "design":1,
@@ -130,19 +130,19 @@
 },
 "6098":{
 "design":1,
-"fv":49.3,
+"fv":49.04,
 "n":"Recruit Holdings Co., Ltd.",
 "rating":"Sell",
-"up":-0.5018,
-"v":"2026-12-24"
+"up":-0.5225,
+"v":"2026-12-29"
 },
 "6501":{
 "design":1,
-"fv":23.94,
+"fv":23.8,
 "n":"Hitachi, Ltd.",
 "rating":"Sell",
-"up":-0.3378,
-"v":"2026-12-24"
+"up":-0.359,
+"v":"2026-12-29"
 },
 "6857":{
 "design":1,
@@ -162,11 +162,11 @@
 },
 "7974":{
 "design":1,
-"fv":46.17,
+"fv":45.96,
 "n":"Nintendo Co., Ltd.",
 "rating":"Reduce",
-"up":-0.2013,
-"v":"2026-12-24"
+"up":-0.2348,
+"v":"2026-12-29"
 },
 "8035":{
 "design":1,
@@ -178,19 +178,19 @@
 },
 "8058":{
 "design":1,
-"fv":21.38,
+"fv":21.22,
 "n":"Mitsubishi Corporation",
 "rating":"Sell",
-"up":-0.3207,
-"v":"2026-12-24"
+"up":-0.3469,
+"v":"2026-12-29"
 },
 "8766":{
 "design":1,
-"fv":2.7,
+"fv":2.68,
 "n":"Tokio Marine Holdings, Inc.",
 "rating":"Reduce",
-"up":-0.2518,
-"v":"2026-12-24"
+"up":-0.2724,
+"v":"2026-12-29"
 },
 "9983":{
 "design":1,
@@ -250,11 +250,11 @@
 },
 "ABBN":{
 "design":1,
-"fv":52.56,
+"fv":52.64,
 "n":"ABB Ltd",
 "rating":"Sell",
-"up":-0.3325,
-"v":"2026-12-17"
+"up":-0.3545,
+"v":"2026-12-29"
 },
 "ABBV":{
 "design":1,
@@ -306,11 +306,11 @@
 },
 "ACN":{
 "design":1,
-"fv":368.45,
+"fv":354.22,
 "n":"Accenture plc",
 "rating":"Strong Buy",
-"up":0.632,
-"v":"2026-12-24"
+"up":0.5354,
+"v":"2026-12-29"
 },
 "AD.AS":{
 "design":1,
@@ -322,11 +322,11 @@
 },
 "ADBE":{
 "design":1,
-"fv":407.69,
+"fv":405.66,
 "n":"Adobe Inc.",
 "rating":"Strong Buy",
-"up":0.9479,
-"v":"2026-12-24"
+"up":0.9787,
+"v":"2026-12-29"
 },
 "ADI":{
 "design":1,
@@ -370,11 +370,11 @@
 },
 "ADYEN":{
 "design":1,
-"fv":1653.6,
+"fv":1637.87,
 "n":"Adyen N.V.",
 "rating":"Strong Buy",
-"up":0.8216,
-"v":"2026-12-24"
+"up":0.7985,
+"v":"2026-12-29"
 },
 "AEE":{
 "design":1,
@@ -434,11 +434,11 @@
 },
 "AIG":{
 "design":1,
-"fv":74.03,
+"fv":73.81,
 "n":"American International Group, Inc.",
 "rating":"Hold",
-"up":-0.029,
-"v":"2026-12-23"
+"up":-0.0491,
+"v":"2026-12-29"
 },
 "AIR":{
 "design":1,
@@ -482,11 +482,11 @@
 },
 "ALB":{
 "design":1,
-"fv":108.56,
+"fv":108.83,
 "n":"Albemarle Corporation",
 "rating":"Strong Buy",
-"up":0.3064,
-"v":"2026-12-23"
+"up":0.3335,
+"v":"2026-12-29"
 },
 "ALC":{
 "design":1,
@@ -506,11 +506,11 @@
 },
 "ALK":{
 "design":1,
-"fv":52.1,
+"fv":51.74,
 "n":"Alaska Air Group, Inc.",
 "rating":"Strong Buy",
-"up":0.4007,
-"v":"2026-12-24"
+"up":0.4333,
+"v":"2026-12-29"
 },
 "ALL":{
 "design":1,
@@ -682,11 +682,11 @@
 },
 "AON":{
 "design":1,
-"fv":256.81,
+"fv":254.93,
 "n":"Aon plc",
 "rating":"Reduce",
-"up":-0.2066,
-"v":"2026-12-23"
+"up":-0.2299,
+"v":"2026-12-29"
 },
 "AOS":{
 "design":1,
@@ -698,11 +698,11 @@
 },
 "APA":{
 "design":1,
-"fv":35.22,
+"fv":35.07,
 "n":"APA Corporation",
 "rating":"Reduce",
-"up":-0.1597,
-"v":"2026-12-24"
+"up":-0.1865,
+"v":"2026-12-29"
 },
 "APD":{
 "design":1,
@@ -754,11 +754,11 @@
 },
 "AR":{
 "design":1,
-"fv":49.61,
+"fv":49.44,
 "n":"Antero Resources Corporation",
 "rating":"Strong Buy",
-"up":0.4966,
-"v":"2026-12-28"
+"up":0.4736,
+"v":"2026-12-29"
 },
 "ARE":{
 "design":1,
@@ -930,11 +930,11 @@
 },
 "AXP":{
 "design":1,
-"fv":300.77,
+"fv":299.57,
 "n":"American Express Company",
 "rating":"Hold",
-"up":0.0003,
-"v":"2026-12-23"
+"up":-0.0206,
+"v":"2026-12-29"
 },
 "AZN":{
 "design":1,
@@ -978,11 +978,11 @@
 },
 "BABA":{
 "design":1,
-"fv":134.79,
+"fv":134.6,
 "n":"Alibaba Group Holding Limited",
 "rating":"Strong Buy",
-"up":0.6189,
-"v":"2026-12-28"
+"up":0.6478,
+"v":"2026-12-29"
 },
 "BAC":{
 "design":1,
@@ -1002,11 +1002,11 @@
 },
 "BALL":{
 "design":1,
-"fv":68.44,
+"fv":67.91,
 "n":"Ball Corporation",
 "rating":"Hold",
-"up":0.0565,
-"v":"2026-12-24"
+"up":0.0326,
+"v":"2026-12-29"
 },
 "BAM":{
 "design":1,
@@ -1026,11 +1026,11 @@
 },
 "BAX":{
 "design":1,
-"fv":28.25,
+"fv":28.3,
 "n":"Baxter International Inc.",
 "rating":"Hold",
-"up":0.0694,
-"v":"2026-12-23"
+"up":0.0932,
+"v":"2026-12-29"
 },
 "BAYN":{
 "design":1,
@@ -1146,11 +1146,11 @@
 },
 "BIDU":{
 "design":1,
-"fv":60.17,
+"fv":60.27,
 "n":"Baidu, Inc.",
 "rating":"Hold",
-"up":-0.012,
-"v":"2026-12-28"
+"up":0.0148,
+"v":"2026-12-29"
 },
 "BIIB":{
 "design":1,
@@ -1162,19 +1162,19 @@
 },
 "BIRK":{
 "design":1,
-"fv":40.48,
+"fv":40.28,
 "n":"Birkenstock Holding plc",
 "rating":"Strong Buy",
-"up":0.4663,
-"v":"2026-12-28"
+"up":0.5202,
+"v":"2026-12-29"
 },
 "BJ":{
 "design":1,
-"fv":77.67,
+"fv":77.17,
 "n":"BJ's Wholesale Club Holdings, Inc.",
 "rating":"Reduce",
-"up":-0.1956,
-"v":"2026-12-24"
+"up":-0.1735,
+"v":"2026-12-29"
 },
 "BK":{
 "design":1,
@@ -1186,19 +1186,19 @@
 },
 "BKNG":{
 "design":1,
-"fv":208.23,
+"fv":207.11,
 "n":"Booking Holdings Inc.",
 "rating":"Strong Buy",
-"up":0.361,
-"v":"2026-12-24"
+"up":0.3882,
+"v":"2026-12-29"
 },
 "BKR":{
 "design":1,
-"fv":43.59,
+"fv":43.69,
 "n":"Baker Hughes Company",
 "rating":"Hold",
-"up":-0.0895,
-"v":"2026-12-23"
+"up":-0.1109,
+"v":"2026-12-29"
 },
 "BLK":{
 "design":1,
@@ -1218,19 +1218,19 @@
 },
 "BMRN":{
 "design":1,
-"fv":71.52,
+"fv":71.0,
 "n":"BioMarin Pharmaceutical Inc.",
-"rating":"Buy",
-"up":0.1236,
-"v":"2026-12-24"
+"rating":"Hold",
+"up":0.1056,
+"v":"2026-12-29"
 },
 "BMW":{
 "design":1,
-"fv":130.62,
+"fv":129.47,
 "n":"Bayerische Motoren Werke AG",
 "rating":"Strong Buy",
-"up":0.9734,
-"v":"2026-12-24"
+"up":0.9431,
+"v":"2026-12-29"
 },
 "BMY":{
 "design":1,
@@ -1274,11 +1274,11 @@
 },
 "BP":{
 "design":1,
-"fv":52.87,
+"fv":52.68,
 "n":"BP p.l.c.",
 "rating":"Buy",
-"up":0.2235,
-"v":"2026-12-23"
+"up":0.19,
+"v":"2026-12-29"
 },
 "BR":{
 "design":1,
@@ -1330,11 +1330,11 @@
 },
 "BTI":{
 "design":1,
-"fv":40.82,
+"fv":40.69,
 "n":"British American Tobacco p.l.c.",
-"rating":"Sell",
-"up":-0.3083,
-"v":"2026-12-24"
+"rating":"Reduce",
+"up":-0.2995,
+"v":"2026-12-29"
 },
 "BUD":{
 "design":1,
@@ -1381,8 +1381,8 @@
 "fv":5.38,
 "n":"BYD Company Limited",
 "rating":"Reduce",
-"up":-0.2296,
-"v":"2026-12-28"
+"up":-0.26,
+"v":"2026-12-29"
 },
 "C":{
 "design":1,
@@ -1410,19 +1410,19 @@
 },
 "CAH":{
 "design":1,
-"fv":386.06,
+"fv":383.82,
 "n":"Cardinal Health, Inc.",
 "rating":"Strong Buy",
-"up":0.3845,
-"v":"2026-12-24"
+"up":0.3606,
+"v":"2026-12-29"
 },
 "CAP":{
 "design":1,
-"fv":214.33,
+"fv":211.95,
 "n":"Capgemini SE",
 "rating":"Strong Buy",
-"up":0.55,
-"v":"2026-12-24"
+"up":0.5244,
+"v":"2026-12-29"
 },
 "CARL-B":{
 "design":1,
@@ -1434,11 +1434,11 @@
 },
 "CARR":{
 "design":1,
-"fv":44.66,
+"fv":44.41,
 "n":"Carrier Global Corporation",
-"rating":"Hold",
-"up":-0.1181,
-"v":"2026-12-28"
+"rating":"Reduce",
+"up":-0.121,
+"v":"2026-12-29"
 },
 "CASY":{
 "design":1,
@@ -1506,11 +1506,11 @@
 },
 "CBRS":{
 "design":1,
-"fv":47.93,
+"fv":47.77,
 "n":"Cerebras Systems Inc.",
 "rating":"Sell",
-"up":-0.635,
-"v":"2026-12-24"
+"up":-0.5984,
+"v":"2026-12-29"
 },
 "CCI":{
 "design":1,
@@ -1562,11 +1562,11 @@
 },
 "CEG":{
 "design":1,
-"fv":245.59,
+"fv":244.16,
 "n":"Constellation Energy Corporation",
-"rating":"Hold",
-"up":-0.1071,
-"v":"2026-12-28"
+"rating":"Reduce",
+"up":-0.1243,
+"v":"2026-12-29"
 },
 "CELH":{
 "design":1,
@@ -1618,11 +1618,11 @@
 },
 "CHKP":{
 "design":1,
-"fv":154.92,
+"fv":154.2,
 "n":"Check Point Software Technologies Ltd.",
 "rating":"Reduce",
-"up":-0.1651,
-"v":"2026-12-24"
+"up":-0.1872,
+"v":"2026-12-29"
 },
 "CHRW":{
 "design":1,
@@ -1650,11 +1650,11 @@
 },
 "CHWY":{
 "design":1,
-"fv":20.96,
+"fv":20.85,
 "n":"Chewy, Inc.",
 "rating":"Reduce",
-"up":-0.2198,
-"v":"2026-12-24"
+"up":-0.1984,
+"v":"2026-12-29"
 },
 "CHYM":{
 "design":1,
@@ -1690,11 +1690,11 @@
 },
 "CL":{
 "design":1,
-"fv":93.24,
+"fv":91.0,
 "n":"Colgate-Palmolive Company",
 "rating":"Hold",
-"up":-0.0294,
-"v":"2026-12-23"
+"up":-0.0501,
+"v":"2026-12-29"
 },
 "CLH":{
 "design":1,
@@ -1706,11 +1706,11 @@
 },
 "CLNX":{
 "design":1,
-"fv":52.58,
+"fv":51.81,
 "n":"Cellnex Telecom, S.A.",
 "rating":"Strong Buy",
-"up":0.8403,
-"v":"2026-12-24"
+"up":0.8066,
+"v":"2026-12-29"
 },
 "CLS":{
 "design":1,
@@ -1810,11 +1810,11 @@
 },
 "CNQ":{
 "design":1,
-"fv":46.2,
+"fv":45.9,
 "n":"Canadian Natural Resources Limited",
 "rating":"Hold",
-"up":0.0054,
-"v":"2026-12-23"
+"up":-0.0149,
+"v":"2026-12-29"
 },
 "COF":{
 "design":1,
@@ -1866,11 +1866,11 @@
 },
 "COP":{
 "design":1,
-"fv":99.05,
+"fv":98.6,
 "n":"ConocoPhillips",
 "rating":"Reduce",
-"up":-0.2729,
-"v":"2026-12-24"
+"up":-0.2935,
+"v":"2026-12-29"
 },
 "COR":{
 "design":1,
@@ -1938,19 +1938,19 @@
 },
 "CRCL":{
 "design":1,
-"fv":28.23,
+"fv":28.08,
 "n":"Circle Internet Group, Inc.",
 "rating":"Sell",
-"up":-0.4108,
-"v":"2026-12-24"
+"up":-0.3764,
+"v":"2026-12-29"
 },
 "CRDO":{
 "design":1,
-"fv":78.16,
+"fv":77.81,
 "n":"Credo Technology Group Holding Ltd",
 "rating":"Reduce",
-"up":-0.1698,
-"v":"2026-12-24"
+"up":-0.1309,
+"v":"2026-12-29"
 },
 "CRH":{
 "design":1,
@@ -1994,11 +1994,11 @@
 },
 "CRWV":{
 "design":1,
-"fv":1.35,
+"fv":5.54,
 "n":"CoreWeave, Inc.",
 "rating":"Sell",
-"up":-0.9766,
-"v":"2026-12-28"
+"up":-0.9018,
+"v":"2026-12-29"
 },
 "CS":{
 "design":1,
@@ -2018,19 +2018,19 @@
 },
 "CSGP":{
 "design":1,
-"fv":41.54,
+"fv":41.34,
 "n":"CoStar Group, Inc.",
-"rating":"Strong Buy",
-"up":0.3046,
-"v":"2026-12-28"
+"rating":"Buy",
+"up":0.2964,
+"v":"2026-12-29"
 },
 "CSL":{
 "design":1,
-"fv":143.2,
+"fv":142.51,
 "n":"CSL Limited",
 "rating":"Hold",
-"up":0.1065,
-"v":"2026-12-23"
+"up":0.0834,
+"v":"2026-12-29"
 },
 "CSU":{
 "design":1,
@@ -2058,11 +2058,11 @@
 },
 "CTSH":{
 "design":1,
-"fv":92.02,
+"fv":91.58,
 "n":"Cognizant Technology Solutions Corporation",
 "rating":"Strong Buy",
-"up":0.5175,
-"v":"2026-12-24"
+"up":0.4913,
+"v":"2026-12-29"
 },
 "CVE":{
 "design":1,
@@ -2090,11 +2090,11 @@
 },
 "CVX":{
 "design":1,
-"fv":170.15,
+"fv":169.35,
 "n":"Chevron Corporation",
 "rating":"Reduce",
-"up":-0.1887,
-"v":"2026-12-24"
+"up":-0.2128,
+"v":"2026-12-29"
 },
 "CW":{
 "design":1,
@@ -2122,11 +2122,11 @@
 },
 "D05":{
 "design":1,
-"fv":38.06,
+"fv":37.66,
 "n":"DBS Group Holdings Ltd",
 "rating":"Reduce",
-"up":-0.187,
-"v":"2026-12-21"
+"up":-0.2071,
+"v":"2026-12-29"
 },
 "DAL":{
 "design":1,
@@ -2378,11 +2378,11 @@
 },
 "DSY":{
 "design":1,
-"fv":29.24,
+"fv":28.91,
 "n":"Dassault Syst\u00e8mes SE",
 "rating":"Buy",
-"up":0.1649,
-"v":"2026-12-24"
+"up":0.142,
+"v":"2026-12-29"
 },
 "DT":{
 "design":1,
@@ -2394,11 +2394,11 @@
 },
 "DTE":{
 "design":1,
-"fv":52.65,
+"fv":51.78,
 "n":"Deutsche Telekom AG",
 "rating":"Strong Buy",
-"up":0.6871,
-"v":"2026-12-24"
+"up":0.6592,
+"v":"2026-12-29"
 },
 "DTE.US":{
 "design":1,
@@ -2442,11 +2442,11 @@
 },
 "DVN":{
 "design":1,
-"fv":55.29,
+"fv":55.12,
 "n":"Devon Energy Corporation",
 "rating":"Buy",
-"up":0.2894,
-"v":"2026-12-23"
+"up":0.2493,
+"v":"2026-12-29"
 },
 "DXCM":{
 "design":1,
@@ -2562,35 +2562,35 @@
 },
 "ELAN":{
 "design":1,
-"fv":20.2,
+"fv":20.07,
 "n":"Elanco Animal Health Incorporated",
 "rating":"Reduce",
-"up":-0.2501,
-"v":"2026-12-24"
+"up":-0.2215,
+"v":"2026-12-29"
 },
 "ELF":{
 "design":1,
-"fv":60.43,
+"fv":60.1,
 "n":"e.l.f. Beauty, Inc.",
 "rating":"Sell",
-"up":-0.3715,
-"v":"2026-12-24"
+"up":-0.3958,
+"v":"2026-12-29"
 },
 "ELV":{
 "design":1,
-"fv":444.77,
+"fv":446.65,
 "n":"Elevance Health, Inc.",
 "rating":"Buy",
-"up":0.1537,
-"v":"2026-12-23"
+"up":0.131,
+"v":"2026-12-29"
 },
 "EME":{
 "design":1,
-"fv":899.17,
+"fv":895.77,
 "n":"EMCOR Group, Inc.",
-"rating":"Buy",
-"up":0.2988,
-"v":"2026-12-28"
+"rating":"Strong Buy",
+"up":0.3017,
+"v":"2026-12-29"
 },
 "EMR":{
 "design":1,
@@ -2602,11 +2602,11 @@
 },
 "ENB":{
 "design":1,
-"fv":80.07,
+"fv":79.48,
 "n":"Enbridge Inc.",
 "rating":"Strong Buy",
-"up":0.6374,
-"v":"2026-12-23"
+"up":0.6012,
+"v":"2026-12-29"
 },
 "ENEL":{
 "design":1,
@@ -2626,11 +2626,11 @@
 },
 "ENR":{
 "design":1,
-"fv":121.76,
+"fv":120.54,
 "n":"Siemens Energy AG",
 "rating":"Reduce",
-"up":-0.1652,
-"v":"2026-12-24"
+"up":-0.192,
+"v":"2026-12-29"
 },
 "ENSG":{
 "design":1,
@@ -2658,19 +2658,19 @@
 },
 "EOAN":{
 "design":1,
-"fv":23.42,
+"fv":23.04,
 "n":"E.ON SE",
 "rating":"Buy",
-"up":0.1404,
-"v":"2026-12-24"
+"up":0.1204,
+"v":"2026-12-29"
 },
 "EOG":{
 "design":1,
-"fv":198.4,
+"fv":197.51,
 "n":"EOG Resources, Inc.",
 "rating":"Strong Buy",
-"up":0.3431,
-"v":"2026-12-24"
+"up":0.3129,
+"v":"2026-12-29"
 },
 "EPD":{
 "design":1,
@@ -2698,27 +2698,27 @@
 },
 "EQNR":{
 "design":1,
-"fv":49.43,
+"fv":49.25,
 "n":"Equinor ASA",
 "rating":"Buy",
-"up":0.2806,
-"v":"2026-12-23"
+"up":0.2396,
+"v":"2026-12-29"
 },
 "EQT":{
 "design":1,
-"fv":20.2,
+"fv":20.0,
 "n":"EQT AB",
-"rating":"Reduce",
-"up":-0.2934,
-"v":"2026-12-24"
+"rating":"Sell",
+"up":-0.3037,
+"v":"2026-12-29"
 },
 "EQT.US":{
 "design":1,
-"fv":51.83,
+"fv":51.63,
 "n":"EQT Corporation",
 "rating":"Hold",
-"up":0.1031,
-"v":"2026-12-28"
+"up":0.0829,
+"v":"2026-12-29"
 },
 "ERIC":{
 "design":1,
@@ -2786,11 +2786,11 @@
 },
 "ETR":{
 "design":1,
-"fv":74.63,
+"fv":74.24,
 "n":"Entergy Corporation",
-"rating":"Reduce",
-"up":-0.2884,
-"v":"2026-12-23"
+"rating":"Sell",
+"up":-0.3047,
+"v":"2026-12-29"
 },
 "ETSY":{
 "design":1,
@@ -2842,11 +2842,11 @@
 },
 "EXE":{
 "design":1,
-"fv":122.94,
+"fv":122.5,
 "n":"Expand Energy Corporation",
 "rating":"Strong Buy",
-"up":0.4927,
-"v":"2026-12-28"
+"up":0.4562,
+"v":"2026-12-29"
 },
 "EXEL":{
 "design":1,
@@ -2978,11 +2978,11 @@
 },
 "FFIV":{
 "design":1,
-"fv":236.67,
+"fv":232.93,
 "n":"F5, Inc.",
 "rating":"Sell",
-"up":-0.4681,
-"v":"2026-12-23"
+"up":-0.4903,
+"v":"2026-12-29"
 },
 "FICO":{
 "design":1,
@@ -3050,11 +3050,11 @@
 },
 "FLUT":{
 "design":1,
-"fv":134.86,
+"fv":133.84,
 "n":"Flutter Entertainment plc",
 "rating":"Strong Buy",
-"up":0.8326,
-"v":"2026-12-24"
+"up":0.8006,
+"v":"2026-12-29"
 },
 "FMS":{
 "design":1,
@@ -3266,11 +3266,11 @@
 },
 "GFS":{
 "design":1,
-"fv":11.32,
+"fv":14.5,
 "n":"GlobalFoundries Inc.",
 "rating":"Sell",
-"up":-0.6995,
-"v":"2026-12-24"
+"up":-0.6182,
+"v":"2026-12-29"
 },
 "GGG":{
 "design":1,
@@ -3378,11 +3378,11 @@
 },
 "GME":{
 "design":1,
-"fv":10.03,
+"fv":10.02,
 "n":"GameStop Corp.",
 "rating":"Sell",
-"up":-0.5484,
-"v":"2026-12-24"
+"up":-0.5254,
+"v":"2026-12-29"
 },
 "GMED":{
 "design":1,
@@ -3429,8 +3429,8 @@
 "fv":2.17,
 "n":"Grab Holdings Limited",
 "rating":"Reduce",
-"up":-0.2108,
-"v":"2026-12-24"
+"up":-0.1888,
+"v":"2026-12-29"
 },
 "GRMN":{
 "design":1,
@@ -3490,11 +3490,11 @@
 },
 "HAL":{
 "design":1,
-"fv":28.02,
+"fv":28.1,
 "n":"Halliburton Company",
 "rating":"Hold",
-"up":-0.0769,
-"v":"2026-12-23"
+"up":-0.1085,
+"v":"2026-12-29"
 },
 "HALO":{
 "design":1,
@@ -3578,11 +3578,11 @@
 },
 "HIG":{
 "design":1,
-"fv":188.96,
+"fv":188.23,
 "n":"The Hartford Insurance Group, Inc.",
 "rating":"Strong Buy",
-"up":0.4731,
-"v":"2026-12-23"
+"up":0.4528,
+"v":"2026-12-29"
 },
 "HII":{
 "design":1,
@@ -3594,11 +3594,11 @@
 },
 "HIMS":{
 "design":1,
-"fv":6.75,
+"fv":6.72,
 "n":"Hims & Hers Health, Inc.",
 "rating":"Sell",
-"up":-0.4909,
-"v":"2026-12-24"
+"up":-0.467,
+"v":"2026-12-29"
 },
 "HLN":{
 "design":1,
@@ -3682,19 +3682,19 @@
 },
 "HOOD":{
 "design":1,
-"fv":39.84,
+"fv":40.28,
 "n":"Robinhood Markets, Inc.",
 "rating":"Sell",
-"up":-0.4706,
-"v":"2026-12-23"
+"up":-0.4411,
+"v":"2026-12-29"
 },
 "HPE":{
 "design":1,
-"fv":48.77,
+"fv":48.51,
 "n":"Hewlett Packard Enterprise Company",
 "rating":"Hold",
-"up":-0.0422,
-"v":"2026-12-24"
+"up":-0.0121,
+"v":"2026-12-29"
 },
 "HPQ":{
 "design":1,
@@ -3730,11 +3730,11 @@
 },
 "HST":{
 "design":1,
-"fv":25.2,
+"fv":24.89,
 "n":"Host Hotels & Resorts, Inc.",
 "rating":"Hold",
-"up":0.0526,
-"v":"2026-12-23"
+"up":0.018,
+"v":"2026-12-29"
 },
 "HSY":{
 "design":1,
@@ -3874,19 +3874,19 @@
 },
 "IMB":{
 "design":1,
-"fv":34.09,
+"fv":33.79,
 "n":"Imperial Brands PLC",
-"rating":"Sell",
-"up":-0.304,
-"v":"2026-12-24"
+"rating":"Reduce",
+"up":-0.2986,
+"v":"2026-12-29"
 },
 "IMO":{
 "design":1,
-"fv":98.7,
+"fv":98.3,
 "n":"Imperial Oil Limited",
 "rating":"Reduce",
-"up":-0.1571,
-"v":"2026-12-24"
+"up":-0.1829,
+"v":"2026-12-29"
 },
 "INCY":{
 "design":1,
@@ -3938,11 +3938,11 @@
 },
 "INVH":{
 "design":1,
-"fv":34.96,
+"fv":34.62,
 "n":"Invitation Homes Inc.",
 "rating":"Buy",
-"up":0.2357,
-"v":"2026-12-24"
+"up":0.2576,
+"v":"2026-12-29"
 },
 "IONQ":{
 "design":1,
@@ -3962,11 +3962,11 @@
 },
 "IP":{
 "design":1,
-"fv":29.73,
+"fv":29.51,
 "n":"International Paper Company",
 "rating":"Hold",
-"up":-0.0122,
-"v":"2026-12-24"
+"up":-0.0358,
+"v":"2026-12-29"
 },
 "IQV":{
 "design":1,
@@ -4114,11 +4114,11 @@
 },
 "JD":{
 "design":1,
-"fv":35.77,
+"fv":35.68,
 "n":"JD.com, Inc.",
 "rating":"Strong Buy",
-"up":0.3093,
-"v":"2026-12-24"
+"up":0.3374,
+"v":"2026-12-29"
 },
 "JKHY":{
 "design":1,
@@ -4148,9 +4148,9 @@
 "design":1,
 "fv":2.41,
 "n":"Joby Aviation, Inc.",
-"rating":"Sell",
-"up":-0.3295,
-"v":"2026-12-24"
+"rating":"Reduce",
+"up":-0.2938,
+"v":"2026-12-29"
 },
 "JPM":{
 "design":1,
@@ -4218,11 +4218,11 @@
 },
 "KIM":{
 "design":1,
-"fv":26.81,
+"fv":26.7,
 "n":"Kimco Realty Corporation",
 "rating":"Hold",
-"up":0.0851,
-"v":"2026-12-23"
+"up":0.0604,
+"v":"2026-12-29"
 },
 "KKR":{
 "design":1,
@@ -4442,11 +4442,11 @@
 },
 "LNG":{
 "design":1,
-"fv":408.31,
+"fv":404.39,
 "n":"Cheniere Energy, Inc.",
 "rating":"Buy",
-"up":0.2979,
-"v":"2026-12-24"
+"up":0.2712,
+"v":"2026-12-29"
 },
 "LNT":{
 "design":1,
@@ -4458,11 +4458,11 @@
 },
 "LOGI":{
 "design":1,
-"fv":112.33,
+"fv":111.83,
 "n":"Logitech International S.A.",
-"rating":"Buy",
-"up":0.1323,
-"v":"2026-12-24"
+"rating":"Hold",
+"up":0.1179,
+"v":"2026-12-29"
 },
 "LONN":{
 "design":1,
@@ -4482,11 +4482,11 @@
 },
 "LPLA":{
 "design":1,
-"fv":317.23,
+"fv":315.26,
 "n":"LPL Financial Holdings Inc.",
 "rating":"Buy",
-"up":0.2368,
-"v":"2026-12-24"
+"up":0.2569,
+"v":"2026-12-29"
 },
 "LR":{
 "design":1,
@@ -4514,11 +4514,11 @@
 },
 "LTM":{
 "design":1,
-"fv":61.31,
+"fv":61.02,
 "n":"LATAM Airlines Group S.A.",
 "rating":"Buy",
-"up":0.1829,
-"v":"2026-12-24"
+"up":0.2189,
+"v":"2026-12-29"
 },
 "LULU":{
 "design":1,
@@ -4538,27 +4538,27 @@
 },
 "LVS":{
 "design":1,
-"fv":48.75,
+"fv":47.98,
 "n":"Las Vegas Sands Corp.",
 "rating":"Strong Buy",
-"up":0.3316,
-"v":"2026-12-24"
+"up":0.3067,
+"v":"2026-12-29"
 },
 "LYB":{
 "design":1,
-"fv":46.73,
+"fv":46.43,
 "n":"LyondellBasell Industries N.V.",
 "rating":"Hold",
-"up":-0.0084,
-"v":"2026-12-24"
+"up":-0.0408,
+"v":"2026-12-29"
 },
 "LYFT":{
 "design":1,
-"fv":19.52,
+"fv":19.46,
 "n":"Lyft, Inc.",
 "rating":"Buy",
-"up":0.2035,
-"v":"2026-12-24"
+"up":0.2432,
+"v":"2026-12-29"
 },
 "LYG":{
 "design":1,
@@ -4602,11 +4602,11 @@
 },
 "MAERSK-B":{
 "design":1,
-"fv":2795.36,
+"fv":2787.69,
 "n":"A.P. M\u00f8ller - M\u00e6rsk A/S",
-"rating":"Hold",
-"up":-0.1137,
-"v":"2026-12-28"
+"rating":"Reduce",
+"up":-0.127,
+"v":"2026-12-29"
 },
 "MANH":{
 "design":1,
@@ -4626,27 +4626,27 @@
 },
 "MAS":{
 "design":1,
-"fv":65.56,
+"fv":64.23,
 "n":"Masco Corporation",
 "rating":"Reduce",
-"up":-0.1478,
-"v":"2026-12-23"
+"up":-0.1664,
+"v":"2026-12-29"
 },
 "MAT":{
 "design":1,
-"fv":24.81,
+"fv":24.68,
 "n":"Mattel, Inc.",
 "rating":"Strong Buy",
-"up":0.7288,
-"v":"2026-12-28"
+"up":0.7715,
+"v":"2026-12-29"
 },
 "MBG":{
 "design":1,
-"fv":98.58,
+"fv":97.73,
 "n":"Mercedes-Benz Group AG",
 "rating":"Strong Buy",
-"up":1.3382,
-"v":"2026-12-24"
+"up":1.3148,
+"v":"2026-12-29"
 },
 "MBLY":{
 "design":1,
@@ -4906,11 +4906,11 @@
 },
 "MPC":{
 "design":1,
-"fv":328.96,
+"fv":327.16,
 "n":"Marathon Petroleum Corporation",
-"rating":"Hold",
-"up":-0.1015,
-"v":"2026-12-24"
+"rating":"Reduce",
+"up":-0.1312,
+"v":"2026-12-29"
 },
 "MPLX":{
 "design":1,
@@ -5034,11 +5034,11 @@
 },
 "MTSI":{
 "design":1,
-"fv":104.84,
+"fv":104.39,
 "n":"MACOM Technology Solutions Holdings, Inc.",
 "rating":"Sell",
-"up":-0.5728,
-"v":"2026-12-24"
+"up":-0.5472,
+"v":"2026-12-29"
 },
 "MTX":{
 "design":1,
@@ -5050,19 +5050,19 @@
 },
 "MTZ":{
 "design":1,
-"fv":189.35,
+"fv":188.43,
 "n":"MasTec, Inc.",
 "rating":"Hold",
-"up":-0.0228,
-"v":"2026-12-28"
+"up":-0.0025,
+"v":"2026-12-29"
 },
 "MU":{
 "design":1,
-"fv":649.45,
+"fv":647.75,
 "n":"Micron Technology",
-"rating":"Reduce",
-"up":-0.1494,
-"v":"2026-12-23"
+"rating":"Hold",
+"up":-0.0907,
+"v":"2026-12-29"
 },
 "MUFG":{
 "design":1,
@@ -5114,11 +5114,11 @@
 },
 "NDAQ":{
 "design":1,
-"fv":80.21,
+"fv":79.74,
 "n":"Nasdaq, Inc.",
-"rating":"Reduce",
-"up":-0.2995,
-"v":"2026-12-28"
+"rating":"Sell",
+"up":-0.3097,
+"v":"2026-12-29"
 },
 "NDSN":{
 "design":1,
@@ -5146,11 +5146,11 @@
 },
 "NEM.DE":{
 "design":1,
-"fv":95.37,
+"fv":94.29,
 "n":"Nemetschek SE",
 "rating":"Strong Buy",
-"up":0.6421,
-"v":"2026-12-24"
+"up":0.6214,
+"v":"2026-12-29"
 },
 "NESN":{
 "design":1,
@@ -5170,11 +5170,11 @@
 },
 "NFLX":{
 "design":1,
-"fv":64.61,
+"fv":65.43,
 "n":"Netflix, Inc.",
 "rating":"Hold",
-"up":0.0016,
-"v":"2026-12-23"
+"up":0.0381,
+"v":"2026-12-29"
 },
 "NGG":{
 "design":1,
@@ -5194,11 +5194,11 @@
 },
 "NICE":{
 "design":1,
-"fv":142.49,
+"fv":141.96,
 "n":"NICE Ltd.",
 "rating":"Strong Buy",
-"up":0.6443,
-"v":"2026-12-28"
+"up":0.6147,
+"v":"2026-12-29"
 },
 "NIO":{
 "design":1,
@@ -5210,11 +5210,11 @@
 },
 "NKE":{
 "design":1,
-"fv":29.52,
+"fv":27.2,
 "n":"NIKE, Inc.",
 "rating":"Reduce",
-"up":-0.1239,
-"v":"2026-12-28"
+"up":-0.1862,
+"v":"2026-12-29"
 },
 "NOC":{
 "design":1,
@@ -5274,11 +5274,11 @@
 },
 "NTES":{
 "design":1,
-"fv":114.83,
+"fv":114.85,
 "n":"NetEase, Inc.",
 "rating":"Hold",
-"up":0.0203,
-"v":"2026-12-24"
+"up":0.0432,
+"v":"2026-12-29"
 },
 "NTNX":{
 "design":1,
@@ -5322,11 +5322,11 @@
 },
 "NUE":{
 "design":1,
-"fv":195.69,
+"fv":194.66,
 "n":"Nucor Corporation",
-"rating":"Reduce",
-"up":-0.2903,
-"v":"2026-12-24"
+"rating":"Sell",
+"up":-0.3142,
+"v":"2026-12-29"
 },
 "NVDA":{
 "design":1,
@@ -5434,11 +5434,11 @@
 },
 "OHI":{
 "design":1,
-"fv":54.55,
+"fv":54.19,
 "n":"Omega Healthcare Investors, Inc.",
-"rating":"Hold",
-"up":0.1072,
-"v":"2026-12-24"
+"rating":"Buy",
+"up":0.1224,
+"v":"2026-12-29"
 },
 "OKE":{
 "design":1,
@@ -5498,11 +5498,11 @@
 },
 "ORA":{
 "design":1,
-"fv":24.02,
+"fv":23.69,
 "n":"Orange S.A.",
-"rating":"Strong Buy",
-"up":0.3027,
-"v":"2026-12-24"
+"rating":"Buy",
+"up":0.2929,
+"v":"2026-12-29"
 },
 "ORCL":{
 "design":1,
@@ -5538,11 +5538,11 @@
 },
 "OTIS":{
 "design":1,
-"fv":73.47,
+"fv":72.56,
 "n":"Otis Worldwide Corporation",
 "rating":"Hold",
-"up":0.0376,
-"v":"2026-12-23"
+"up":0.0136,
+"v":"2026-12-29"
 },
 "OWL":{
 "design":1,
@@ -5554,11 +5554,11 @@
 },
 "OXY":{
 "design":1,
-"fv":69.49,
+"fv":69.23,
 "n":"Occidental Petroleum Corporation",
-"rating":"Strong Buy",
-"up":0.3097,
-"v":"2026-12-28"
+"rating":"Buy",
+"up":0.2979,
+"v":"2026-12-29"
 },
 "P":{
 "design":1,
@@ -5594,11 +5594,11 @@
 },
 "PAYC":{
 "design":1,
-"fv":209.08,
+"fv":208.01,
 "n":"Paycom Software, Inc.",
 "rating":"Reduce",
-"up":-0.1486,
-"v":"2026-12-24"
+"up":-0.1709,
+"v":"2026-12-29"
 },
 "PAYX":{
 "design":1,
@@ -5610,11 +5610,11 @@
 },
 "PBR":{
 "design":1,
-"fv":20.07,
+"fv":20.01,
 "n":"Petroleo Brasileiro S.A. - Petrobras",
 "rating":"Buy",
-"up":0.2255,
-"v":"2026-12-23"
+"up":0.2005,
+"v":"2026-12-29"
 },
 "PCAR":{
 "design":1,
@@ -5650,11 +5650,11 @@
 },
 "PDD":{
 "design":1,
-"fv":127.67,
+"fv":127.8,
 "n":"PDD Holdings Inc.",
 "rating":"Strong Buy",
-"up":0.4165,
-"v":"2026-12-24"
+"up":0.4498,
+"v":"2026-12-29"
 },
 "PEG":{
 "design":1,
@@ -5746,11 +5746,11 @@
 },
 "PINS":{
 "design":1,
-"fv":20.89,
+"fv":20.8,
 "n":"Pinterest, Inc.",
 "rating":"Hold",
-"up":0.0136,
-"v":"2026-12-24"
+"up":0.0476,
+"v":"2026-12-29"
 },
 "PKG":{
 "design":1,
@@ -5810,11 +5810,11 @@
 },
 "PODD":{
 "design":1,
-"fv":112.33,
+"fv":111.74,
 "n":"Insulet Corporation",
 "rating":"Reduce",
-"up":-0.2194,
-"v":"2026-12-24"
+"up":-0.1984,
+"v":"2026-12-29"
 },
 "PPG":{
 "design":1,
@@ -5866,19 +5866,19 @@
 },
 "PSX":{
 "design":1,
-"fv":234.47,
+"fv":233.27,
 "n":"Phillips 66",
 "rating":"Hold",
-"up":-0.0726,
-"v":"2026-12-24"
+"up":-0.1092,
+"v":"2026-12-29"
 },
 "PTC":{
 "design":1,
-"fv":67.0,
+"fv":65.53,
 "n":"PTC Inc.",
 "rating":"Sell",
-"up":-0.6592,
-"v":"2026-12-23"
+"up":-0.6677,
+"v":"2026-12-29"
 },
 "PUK":{
 "design":1,
@@ -5978,11 +5978,11 @@
 },
 "RCI":{
 "design":1,
-"fv":57.49,
+"fv":56.78,
 "n":"Rogers Communications Inc.",
 "rating":"Strong Buy",
-"up":0.4866,
-"v":"2026-12-24"
+"up":0.4646,
+"v":"2026-12-29"
 },
 "RCL":{
 "design":1,
@@ -5994,11 +5994,11 @@
 },
 "RDDT":{
 "design":1,
-"fv":180.46,
+"fv":179.88,
 "n":"Reddit, Inc.",
 "rating":"Strong Buy",
-"up":0.6101,
-"v":"2026-12-28"
+"up":0.6707,
+"v":"2026-12-29"
 },
 "REG":{
 "design":1,
@@ -6042,11 +6042,11 @@
 },
 "RF":{
 "design":1,
-"fv":27.5,
+"fv":27.41,
 "n":"Regions Financial Corporation",
-"rating":"Buy",
-"up":0.1376,
-"v":"2026-12-23"
+"rating":"Hold",
+"up":0.1188,
+"v":"2026-12-29"
 },
 "RGTI":{
 "design":1,
@@ -6058,11 +6058,11 @@
 },
 "RHM":{
 "design":1,
-"fv":813.53,
+"fv":804.91,
 "n":"Rheinmetall AG",
-"rating":"Hold",
-"up":-0.0985,
-"v":"2026-12-24"
+"rating":"Reduce",
+"up":-0.1215,
+"v":"2026-12-29"
 },
 "RI.PA":{
 "design":1,
@@ -6098,11 +6098,11 @@
 },
 "RKLB":{
 "design":1,
-"fv":10.23,
+"fv":9.06,
 "n":"Rocket Lab Corporation",
 "rating":"Sell",
-"up":-0.8188,
-"v":"2026-12-24"
+"up":-0.8312,
+"v":"2026-12-29"
 },
 "RKT":{
 "design":1,
@@ -6210,11 +6210,11 @@
 },
 "ROST":{
 "design":1,
-"fv":199.53,
+"fv":198.39,
 "n":"Ross Stores, Inc.",
 "rating":"Hold",
-"up":0.0299,
-"v":"2026-12-24"
+"up":0.0027,
+"v":"2026-12-29"
 },
 "RPM":{
 "design":1,
@@ -6258,11 +6258,11 @@
 },
 "RWE":{
 "design":1,
-"fv":73.34,
+"fv":72.38,
 "n":"RWE AG",
-"rating":"Buy",
-"up":0.1314,
-"v":"2026-12-24"
+"rating":"Hold",
+"up":0.12,
+"v":"2026-12-29"
 },
 "RY":{
 "design":1,
@@ -6322,11 +6322,11 @@
 },
 "SAN":{
 "design":1,
-"fv":10.05,
+"fv":9.97,
 "n":"Banco Santander, S.A.",
-"rating":"Hold",
-"up":-0.1172,
-"v":"2026-12-28"
+"rating":"Reduce",
+"up":-0.1237,
+"v":"2026-12-29"
 },
 "SAND":{
 "design":1,
@@ -6410,11 +6410,11 @@
 },
 "SE":{
 "design":1,
-"fv":181.35,
+"fv":180.6,
 "n":"Sea Limited",
 "rating":"Strong Buy",
-"up":1.361,
-"v":"2026-12-24"
+"up":1.4399,
+"v":"2026-12-29"
 },
 "SEB-A":{
 "design":1,
@@ -6522,11 +6522,11 @@
 },
 "SLB":{
 "design":1,
-"fv":53.46,
+"fv":54.13,
 "n":"SLB (Schlumberger Limited)",
 "rating":"Buy",
-"up":0.1599,
-"v":"2026-12-23"
+"up":0.1357,
+"v":"2026-12-29"
 },
 "SLF":{
 "design":1,
@@ -6578,19 +6578,19 @@
 },
 "SNAP":{
 "design":1,
-"fv":3.27,
+"fv":3.25,
 "n":"Snap Inc.",
 "rating":"Sell",
-"up":-0.4419,
-"v":"2026-12-24"
+"up":-0.4182,
+"v":"2026-12-29"
 },
 "SNDK":{
 "design":1,
-"fv":97.47,
+"fv":97.16,
 "n":"Sandisk Corporation",
-"rating":"Hold",
-"up":0.1144,
-"v":"2026-12-24"
+"rating":"Buy",
+"up":0.123,
+"v":"2026-12-29"
 },
 "SNOW":{
 "design":1,
@@ -6738,19 +6738,19 @@
 },
 "STLA":{
 "design":1,
-"fv":0.37,
+"fv":0.32,
 "n":"Stellantis N.V.",
 "rating":"Sell",
-"up":-0.8818,
-"v":"2026-12-28"
+"up":-0.8956,
+"v":"2026-12-29"
 },
 "STLD":{
 "design":1,
-"fv":147.64,
+"fv":148.63,
 "n":"Steel Dynamics, Inc.",
 "rating":"Sell",
-"up":-0.3285,
-"v":"2026-12-23"
+"up":-0.3531,
+"v":"2026-12-29"
 },
 "STM":{
 "design":1,
@@ -6794,11 +6794,11 @@
 },
 "SU":{
 "design":1,
-"fv":89.38,
+"fv":88.68,
 "n":"Suncor Energy Inc.",
-"rating":"Strong Buy",
-"up":0.3166,
-"v":"2026-12-23"
+"rating":"Buy",
+"up":0.2837,
+"v":"2026-12-29"
 },
 "SU.PA":{
 "design":1,
@@ -6850,11 +6850,11 @@
 },
 "SYF":{
 "design":1,
-"fv":87.21,
+"fv":86.89,
 "n":"Synchrony Financial",
 "rating":"Strong Buy",
-"up":0.3603,
-"v":"2026-12-24"
+"up":0.3856,
+"v":"2026-12-29"
 },
 "SYK":{
 "design":1,
@@ -6898,19 +6898,19 @@
 },
 "TCEHY":{
 "design":1,
-"fv":49.52,
+"fv":49.42,
 "n":"Tencent Holdings Limited",
-"rating":"Hold",
-"up":0.1021,
-"v":"2026-12-28"
+"rating":"Buy",
+"up":0.1244,
+"v":"2026-12-29"
 },
 "TCOM":{
 "design":1,
-"fv":67.89,
+"fv":67.85,
 "n":"Trip.com Group Limited",
 "rating":"Strong Buy",
-"up":0.5715,
-"v":"2026-12-24"
+"up":0.6208,
+"v":"2026-12-29"
 },
 "TCS":{
 "design":1,
@@ -6930,11 +6930,11 @@
 },
 "TDG":{
 "design":1,
-"fv":156.74,
+"fv":153.19,
 "n":"TransDigm Group Incorporated",
 "rating":"Sell",
-"up":-0.8793,
-"v":"2026-12-24"
+"up":-0.8823,
+"v":"2026-12-29"
 },
 "TDY":{
 "design":1,
@@ -7106,11 +7106,11 @@
 },
 "TPR":{
 "design":1,
-"fv":145.35,
+"fv":143.88,
 "n":"Tapestry, Inc.",
 "rating":"Hold",
-"up":0.1192,
-"v":"2026-12-24"
+"up":0.0751,
+"v":"2026-12-29"
 },
 "TRGP":{
 "design":1,
@@ -7234,19 +7234,19 @@
 },
 "TTD":{
 "design":1,
-"fv":18.65,
+"fv":18.6,
 "n":"The Trade Desk, Inc.",
 "rating":"Buy",
-"up":0.2163,
-"v":"2026-12-24"
+"up":0.2574,
+"v":"2026-12-29"
 },
 "TTE":{
 "design":1,
-"fv":128.57,
+"fv":127.94,
 "n":"TotalEnergies SE",
 "rating":"Strong Buy",
-"up":0.514,
-"v":"2026-12-24"
+"up":0.4854,
+"v":"2026-12-29"
 },
 "TTWO":{
 "design":1,
@@ -7306,11 +7306,11 @@
 },
 "TYL":{
 "design":1,
-"fv":275.5,
+"fv":272.85,
 "n":"Tyler Technologies, Inc.",
 "rating":"Sell",
-"up":-0.3197,
-"v":"2026-12-23"
+"up":-0.3428,
+"v":"2026-12-29"
 },
 "U":{
 "design":1,
@@ -7330,11 +7330,11 @@
 },
 "UBER":{
 "design":1,
-"fv":102.25,
+"fv":101.83,
 "n":"Uber Technologies",
 "rating":"Strong Buy",
-"up":0.6801,
-"v":"2026-12-28"
+"up":0.7301,
+"v":"2026-12-29"
 },
 "UBS":{
 "design":1,
@@ -7506,19 +7506,19 @@
 },
 "VEEV":{
 "design":1,
-"fv":207.18,
+"fv":203.64,
 "n":"Veeva Systems Inc.",
 "rating":"Reduce",
-"up":-0.2449,
-"v":"2026-12-24"
+"up":-0.2654,
+"v":"2026-12-29"
 },
 "VG":{
 "design":1,
-"fv":10.75,
+"fv":10.6,
 "n":"Venture Global, Inc.",
 "rating":"Hold",
-"up":-0.0704,
-"v":"2026-12-24"
+"up":-0.0936,
+"v":"2026-12-29"
 },
 "VICI":{
 "design":1,
@@ -7546,11 +7546,11 @@
 },
 "VLO":{
 "design":1,
-"fv":291.06,
+"fv":289.72,
 "n":"Valero Energy Corporation",
 "rating":"Reduce",
-"up":-0.2037,
-"v":"2026-12-24"
+"up":-0.233,
+"v":"2026-12-29"
 },
 "VLTO":{
 "design":1,
@@ -7594,11 +7594,11 @@
 },
 "VOW3":{
 "design":1,
-"fv":150.45,
+"fv":149.11,
 "n":"Volkswagen AG",
 "rating":"Strong Buy",
-"up":1.0517,
-"v":"2026-12-24"
+"up":1.0161,
+"v":"2026-12-29"
 },
 "VRSK":{
 "design":1,
@@ -7618,11 +7618,11 @@
 },
 "VRT":{
 "design":1,
-"fv":207.06,
+"fv":206.0,
 "n":"Vertiv Holdings Co",
-"rating":"Hold",
-"up":0.1159,
-"v":"2026-12-24"
+"rating":"Buy",
+"up":0.1229,
+"v":"2026-12-29"
 },
 "VRTX":{
 "design":1,
@@ -7826,11 +7826,11 @@
 },
 "WRB":{
 "design":1,
-"fv":66.51,
+"fv":66.09,
 "n":"W. R. Berkley Corporation",
-"rating":"Hold",
-"up":-0.1115,
-"v":"2026-12-24"
+"rating":"Reduce",
+"up":-0.1207,
+"v":"2026-12-29"
 },
 "WSE":{
 "design":1,
@@ -7930,11 +7930,11 @@
 },
 "XYZ":{
 "design":1,
-"fv":84.97,
+"fv":84.58,
 "n":"Block, Inc.",
 "rating":"Buy",
-"up":0.1428,
-"v":"2026-12-24"
+"up":0.1644,
+"v":"2026-12-29"
 },
 "YUM":{
 "design":1,
