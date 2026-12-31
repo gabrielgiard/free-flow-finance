@@ -1,12 +1,18 @@
 {
   "A": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.297,
+      "on": "2026-12-22",
+      "rev": 7.52,
+      "shares": 0.2819
+    },
     "cur": "USD",
     "fcf": 1.297,
     "fcf_from": "ratio",
     "growth_long": 0.0363,
     "growth_ttm": 0.0868,
-    "mcap": 52.18,
+    "mcap": 52.12,
     "netdebt": 1.8,
     "rev": 7.52,
     "shares": 0.2819
@@ -48,25 +54,37 @@
     "shares": 0.6626
   },
   "AAPL": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 136.056,
+      "on": "2026-12-22",
+      "rev": 475.62,
+      "shares": 14.5322
+    },
     "cur": "USD",
     "fcf": 136.056,
     "fcf_from": "ratio",
     "growth_long": 0.0553,
     "growth_ttm": 0.1506,
-    "mcap": 5023.34,
+    "mcap": 4990.35,
     "netdebt": 43.81,
     "rev": 475.62,
     "shares": 14.5322
   },
   "ABBV": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 18.872,
+      "on": "2026-12-22",
+      "rev": 65.85,
+      "shares": 1.7676
+    },
     "cur": "USD",
     "fcf": 18.872,
     "fcf_from": "ratio",
     "growth_long": 0.0595,
     "growth_ttm": 0.1068,
-    "mcap": 517.24,
+    "mcap": 521.52,
     "netdebt": 70.13,
     "rev": 65.85,
     "shares": 1.7676
@@ -160,13 +178,19 @@
     "shares": 0.6713
   },
   "ADBE": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 10.218,
+      "on": "2026-12-22",
+      "rev": 26.72,
+      "shares": 0.3892
+    },
     "cur": "USD",
     "fcf": 10.218,
     "fcf_from": "ratio",
     "growth_long": 0.1104,
     "growth_ttm": 0.1209,
-    "mcap": 81.46,
+    "mcap": 79.79,
     "netdebt": 1.37,
     "rev": 26.72,
     "shares": 0.3892
@@ -208,13 +232,19 @@
     "shares": 0.4759
   },
   "ADP": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 4.756,
+      "on": "2026-12-22",
+      "rev": 22.11,
+      "shares": 0.3948
+    },
     "cur": "USD",
     "fcf": 4.756,
     "fcf_from": "ratio",
     "growth_long": 0.079,
     "growth_ttm": 0.065,
-    "mcap": 125.37,
+    "mcap": 126.86,
     "netdebt": 1.69,
     "rev": 22.11,
     "shares": 0.3948
@@ -304,13 +334,19 @@
     "shares": 0.339
   },
   "AIG": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 5.198,
+      "on": "2026-12-22",
+      "rev": 27.26,
+      "shares": 0.5184
+    },
     "cur": "USD",
     "fcf": 5.198,
     "fcf_from": "ratio",
     "growth_long": -0.0935,
     "growth_ttm": 0.0119,
-    "mcap": 40.14,
+    "mcap": 40.24,
     "netdebt": 8.69,
     "rev": 27.26,
     "shares": 0.5184
@@ -334,13 +370,19 @@
     "shares": 0.0491
   },
   "AJG": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 2.929,
+      "on": "2026-12-22",
+      "rev": 15.68,
+      "shares": 0.2564
+    },
     "cur": "USD",
     "fcf": 2.929,
     "fcf_from": "ratio",
     "growth_long": 0.1476,
     "growth_ttm": 0.2174,
-    "mcap": 73.5,
+    "mcap": 73.94,
     "netdebt": 11.76,
     "rev": 15.68,
     "shares": 0.2564
@@ -586,13 +628,19 @@
     "shares": 0.2293
   },
   "AMGN": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 10.168,
+      "on": "2026-12-22",
+      "rev": 38.54,
+      "shares": 0.5409
+    },
     "cur": "USD",
     "fcf": 10.168,
     "fcf_from": "ratio",
     "growth_long": 0.0765,
     "growth_ttm": 0.0815,
-    "mcap": 257.71,
+    "mcap": 257.79,
     "netdebt": 40.82,
     "rev": 38.54,
     "shares": 0.5409
@@ -616,13 +664,19 @@
     "shares": 0.3575
   },
   "AMKR": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.325,
+      "on": "2026-12-22",
+      "rev": 7.41,
+      "shares": 0.2478
+    },
     "cur": "USD",
     "fcf": 0.325,
     "fcf_from": "ratio",
     "growth_long": 0.0584,
     "growth_ttm": 0.157,
-    "mcap": 7.58,
+    "mcap": 7.49,
     "netdebt": 0.91,
     "rev": 7.41,
     "shares": 0.2478
@@ -664,7 +718,12 @@
     "shares": 0.4638
   },
   "AMX": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 168.665,
+      "on": "2026-12-22",
+      "shares": 59.6796
+    },
     "cur": "MXN",
     "fcf": 168.665,
     "fcf_from": "ratio",
@@ -675,13 +734,19 @@
     "shares": 59.6796
   },
   "AMZN": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 15.699,
+      "on": "2026-12-22",
+      "rev": 789.0,
+      "shares": 10.8131
+    },
     "cur": "USD",
     "fcf": 15.699,
     "fcf_from": "ratio",
     "growth_long": 0.1318,
     "growth_ttm": 0.1535,
-    "mcap": 2965.07,
+    "mcap": 2962.69,
     "netdebt": 117.34,
     "rev": 789.0,
     "shares": 10.8131
@@ -735,13 +800,19 @@
     "shares": 13.3666
   },
   "AON": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 3.266,
+      "on": "2026-12-22",
+      "rev": 17.61,
+      "shares": 0.2122
+    },
     "cur": "USD",
     "fcf": 3.266,
     "fcf_from": "ratio",
     "growth_long": 0.092,
     "growth_ttm": 0.0383,
-    "mcap": 69.76,
+    "mcap": 70.23,
     "netdebt": 26.02,
     "rev": 17.61,
     "shares": 0.2122
@@ -831,14 +902,20 @@
     "shares": 2.4693
   },
   "APO": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 9.207,
+      "on": "2026-12-22",
+      "rev": 26.09,
+      "shares": 0.5904
+    },
     "cur": "USD",
-    "fcf": 9.306,
+    "fcf": 9.207,
     "fcf_from": "ratio",
     "growth_long": 0.6452,
     "growth_ttm": 0.09,
-    "mcap": 68.91,
-    "netdebt": -6.53,
+    "mcap": 68.94,
+    "netdebt": -5.79,
     "rev": 26.09,
     "shares": 0.5904
   },
@@ -861,13 +938,19 @@
     "shares": 0.3313
   },
   "APTV": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.878,
+      "on": "2026-12-22",
+      "rev": 16.4,
+      "shares": 0.2024
+    },
     "cur": "USD",
     "fcf": 0.878,
     "fcf_from": "ratio",
     "growth_long": 0.0932,
     "growth_ttm": -0.1707,
-    "mcap": 7.61,
+    "mcap": 7.57,
     "netdebt": 4.69,
     "rev": 16.4,
     "shares": 0.2024
@@ -933,14 +1016,20 @@
     "shares": 0.0629
   },
   "ARM": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.129,
+      "on": "2026-12-22",
+      "rev": 5.42,
+      "shares": 1.07
+    },
     "cur": "USD",
-    "fcf": 1.175,
+    "fcf": 1.129,
     "fcf_from": "ratio",
     "growth_long": 0.194,
     "growth_ttm": 0.2384,
-    "mcap": 197.73,
-    "netdebt": -3.23,
+    "mcap": 192.38,
+    "netdebt": 4.61,
     "rev": 5.42,
     "shares": 1.07
   },
@@ -1155,26 +1244,38 @@
     "shares": 0.0814
   },
   "AXP": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 13.91,
+      "on": "2026-12-22",
+      "rev": 82.3,
+      "shares": 0.6705
+    },
     "cur": "USD",
     "fcf": 13.91,
     "fcf_from": "ratio",
     "growth_long": 0.1596,
     "growth_ttm": 0.0899,
-    "mcap": 205.63,
+    "mcap": 205.1,
     "netdebt": 172.18,
     "rev": 82.3,
     "shares": 0.6705
   },
   "AZN": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 4.985,
+      "on": "2026-12-22",
+      "rev": 62.09,
+      "shares": 1.5511
+    },
     "cur": "USD",
-    "fcf": 4.952,
+    "fcf": 4.985,
     "fcf_from": "ratio",
     "growth_long": 0.1715,
     "growth_ttm": 0.0732,
-    "mcap": 215.83,
-    "netdebt": 86.28,
+    "mcap": 214.96,
+    "netdebt": 84.25,
     "rev": 62.09,
     "shares": 1.5511
   },
@@ -1237,13 +1338,19 @@
     "shares": 19.0636
   },
   "BAC": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 117.689,
+      "on": "2026-12-22",
+      "rev": 85.93,
+      "shares": 6.9002
+    },
     "cur": "USD",
-    "fcf": 117.686,
+    "fcf": 117.689,
     "fcf_from": "ratio",
     "growth_long": 0.0474,
     "growth_ttm": 0.9937,
-    "mcap": 327.41,
+    "mcap": 325.62,
     "netdebt": 696.33,
     "rev": 85.93,
     "shares": 6.9002
@@ -1350,13 +1457,19 @@
     "shares": 0.2087
   },
   "BCE": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 2.482,
+      "on": "2026-12-22",
+      "rev": 24.93,
+      "shares": 0.9325
+    },
     "cur": "CAD",
     "fcf": 2.482,
     "fcf_from": "ratio",
     "growth_long": 0.0135,
     "growth_ttm": 0.0181,
-    "mcap": 28.11,
+    "mcap": 28.12,
     "netdebt": 40.86,
     "rev": 24.93,
     "shares": 0.9325
@@ -1469,24 +1582,35 @@
     "shares": 5.0842
   },
   "BIDU": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.725,
+      "on": "2026-12-22",
+      "shares": 2.2108
+    },
     "cur": "CNY",
-    "fcf": 1.72,
+    "fcf": 1.725,
     "fcf_from": "ratio",
     "growth_long": 0.0381,
     "growth_ttm": -0.027,
-    "mcap": 20.99,
-    "netdebt": 193.38,
+    "mcap": 19.93,
+    "netdebt": 186.97,
     "shares": 2.2108
   },
   "BIIB": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.694,
+      "on": "2026-12-22",
+      "rev": 10.3,
+      "shares": 0.1478
+    },
     "cur": "USD",
     "fcf": 1.694,
     "fcf_from": "ratio",
     "growth_long": -0.0596,
     "growth_ttm": 0.023,
-    "mcap": 45.0,
+    "mcap": 45.21,
     "netdebt": 6.39,
     "rev": 10.3,
     "shares": 0.1478
@@ -1564,14 +1688,20 @@
     "shares": 0.9931
   },
   "BLK": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 5.857,
+      "on": "2026-12-22",
+      "rev": 28.11,
+      "shares": 0.162
+    },
     "cur": "USD",
-    "fcf": 5.87,
+    "fcf": 5.857,
     "fcf_from": "ratio",
     "growth_long": 0.0837,
     "growth_ttm": 0.2472,
-    "mcap": 185.04,
-    "netdebt": -0.14,
+    "mcap": 184.54,
+    "netdebt": 0.28,
     "rev": 28.11,
     "shares": 0.162
   },
@@ -1678,13 +1808,19 @@
     "shares": 0.1131
   },
   "BRK.B": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 22.767,
+      "on": "2026-12-22",
+      "rev": 388.05,
+      "shares": 0.0014
+    },
     "cur": "USD",
     "fcf": 22.767,
     "fcf_from": "ratio",
     "growth_long": 0.0863,
     "growth_ttm": 0.0624,
-    "mcap": 1248.99,
+    "mcap": 1254.74,
     "netdebt": 90.08,
     "rev": 388.05,
     "shares": 0.0014
@@ -2273,14 +2409,20 @@
     "shares": 7.7574
   },
   "CHTR": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 3.929,
+      "on": "2026-12-22",
+      "rev": 54.44,
+      "shares": 0.1144
+    },
     "cur": "USD",
     "fcf": 3.929,
     "fcf_from": "ratio",
     "growth_long": 0.0263,
     "growth_ttm": 0.0099,
-    "mcap": 23.79,
-    "netdebt": 109.35,
+    "mcap": 23.59,
+    "netdebt": 109.36,
     "rev": 54.44,
     "shares": 0.1144
   },
@@ -2531,13 +2673,19 @@
     "shares": 0.3136
   },
   "CNC": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 8.74,
+      "on": "2026-12-22",
+      "rev": 197.9,
+      "shares": 0.4951
+    },
     "cur": "USD",
     "fcf": 8.74,
     "fcf_from": "ratio",
     "growth_long": 0.2447,
     "growth_ttm": 0.1702,
-    "mcap": 31.86,
+    "mcap": 32.27,
     "netdebt": -5.16,
     "rev": 197.9,
     "shares": 0.4951
@@ -2717,13 +2865,19 @@
     "shares": 0.1904
   },
   "COST": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 9.466,
+      "on": "2026-12-22",
+      "rev": 311.35,
+      "shares": 0.4438
+    },
     "cur": "USD",
     "fcf": 9.466,
     "fcf_from": "ratio",
     "growth_long": 0.0912,
     "growth_ttm": 0.1114,
-    "mcap": 466.77,
+    "mcap": 468.99,
     "netdebt": -16.17,
     "rev": 311.35,
     "shares": 0.4438
@@ -2759,13 +2913,19 @@
     "shares": 0.064
   },
   "CPNG": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.489,
+      "on": "2026-12-22",
+      "rev": 36.1,
+      "shares": 1.7923
+    },
     "cur": "USD",
     "fcf": 0.489,
     "fcf_from": "ratio",
     "growth_long": 0.2361,
     "growth_ttm": 0.0741,
-    "mcap": 33.05,
+    "mcap": 32.78,
     "netdebt": -3.68,
     "rev": 36.1,
     "shares": 1.7923
@@ -2801,14 +2961,20 @@
     "shares": 0.1001
   },
   "CRCL": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.709,
+      "on": "2026-12-22",
+      "rev": 2.9,
+      "shares": 0.2566
+    },
     "cur": "USD",
-    "fcf": 0.729,
+    "fcf": 0.709,
     "fcf_from": "ratio",
     "growth_long": 0.5266,
     "growth_ttm": 0.2566,
-    "mcap": 12.29,
-    "netdebt": -1.7,
+    "mcap": 11.55,
+    "netdebt": -1.38,
     "rev": 2.9,
     "shares": 0.2566
   },
@@ -2855,13 +3021,19 @@
     "shares": 0.0479
   },
   "CRM": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 14.443,
+      "on": "2026-12-22",
+      "rev": 43.82,
+      "shares": 0.796
+    },
     "cur": "USD",
     "fcf": 14.443,
     "fcf_from": "ratio",
     "growth_long": 0.1434,
     "growth_ttm": 0.1238,
-    "mcap": 124.71,
+    "mcap": 124.41,
     "netdebt": 32.67,
     "rev": 43.82,
     "shares": 0.796
@@ -2885,13 +3057,19 @@
     "shares": 0.0457
   },
   "CRWD": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.579,
+      "on": "2026-12-22",
+      "rev": 5.63,
+      "shares": 1.0306
+    },
     "cur": "USD",
     "fcf": 1.579,
     "fcf_from": "ratio",
     "growth_long": 0.4064,
     "growth_ttm": 0.2585,
-    "mcap": 267.58,
+    "mcap": 271.18,
     "netdebt": -4.62,
     "rev": 5.63,
     "shares": 1.0306
@@ -3013,13 +3191,19 @@
     "shares": 1.8389
   },
   "CVNA": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.113,
+      "on": "2026-12-22",
+      "rev": 40.93,
+      "shares": 1.1033
+    },
     "cur": "USD",
     "fcf": 1.113,
     "fcf_from": "ratio",
     "growth_long": 0.2947,
     "growth_ttm": 0.5028,
-    "mcap": 88.98,
+    "mcap": 88.0,
     "netdebt": 2.18,
     "rev": 40.93,
     "shares": 1.1033
@@ -3649,13 +3833,19 @@
     "shares": 1.1397
   },
   "DXCM": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.098,
+      "on": "2026-12-22",
+      "rev": 4.96,
+      "shares": 0.373
+    },
     "cur": "USD",
     "fcf": 1.098,
     "fcf_from": "ratio",
     "growth_long": 0.1933,
     "growth_ttm": 0.1303,
-    "mcap": 30.44,
+    "mcap": 30.63,
     "netdebt": 0.33,
     "rev": 4.96,
     "shares": 0.373
@@ -3955,13 +4145,19 @@
     "shares": 0.0583
   },
   "ENTG": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.616,
+      "on": "2026-12-22",
+      "rev": 3.5,
+      "shares": 0.1528
+    },
     "cur": "USD",
     "fcf": 0.616,
     "fcf_from": "ratio",
     "growth_long": 0.1145,
     "growth_ttm": 0.0938,
-    "mcap": 21.99,
+    "mcap": 21.95,
     "netdebt": 3.0,
     "rev": 3.5,
     "shares": 0.1528
@@ -4241,13 +4437,19 @@
     "shares": 0.2345
   },
   "EW": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.445,
+      "on": "2026-12-22",
+      "rev": 6.64,
+      "shares": 0.575
+    },
     "cur": "USD",
     "fcf": 1.445,
     "fcf_from": "ratio",
     "growth_long": 0.067,
     "growth_ttm": 0.1344,
-    "mcap": 61.02,
+    "mcap": 60.55,
     "netdebt": -2.51,
     "rev": 6.64,
     "shares": 0.575
@@ -4373,13 +4575,19 @@
     "shares": 0.2087
   },
   "F": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 6.205,
+      "on": "2026-12-22",
+      "rev": 183.17,
+      "shares": 3.9932
+    },
     "cur": "USD",
     "fcf": 6.205,
     "fcf_from": "ratio",
     "growth_long": 0.0805,
     "growth_ttm": -0.0138,
-    "mcap": 50.91,
+    "mcap": 50.0,
     "netdebt": 140.81,
     "rev": 183.17,
     "shares": 3.9932
@@ -4465,13 +4673,19 @@
     "shares": 0.0352
   },
   "FDX": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 5.484,
+      "on": "2026-12-22",
+      "rev": 78.05,
+      "shares": 0.2342
+    },
     "cur": "USD",
     "fcf": 5.484,
     "fcf_from": "ratio",
     "growth_long": 0.0244,
     "growth_ttm": -0.1009,
-    "mcap": 72.95,
+    "mcap": 73.82,
     "netdebt": 11.39,
     "rev": 78.05,
     "shares": 0.2342
@@ -4590,13 +4804,19 @@
     "shares": 0.5155
   },
   "FISV": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 3.158,
+      "on": "2026-12-22",
+      "rev": 20.81,
+      "shares": 0.532
+    },
     "cur": "USD",
     "fcf": 3.158,
     "fcf_from": "ratio",
     "growth_long": 0.0737,
     "growth_ttm": -0.0171,
-    "mcap": 26.95,
+    "mcap": 26.71,
     "netdebt": 26.52,
     "rev": 20.81,
     "shares": 0.532
@@ -4745,13 +4965,19 @@
     "shares": 0.1929
   },
   "FOXA": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 2.996,
+      "on": "2026-12-22",
+      "rev": 23.76,
+      "shares": 0.5663
+    },
     "cur": "USD",
     "fcf": 2.996,
     "fcf_from": "ratio",
     "growth_long": 0.0582,
     "growth_ttm": 0.0901,
-    "mcap": 40.23,
+    "mcap": 40.29,
     "netdebt": 2.07,
     "rev": 23.76,
     "shares": 0.5663
@@ -5274,14 +5500,20 @@
     "shares": 0.059
   },
   "GOOGL": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 64.472,
+      "on": "2026-12-22",
+      "rev": 468.28,
+      "shares": 12.294
+    },
     "cur": "USD",
-    "fcf": 64.429,
+    "fcf": 64.472,
     "fcf_from": "ratio",
     "growth_long": 0.1715,
     "growth_ttm": 0.2221,
-    "mcap": 3601.04,
-    "netdebt": 68.77,
+    "mcap": 3467.52,
+    "netdebt": 66.43,
     "rev": 468.28,
     "shares": 12.294
   },
@@ -5346,25 +5578,37 @@
     "shares": 0.1927
   },
   "GS": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 9.259,
+      "on": "2026-12-22",
+      "rev": 134.64,
+      "shares": 0.2884
+    },
     "cur": "USD",
     "fcf": 9.259,
     "fcf_from": "ratio",
     "growth_long": 0.1729,
     "growth_ttm": 0.105,
-    "mcap": 236.28,
+    "mcap": 234.68,
     "netdebt": 1230.0,
     "rev": 134.64,
     "shares": 0.2884
   },
   "GSK": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 6.264,
+      "on": "2026-12-22",
+      "rev": 33.5,
+      "shares": 4.0675
+    },
     "cur": "GBP",
     "fcf": 6.264,
     "fcf_from": "ratio",
     "growth_long": 0.0605,
     "growth_ttm": 0.0428,
-    "mcap": 77.33,
+    "mcap": 77.21,
     "netdebt": 20.77,
     "rev": 33.5,
     "shares": 4.0675
@@ -5526,26 +5770,37 @@
     "shares": 0.2089
   },
   "HD": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 15.106,
+      "on": "2026-12-22",
+      "rev": 171.38,
+      "shares": 0.9979
+    },
     "cur": "USD",
     "fcf": 15.106,
     "fcf_from": "ratio",
     "growth_long": 0.0451,
     "growth_ttm": 0.0303,
-    "mcap": 331.69,
+    "mcap": 329.65,
     "netdebt": 50.51,
     "rev": 171.38,
     "shares": 0.9979
   },
   "HDB": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1430.562,
+      "on": "2026-12-22",
+      "shares": 15.4362
+    },
     "cur": "INR",
-    "fcf": 1430.548,
+    "fcf": 1430.562,
     "fcf_from": "ratio",
     "growth_long": 0.1489,
     "growth_ttm": 0.4744,
-    "mcap": 13293.65,
-    "netdebt": 5941.44,
+    "mcap": 13120.97,
+    "netdebt": 5941.23,
     "shares": 15.4362
   },
   "HEI": {
@@ -5639,14 +5894,19 @@
     "shares": 0.2225
   },
   "HMC": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 288.903,
+      "on": "2026-12-22",
+      "shares": 4.533
+    },
     "cur": "JPY",
     "fcf": 288.903,
     "fcf_from": "ratio",
     "growth_long": 0.106,
     "growth_ttm": 0.0779,
-    "mcap": 7296.59,
-    "netdebt": 8404.41,
+    "mcap": 7362.76,
+    "netdebt": 8404.4,
     "shares": 4.533
   },
   "HOG": {
@@ -5703,13 +5963,19 @@
     "shares": 0.317
   },
   "HOOD": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 3.92,
+      "on": "2026-12-22",
+      "rev": 5.02,
+      "shares": 0.9005
+    },
     "cur": "USD",
     "fcf": 3.92,
     "fcf_from": "ratio",
     "growth_long": 0.3607,
     "growth_ttm": 0.2088,
-    "mcap": 69.01,
+    "mcap": 64.9,
     "netdebt": 16.31,
     "rev": 5.02,
     "shares": 0.9005
@@ -5763,14 +6029,20 @@
     "shares": 0.5504
   },
   "HSBC": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 73.261,
+      "on": "2026-12-22",
+      "rev": 58.64,
+      "shares": 17.1025
+    },
     "cur": "USD",
-    "fcf": 72.788,
+    "fcf": 73.261,
     "fcf_from": "ratio",
     "growth_long": 0.0608,
     "growth_ttm": 1.0908,
-    "mcap": 210.41,
-    "netdebt": 431.49,
+    "mcap": 207.79,
+    "netdebt": 429.04,
     "rev": 58.64,
     "shares": 17.1025
   },
@@ -5857,13 +6129,19 @@
     "shares": 0.0528
   },
   "HUM": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 4.993,
+      "on": "2026-12-22",
+      "rev": 152.02,
+      "shares": 0.1201
+    },
     "cur": "USD",
     "fcf": 4.993,
     "fcf_from": "ratio",
     "growth_long": 0.1094,
     "growth_ttm": 0.2204,
-    "mcap": 52.26,
+    "mcap": 53.5,
     "netdebt": 5.57,
     "rev": 152.02,
     "shares": 0.1201
@@ -5910,14 +6188,19 @@
     "shares": 0.9451
   },
   "IBN": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 830.003,
+      "on": "2026-12-22",
+      "shares": 7.1875
+    },
     "cur": "INR",
-    "fcf": 828.162,
+    "fcf": 830.003,
     "fcf_from": "ratio",
     "growth_long": 0.1426,
     "growth_ttm": 0.3621,
-    "mcap": 11718.49,
-    "netdebt": 2981.63,
+    "mcap": 11804.39,
+    "netdebt": 2955.61,
     "shares": 7.1875
   },
   "ICE": {
@@ -5957,13 +6240,19 @@
     "shares": 0.0749
   },
   "IDXX": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.3,
+      "on": "2026-12-22",
+      "rev": 4.65,
+      "shares": 0.0788
+    },
     "cur": "USD",
     "fcf": 1.3,
     "fcf_from": "ratio",
     "growth_long": 0.0972,
     "growth_ttm": 0.1187,
-    "mcap": 57.68,
+    "mcap": 57.45,
     "netdebt": 0.65,
     "rev": 4.65,
     "shares": 0.0788
@@ -6219,13 +6508,19 @@
     "shares": 0.5296
   },
   "IQV": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 2.079,
+      "on": "2026-12-22",
+      "rev": 17.08,
+      "shares": 0.1648
+    },
     "cur": "USD",
     "fcf": 2.079,
     "fcf_from": "ratio",
     "growth_long": 0.075,
     "growth_ttm": 0.0885,
-    "mcap": 45.6,
+    "mcap": 45.54,
     "netdebt": 13.82,
     "rev": 17.08,
     "shares": 0.1648
@@ -6277,13 +6572,19 @@
     "shares": 0.2978
   },
   "ISRG": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 3.598,
+      "on": "2026-12-22",
+      "rev": 11.41,
+      "shares": 0.3466
+    },
     "cur": "USD",
     "fcf": 3.598,
     "fcf_from": "ratio",
     "growth_long": 0.1822,
     "growth_ttm": 0.2045,
-    "mcap": 151.93,
+    "mcap": 149.92,
     "netdebt": -6.8,
     "rev": 11.41,
     "shares": 0.3466
@@ -6474,14 +6775,19 @@
     "shares": 0.6002
   },
   "JD": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 69.626,
+      "on": "2026-12-22",
+      "shares": 2.8183
+    },
     "cur": "CNY",
-    "fcf": 69.397,
+    "fcf": 69.626,
     "fcf_from": "ratio",
     "growth_long": 0.1191,
     "growth_ttm": 0.0155,
     "mcap": 258.34,
-    "netdebt": -47.11,
+    "netdebt": -47.83,
     "shares": 2.8183
   },
   "JKHY": {
@@ -6521,13 +6827,19 @@
     "shares": 0.0457
   },
   "JNJ": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 20.59,
+      "on": "2026-12-22",
+      "rev": 97.66,
+      "shares": 2.4073
+    },
     "cur": "USD",
     "fcf": 20.59,
     "fcf_from": "ratio",
     "growth_long": 0.0267,
     "growth_ttm": 0.078,
-    "mcap": 620.51,
+    "mcap": 625.42,
     "netdebt": 36.44,
     "rev": 97.66,
     "shares": 2.4073
@@ -6542,13 +6854,19 @@
     "shares": 1.0166
   },
   "JPM": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 152.884,
+      "on": "2026-12-22",
+      "rev": 138.46,
+      "shares": 2.6556
+    },
     "cur": "USD",
-    "fcf": 152.886,
+    "fcf": 152.884,
     "fcf_from": "ratio",
     "growth_long": 0.0773,
     "growth_ttm": 1.0898,
-    "mcap": 827.22,
+    "mcap": 826.4,
     "netdebt": 1234.89,
     "rev": 138.46,
     "shares": 2.6556
@@ -6661,13 +6979,19 @@
     "shares": 0.8921
   },
   "KLAC": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 4.038,
+      "on": "2026-12-22",
+      "rev": 14.42,
+      "shares": 1.303
+    },
     "cur": "USD",
     "fcf": 4.038,
     "fcf_from": "ratio",
     "growth_long": 0.1444,
     "growth_ttm": 0.1582,
-    "mcap": 180.59,
+    "mcap": 181.67,
     "netdebt": 4.19,
     "rev": 14.42,
     "shares": 1.303
@@ -6733,13 +7057,19 @@
     "shares": 0.0225
   },
   "KO": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 14.282,
+      "on": "2026-12-22",
+      "rev": 50.91,
+      "shares": 4.3019
+    },
     "cur": "USD",
     "fcf": 14.282,
     "fcf_from": "ratio",
     "growth_long": 0.0775,
     "growth_ttm": 0.0711,
-    "mcap": 404.68,
+    "mcap": 407.39,
     "netdebt": 28.16,
     "rev": 50.91,
     "shares": 4.3019
@@ -6889,26 +7219,37 @@
     "shares": 0.0812
   },
   "LHX": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 3.835,
+      "on": "2026-12-22",
+      "rev": 23.25,
+      "shares": 0.1862
+    },
     "cur": "USD",
     "fcf": 3.835,
     "fcf_from": "ratio",
     "growth_long": 0.0374,
     "growth_ttm": 0.0733,
-    "mcap": 51.16,
-    "netdebt": 8.53,
+    "mcap": 50.99,
+    "netdebt": 8.52,
     "rev": 23.25,
     "shares": 0.1862
   },
   "LI": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 23.194,
+      "on": "2026-12-22",
+      "shares": 2.0612
+    },
     "cur": "CNY",
-    "fcf": 23.118,
+    "fcf": 23.194,
     "fcf_from": "ratio",
     "growth_long": 0.6404,
     "growth_ttm": -0.1686,
-    "mcap": 100.48,
-    "netdebt": -46.96,
+    "mcap": 95.87,
+    "netdebt": -46.54,
     "shares": 2.0612
   },
   "LII": {
@@ -6960,13 +7301,19 @@
     "shares": 0.0907
   },
   "LLY": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 11.689,
+      "on": "2026-12-22",
+      "rev": 91.04,
+      "shares": 0.9407
+    },
     "cur": "USD",
     "fcf": 11.689,
     "fcf_from": "ratio",
     "growth_long": 0.2158,
     "growth_ttm": 0.4551,
-    "mcap": 1269.83,
+    "mcap": 1270.37,
     "netdebt": 44.62,
     "rev": 91.04,
     "shares": 0.9407
@@ -7200,13 +7547,19 @@
     "shares": 56.7915
   },
   "LYV": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 2.16,
+      "on": "2026-12-22",
+      "rev": 25.37,
+      "shares": 0.2333
+    },
     "cur": "USD",
     "fcf": 2.16,
     "fcf_from": "ratio",
     "growth_long": 0.684,
     "growth_ttm": 0.1347,
-    "mcap": 46.54,
+    "mcap": 45.8,
     "netdebt": 1.49,
     "rev": 25.37,
     "shares": 0.2333
@@ -7230,13 +7583,19 @@
     "shares": 0.2591
   },
   "MA": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 15.43,
+      "on": "2026-12-22",
+      "rev": 36.09,
+      "shares": 0.8712
+    },
     "cur": "USD",
     "fcf": 15.43,
     "fcf_from": "ratio",
     "growth_long": 0.1647,
     "growth_ttm": 0.153,
-    "mcap": 597.18,
+    "mcap": 595.17,
     "netdebt": 13.79,
     "rev": 36.09,
     "shares": 0.8712
@@ -7332,25 +7691,37 @@
     "shares": 0.2855
   },
   "MBLY": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.31,
+      "on": "2026-12-22",
+      "rev": 2.07,
+      "shares": 0.8502
+    },
     "cur": "USD",
-    "fcf": 0.317,
+    "fcf": 0.31,
     "fcf_from": "ratio",
     "growth_long": 0.1439,
     "growth_ttm": 0.0341,
-    "mcap": 4.06,
-    "netdebt": -1.35,
+    "mcap": 4.05,
+    "netdebt": -1.25,
     "rev": 2.07,
     "shares": 0.8502
   },
   "MCD": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 7.489,
+      "on": "2026-12-22",
+      "rev": 27.68,
+      "shares": 0.7058
+    },
     "cur": "USD",
     "fcf": 7.489,
     "fcf_from": "ratio",
     "growth_long": 0.0696,
     "growth_ttm": 0.0578,
-    "mcap": 202.58,
+    "mcap": 204.78,
     "netdebt": 38.63,
     "rev": 27.68,
     "shares": 0.7058
@@ -7488,37 +7859,55 @@
     "shares": 0.028
   },
   "MELI": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 12.254,
+      "on": "2026-12-22",
+      "rev": 38.53,
+      "shares": 0.0507
+    },
     "cur": "USD",
     "fcf": 12.254,
     "fcf_from": "ratio",
     "growth_long": 0.487,
     "growth_ttm": 0.4707,
-    "mcap": 77.56,
+    "mcap": 75.72,
     "netdebt": 9.03,
     "rev": 38.53,
     "shares": 0.0507
   },
   "MET": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 13.991,
+      "on": "2026-12-22",
+      "rev": 80.95,
+      "shares": 0.6284
+    },
     "cur": "USD",
     "fcf": 13.991,
     "fcf_from": "ratio",
     "growth_long": 0.0256,
     "growth_ttm": 0.1449,
-    "mcap": 57.93,
+    "mcap": 58.37,
     "netdebt": -0.05,
     "rev": 80.95,
     "shares": 0.6284
   },
   "META": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 40.976,
+      "on": "2026-12-22",
+      "rev": 243.78,
+      "shares": 2.5962
+    },
     "cur": "USD",
     "fcf": 40.976,
     "fcf_from": "ratio",
     "growth_long": 0.1851,
     "growth_ttm": 0.2753,
-    "mcap": 1883.67,
+    "mcap": 1845.78,
     "netdebt": 69.7,
     "rev": 243.78,
     "shares": 2.5962
@@ -7842,25 +8231,37 @@
     "shares": 0.0488
   },
   "MRK": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 14.746,
+      "on": "2026-12-22",
+      "rev": 67.03,
+      "shares": 2.4653
+    },
     "cur": "USD",
     "fcf": 14.746,
     "fcf_from": "ratio",
     "growth_long": 0.0938,
     "growth_ttm": 0.0489,
-    "mcap": 342.32,
+    "mcap": 340.4,
     "netdebt": 44.23,
     "rev": 67.03,
     "shares": 2.4653
   },
   "MRNA": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.891,
+      "on": "2026-12-22",
+      "rev": 2.38,
+      "shares": 0.4046
+    },
     "cur": "USD",
     "fcf": 0.891,
     "fcf_from": "ratio",
     "growth_long": 0.1933,
     "growth_ttm": 0.1313,
-    "mcap": 101.5,
+    "mcap": 101.56,
     "netdebt": 2.38,
     "rev": 2.38,
     "shares": 0.4046
@@ -7884,13 +8285,19 @@
     "shares": 0.8782
   },
   "MS": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 21.987,
+      "on": "2026-12-22",
+      "rev": 130.63,
+      "shares": 1.563
+    },
     "cur": "USD",
     "fcf": 21.987,
     "fcf_from": "ratio",
     "growth_long": 0.1786,
     "growth_ttm": 0.1203,
-    "mcap": 263.62,
+    "mcap": 260.7,
     "netdebt": 869.32,
     "rev": 130.63,
     "shares": 1.563
@@ -7908,13 +8315,19 @@
     "shares": 0.0715
   },
   "MSFT": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 59.957,
+      "on": "2026-12-22",
+      "rev": 345.52,
+      "shares": 7.4262
+    },
     "cur": "USD",
     "fcf": 59.957,
     "fcf_from": "ratio",
     "growth_long": 0.1457,
     "growth_ttm": 0.1791,
-    "mcap": 3465.29,
+    "mcap": 3429.71,
     "netdebt": 86.17,
     "rev": 345.52,
     "shares": 7.4262
@@ -8086,12 +8499,18 @@
     "shares": 11.8677
   },
   "NBIS": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.616,
+      "on": "2026-12-22",
+      "rev": 2.15,
+      "shares": 0.2929
+    },
     "cur": "USD",
     "fcf": 0.616,
     "fcf_from": "ratio",
     "growth_long": -0.2942,
-    "mcap": 27.88,
+    "mcap": 26.69,
     "netdebt": 6.77,
     "rev": 2.15,
     "shares": 0.2929
@@ -8193,25 +8612,37 @@
     "shares": 1.0392
   },
   "NET": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.322,
+      "on": "2026-12-22",
+      "rev": 2.74,
+      "shares": 0.3584
+    },
     "cur": "USD",
     "fcf": 0.322,
     "fcf_from": "ratio",
     "growth_long": 0.3813,
     "growth_ttm": 0.3573,
-    "mcap": 141.27,
+    "mcap": 141.49,
     "netdebt": 2.47,
     "rev": 2.74,
     "shares": 0.3584
   },
   "NFLX": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 11.375,
+      "on": "2026-12-22",
+      "rev": 48.68,
+      "shares": 4.1063
+    },
     "cur": "USD",
     "fcf": 11.375,
     "fcf_from": "ratio",
     "growth_long": 0.1257,
     "growth_ttm": 0.1465,
-    "mcap": 269.33,
+    "mcap": 258.82,
     "netdebt": 6.94,
     "rev": 48.68,
     "shares": 4.1063
@@ -8259,14 +8690,19 @@
     "shares": 0.0574
   },
   "NIO": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.124,
+      "on": "2026-12-22",
+      "shares": 2.4772
+    },
     "cur": "CNY",
-    "fcf": 0.123,
+    "fcf": 0.124,
     "fcf_from": "ratio",
     "growth_long": 0.4002,
     "growth_ttm": 0.6438,
-    "mcap": 6.26,
-    "netdebt": 35.74,
+    "mcap": 6.01,
+    "netdebt": 34.21,
     "shares": 2.4772
   },
   "NKE": {
@@ -8318,13 +8754,19 @@
     "shares": 5.7422
   },
   "NOW": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 4.75,
+      "on": "2026-12-22",
+      "rev": 15.36,
+      "shares": 1.0379
+    },
     "cur": "USD",
     "fcf": 4.75,
     "fcf_from": "ratio",
     "growth_long": 0.2405,
     "growth_ttm": 0.2182,
-    "mcap": 83.31,
+    "mcap": 83.3,
     "netdebt": 5.13,
     "rev": 15.36,
     "shares": 1.0379
@@ -8378,14 +8820,19 @@
     "shares": 0.1954
   },
   "NTES": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 7.186,
+      "on": "2026-12-22",
+      "shares": 3.2008
+    },
     "cur": "CNY",
-    "fcf": 7.166,
+    "fcf": 7.186,
     "fcf_from": "ratio",
     "growth_long": 0.0886,
     "growth_ttm": 0.0382,
-    "mcap": 71.53,
-    "netdebt": 403.89,
+    "mcap": 70.85,
+    "netdebt": 398.69,
     "shares": 3.2008
   },
   "NTNX": {
@@ -8447,14 +8894,20 @@
     "shares": 0.1811
   },
   "NU": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 4.188,
+      "on": "2026-12-22",
+      "rev": 20.63,
+      "shares": 4.7979
+    },
     "cur": "USD",
-    "fcf": 4.256,
+    "fcf": 4.188,
     "fcf_from": "ratio",
     "growth_long": 0.8454,
     "growth_ttm": 0.4908,
-    "mcap": 64.88,
-    "netdebt": 42.37,
+    "mcap": 63.0,
+    "netdebt": 43.38,
     "rev": 20.63,
     "shares": 4.7979
   },
@@ -8489,13 +8942,18 @@
     "shares": 24.0
   },
   "NVO": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 82.474,
+      "on": "2026-12-22",
+      "shares": 3.3901
+    },
     "cur": "DKK",
     "fcf": 82.474,
     "fcf_from": "ratio",
     "growth_long": 0.1948,
     "growth_ttm": 0.0572,
-    "mcap": 1214.38,
+    "mcap": 1250.29,
     "netdebt": 90.33,
     "shares": 3.3901
   },
@@ -8518,14 +8976,20 @@
     "shares": 0.0027
   },
   "NVS": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 12.147,
+      "on": "2026-12-22",
+      "rev": 61.24,
+      "shares": 2.0348
+    },
     "cur": "USD",
-    "fcf": 12.093,
+    "fcf": 12.147,
     "fcf_from": "ratio",
     "growth_long": 0.0245,
     "growth_ttm": 0.0233,
-    "mcap": 239.36,
-    "netdebt": 77.02,
+    "mcap": 239.29,
+    "netdebt": 75.76,
     "rev": 61.24,
     "shares": 2.0348
   },
@@ -8719,25 +9183,37 @@
     "shares": 0.175
   },
   "OMC": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 3.911,
+      "on": "2026-12-22",
+      "rev": 23.35,
+      "shares": 0.2729
+    },
     "cur": "USD",
     "fcf": 3.911,
     "fcf_from": "ratio",
     "growth_long": 0.0557,
     "growth_ttm": 0.4667,
-    "mcap": 24.9,
+    "mcap": 24.86,
     "netdebt": 6.22,
     "rev": 23.35,
     "shares": 0.2729
   },
   "ON": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.617,
+      "on": "2026-12-22",
+      "rev": 6.24,
+      "shares": 0.3893
+    },
     "cur": "USD",
     "fcf": 1.617,
     "fcf_from": "ratio",
     "growth_long": 0.0267,
     "growth_ttm": 0.0293,
-    "mcap": 26.86,
+    "mcap": 26.3,
     "netdebt": 0.33,
     "rev": 6.24,
     "shares": 0.3893
@@ -8772,14 +9248,20 @@
     "shares": 0.3345
   },
   "ORCL": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 8.478,
+      "on": "2026-12-22",
+      "rev": 79.0,
+      "shares": 3.1394
+    },
     "cur": "USD",
     "fcf": 8.478,
     "fcf_from": "ratio",
     "growth_long": 0.1072,
     "growth_ttm": 0.2752,
-    "mcap": 376.86,
-    "netdebt": 100.97,
+    "mcap": 361.85,
+    "netdebt": 111.48,
     "rev": 79.0,
     "shares": 3.1394
   },
@@ -9069,13 +9551,19 @@
     "shares": 0.4985
   },
   "PEP": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 10.877,
+      "on": "2026-12-22",
+      "rev": 97.93,
+      "shares": 1.3627
+    },
     "cur": "USD",
     "fcf": 10.877,
     "fcf_from": "ratio",
     "growth_long": 0.0594,
     "growth_ttm": 0.0636,
-    "mcap": 193.41,
+    "mcap": 193.3,
     "netdebt": 41.21,
     "rev": 97.93,
     "shares": 1.3627
@@ -9135,13 +9623,19 @@
     "shares": 0.1578
   },
   "PG": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 15.34,
+      "on": "2026-12-22",
+      "rev": 84.66,
+      "shares": 2.3178
+    },
     "cur": "USD",
     "fcf": 15.34,
     "fcf_from": "ratio",
     "growth_long": 0.0272,
     "growth_ttm": 0.0352,
-    "mcap": 409.07,
+    "mcap": 406.33,
     "netdebt": 23.56,
     "rev": 84.66,
     "shares": 2.3178
@@ -9255,38 +9749,56 @@
     "shares": 0.9506
   },
   "PLTR": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 4.054,
+      "on": "2026-12-22",
+      "rev": 6.82,
+      "shares": 2.4095
+    },
     "cur": "USD",
     "fcf": 4.054,
     "fcf_from": "ratio",
     "growth_long": 0.3258,
     "growth_ttm": 0.8706,
-    "mcap": 501.56,
+    "mcap": 502.45,
     "netdebt": -3.62,
     "rev": 6.82,
     "shares": 2.4095
   },
   "PM": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 14.347,
+      "on": "2026-12-22",
+      "rev": 43.1,
+      "shares": 1.5587
+    },
     "cur": "USD",
     "fcf": 14.347,
     "fcf_from": "ratio",
     "growth_long": 0.0721,
     "growth_ttm": 0.0787,
-    "mcap": 287.37,
+    "mcap": 289.4,
     "netdebt": 40.88,
     "rev": 43.1,
     "shares": 1.5587
   },
   "PNC": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 7.897,
+      "on": "2026-12-22",
+      "rev": 21.6,
+      "shares": 0.3968
+    },
     "cur": "USD",
     "fcf": 7.897,
     "fcf_from": "ratio",
     "growth_long": 0.0737,
     "growth_ttm": 0.7227,
-    "mcap": 80.55,
-    "netdebt": 43.25,
+    "mcap": 80.66,
+    "netdebt": 43.24,
     "rev": 21.6,
     "shares": 0.3968
   },
@@ -9541,13 +10053,19 @@
     "shares": 0.3801
   },
   "QCOM": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 8.651,
+      "on": "2026-12-22",
+      "rev": 43.0,
+      "shares": 1.07
+    },
     "cur": "USD",
     "fcf": 8.651,
     "fcf_from": "ratio",
     "growth_long": 0.0514,
     "growth_ttm": -0.0263,
-    "mcap": 176.4,
+    "mcap": 174.5,
     "netdebt": 10.48,
     "rev": 43.0,
     "shares": 1.07
@@ -9614,13 +10132,19 @@
     "shares": 0.1813
   },
   "RBLX": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.561,
+      "on": "2026-12-22",
+      "rev": 5.9,
+      "shares": 0.7157
+    },
     "cur": "USD",
     "fcf": 1.561,
     "fcf_from": "ratio",
     "growth_long": 0.3956,
     "growth_ttm": 0.3213,
-    "mcap": 55.55,
+    "mcap": 56.53,
     "netdebt": -0.08,
     "rev": 5.9,
     "shares": 0.7157
@@ -9704,13 +10228,19 @@
     "shares": 0.187
   },
   "REGN": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 3.628,
+      "on": "2026-12-22",
+      "rev": 16.56,
+      "shares": 0.1035
+    },
     "cur": "USD",
     "fcf": 3.628,
     "fcf_from": "ratio",
     "growth_long": 0.1104,
     "growth_ttm": 0.1859,
-    "mcap": 108.55,
+    "mcap": 108.4,
     "netdebt": -0.95,
     "rev": 16.56,
     "shares": 0.1035
@@ -9774,12 +10304,17 @@
     "shares": 1.6271
   },
   "RIVN": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "on": "2026-12-22",
+      "rev": 6.56,
+      "shares": 1.4638
+    },
     "cur": "USD",
     "growth_long": 0.4811,
     "growth_ttm": 0.1105,
-    "mcap": 19.25,
-    "netdebt": 1.04,
+    "mcap": 18.74,
+    "netdebt": 0.9,
     "rev": 6.56,
     "shares": 1.4638
   },
@@ -9943,13 +10478,19 @@
     "shares": 0.4781
   },
   "ROP": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 2.514,
+      "on": "2026-12-22",
+      "rev": 8.4,
+      "shares": 0.099
+    },
     "cur": "USD",
     "fcf": 2.514,
     "fcf_from": "ratio",
     "growth_long": 0.1446,
     "growth_ttm": 0.0924,
-    "mcap": 44.78,
+    "mcap": 45.44,
     "netdebt": 9.41,
     "rev": 8.4,
     "shares": 0.099
@@ -10033,13 +10574,19 @@
     "shares": 0.1116
   },
   "RY": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 99.752,
+      "on": "2026-12-22",
+      "rev": 55.16,
+      "shares": 1.3762
+    },
     "cur": "CAD",
     "fcf": 99.752,
     "fcf_from": "ratio",
     "growth_long": 0.0867,
     "growth_ttm": 1.3531,
-    "mcap": 361.1,
+    "mcap": 363.75,
     "netdebt": 437.33,
     "rev": 55.16,
     "shares": 1.3762
@@ -10123,13 +10670,19 @@
     "shares": 0.0528
   },
   "SAP": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 9.18,
+      "on": "2026-12-22",
+      "rev": 42.07,
+      "shares": 1.2285
+    },
     "cur": "EUR",
     "fcf": 9.18,
     "fcf_from": "ratio",
     "growth_long": 0.0612,
     "growth_ttm": 0.0792,
-    "mcap": 221.51,
+    "mcap": 225.53,
     "netdebt": 1.22,
     "rev": 42.07,
     "shares": 1.2285
@@ -10201,14 +10754,20 @@
     "shares": 1.726
   },
   "SE": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 5.541,
+      "on": "2026-12-22",
+      "rev": 27.28,
+      "shares": 0.567
+    },
     "cur": "USD",
-    "fcf": 5.584,
+    "fcf": 5.541,
     "fcf_from": "ratio",
     "growth_long": 0.3928,
     "growth_ttm": 0.4412,
-    "mcap": 46.19,
-    "netdebt": -2.04,
+    "mcap": 44.51,
+    "netdebt": -1.69,
     "rev": 27.28,
     "shares": 0.567
   },
@@ -10242,13 +10801,19 @@
     "shares": 0.4629
   },
   "SHOP": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 2.562,
+      "on": "2026-12-22",
+      "rev": 14.12,
+      "shares": 1.2865
+    },
     "cur": "USD",
     "fcf": 2.562,
     "fcf_from": "ratio",
     "growth_long": 0.3158,
     "growth_ttm": 0.3245,
-    "mcap": 231.19,
+    "mcap": 228.17,
     "netdebt": -1.87,
     "rev": 14.12,
     "shares": 1.2865
@@ -10356,13 +10921,19 @@
     "shares": 0.5549
   },
   "SMCI": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.719,
+      "on": "2026-12-22",
+      "rev": 47.5,
+      "shares": 0.6592
+    },
     "cur": "USD",
     "fcf": 0.719,
     "fcf_from": "ratio",
     "growth_long": 0.6148,
     "growth_ttm": 1.5646,
-    "mcap": 18.31,
+    "mcap": 17.42,
     "netdebt": 1.75,
     "rev": 47.5,
     "shares": 0.6592
@@ -10499,13 +11070,19 @@
     "shares": 0.0798
   },
   "SNY": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 7.218,
+      "on": "2026-12-22",
+      "rev": 64.58,
+      "shares": 1.208
+    },
     "cur": "EUR",
     "fcf": 7.218,
     "fcf_from": "ratio",
     "growth_long": 0.0457,
     "growth_ttm": 0.1342,
-    "mcap": 120.93,
+    "mcap": 120.57,
     "netdebt": 13.88,
     "rev": 64.58,
     "shares": 1.208
@@ -10526,13 +11103,19 @@
     "shares": 1.1643
   },
   "SOFI": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.704,
+      "on": "2026-12-22",
+      "rev": 2.73,
+      "shares": 1.2978
+    },
     "cur": "USD",
     "fcf": 0.704,
     "fcf_from": "ratio",
     "growth_long": 0.0834,
     "growth_ttm": 2.0553,
-    "mcap": 17.34,
+    "mcap": 16.59,
     "netdebt": 3.86,
     "rev": 2.73,
     "shares": 1.2978
@@ -10556,13 +11139,18 @@
     "shares": 0.1697
   },
   "SONY": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1614.346,
+      "on": "2026-12-22",
+      "shares": 5.9653
+    },
     "cur": "JPY",
-    "fcf": 1614.343,
+    "fcf": 1614.346,
     "fcf_from": "ratio",
     "growth_long": 0.0676,
     "growth_ttm": 0.08,
-    "mcap": 25254.62,
+    "mcap": 25248.7,
     "netdebt": 77.52,
     "shares": 5.9653
   },
@@ -10755,13 +11343,19 @@
     "shares": 0.2721
   },
   "STX": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 4.157,
+      "on": "2026-12-22",
+      "rev": 13.66,
+      "shares": 0.2296
+    },
     "cur": "USD",
     "fcf": 4.157,
     "fcf_from": "ratio",
     "growth_long": 0.0269,
     "growth_ttm": 0.4437,
-    "mcap": 137.97,
+    "mcap": 138.37,
     "netdebt": 1.09,
     "rev": 13.66,
     "shares": 0.2296
@@ -10869,13 +11463,19 @@
     "shares": 0.1487
   },
   "SWKS": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.072,
+      "on": "2026-12-22",
+      "rev": 6.14,
+      "shares": 0.2349
+    },
     "cur": "USD",
     "fcf": 1.072,
     "fcf_from": "ratio",
     "growth_long": -0.0497,
     "growth_ttm": -0.0311,
-    "mcap": 18.42,
+    "mcap": 18.44,
     "netdebt": -0.13,
     "rev": 6.14,
     "shares": 0.2349
@@ -10992,14 +11592,19 @@
     "shares": 9.0906
   },
   "TCOM": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 15.987,
+      "on": "2026-12-22",
+      "shares": 0.6496
+    },
     "cur": "CNY",
-    "fcf": 15.934,
+    "fcf": 15.987,
     "fcf_from": "ratio",
     "growth_long": 0.2779,
     "growth_ttm": 0.1132,
-    "mcap": 219.56,
-    "netdebt": -55.15,
+    "mcap": 214.49,
+    "netdebt": -55.0,
     "shares": 0.6496
   },
   "TD": {
@@ -11051,14 +11656,20 @@
     "shares": 0.046
   },
   "TEAM": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.689,
+      "on": "2026-12-22",
+      "rev": 6.78,
+      "shares": 0.2519
+    },
     "cur": "USD",
-    "fcf": 1.667,
+    "fcf": 1.689,
     "fcf_from": "ratio",
     "growth_long": 0.2576,
     "growth_ttm": 0.2659,
-    "mcap": 32.41,
-    "netdebt": -0.13,
+    "mcap": 32.53,
+    "netdebt": -0.56,
     "rev": 6.78,
     "shares": 0.2519
   },
@@ -11115,13 +11726,19 @@
     "shares": 1.1668
   },
   "TFC": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 5.308,
+      "on": "2026-12-22",
+      "rev": 21.53,
+      "shares": 1.1985
+    },
     "cur": "USD",
     "fcf": 5.308,
     "fcf_from": "ratio",
     "growth_long": 0.1767,
     "growth_ttm": 0.5819,
-    "mcap": 51.36,
+    "mcap": 51.28,
     "netdebt": 65.79,
     "rev": 21.53,
     "shares": 1.1985
@@ -11601,13 +12218,19 @@
     "shares": 0.2189
   },
   "TTD": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.847,
+      "on": "2026-12-22",
+      "rev": 3.0,
+      "shares": 0.4729
+    },
     "cur": "USD",
     "fcf": 0.847,
     "fcf_from": "ratio",
     "growth_long": 0.2821,
     "growth_ttm": 0.0703,
-    "mcap": 7.25,
+    "mcap": 6.99,
     "netdebt": -1.23,
     "rev": 3.0,
     "shares": 0.4729
@@ -11631,25 +12254,37 @@
     "shares": 2.2817
   },
   "TTWO": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.531,
+      "on": "2026-12-22",
+      "rev": 6.41,
+      "shares": 0.1872
+    },
     "cur": "USD",
     "fcf": 0.531,
     "fcf_from": "ratio",
     "growth_long": 0.1456,
     "growth_ttm": 0.0305,
-    "mcap": 39.55,
+    "mcap": 39.09,
     "netdebt": 1.37,
     "rev": 6.41,
     "shares": 0.1872
   },
   "TU": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 0.833,
+      "on": "2026-12-22",
+      "rev": 20.34,
+      "shares": 1.603
+    },
     "cur": "CAD",
     "fcf": 0.833,
     "fcf_from": "ratio",
     "growth_long": 0.0581,
     "growth_ttm": -0.0141,
-    "mcap": 22.99,
+    "mcap": 23.04,
     "netdebt": 30.05,
     "rev": 20.34,
     "shares": 1.603
@@ -11685,13 +12320,19 @@
     "shares": 0.1547
   },
   "TXN": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 7.318,
+      "on": "2026-12-22",
+      "rev": 20.6,
+      "shares": 0.9138
+    },
     "cur": "USD",
     "fcf": 7.318,
     "fcf_from": "ratio",
     "growth_long": 0.041,
     "growth_ttm": 0.2027,
-    "mcap": 268.37,
+    "mcap": 266.83,
     "netdebt": 9.34,
     "rev": 20.6,
     "shares": 0.9138
@@ -11781,13 +12422,19 @@
     "shares": 0.3249
   },
   "UBER": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 10.421,
+      "on": "2026-12-22",
+      "rev": 56.29,
+      "shares": 2.0419
+    },
     "cur": "USD",
     "fcf": 10.421,
     "fcf_from": "ratio",
     "growth_long": 0.361,
     "growth_ttm": 0.1394,
-    "mcap": 125.92,
+    "mcap": 120.19,
     "netdebt": 6.11,
     "rev": 56.29,
     "shares": 2.0419
@@ -11918,13 +12565,19 @@
     "shares": 12.5695
   },
   "UNH": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 22.921,
+      "on": "2026-12-22",
+      "rev": 446.67,
+      "shares": 0.896
+    },
     "cur": "USD",
     "fcf": 22.921,
     "fcf_from": "ratio",
     "growth_long": 0.1172,
     "growth_ttm": 0.0333,
-    "mcap": 313.92,
+    "mcap": 317.06,
     "netdebt": 45.78,
     "rev": 446.67,
     "shares": 0.896
@@ -11996,14 +12649,20 @@
     "shares": 0.0619
   },
   "USB": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 12.799,
+      "on": "2026-12-22",
+      "rev": 28.15,
+      "shares": 1.5582
+    },
     "cur": "USD",
-    "fcf": 11.862,
+    "fcf": 12.799,
     "fcf_from": "ratio",
     "growth_long": 0.0458,
     "growth_ttm": 0.8412,
-    "mcap": 81.65,
-    "netdebt": 79.49,
+    "mcap": 83.08,
+    "netdebt": 73.04,
     "rev": 28.15,
     "shares": 1.5582
   },
@@ -12044,14 +12703,20 @@
     "shares": 0.0426
   },
   "V": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 22.057,
+      "on": "2026-12-22",
+      "rev": 41.93,
+      "shares": 1.8529
+    },
     "cur": "USD",
-    "fcf": 20.925,
+    "fcf": 22.057,
     "fcf_from": "ratio",
     "growth_long": 0.1375,
     "growth_ttm": 0.1476,
-    "mcap": 793.42,
-    "netdebt": 52.05,
+    "mcap": 828.04,
+    "netdebt": 9.13,
     "rev": 41.93,
     "shares": 1.8529
   },
@@ -12067,14 +12732,20 @@
     "shares": 4.4392
   },
   "VEEV": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.688,
+      "on": "2026-12-22",
+      "rev": 3.52,
+      "shares": 0.1638
+    },
     "cur": "USD",
-    "fcf": 1.708,
+    "fcf": 1.688,
     "fcf_from": "ratio",
     "growth_long": 0.1688,
     "growth_ttm": 0.1688,
-    "mcap": 44.3,
-    "netdebt": -2.37,
+    "mcap": 45.4,
+    "netdebt": -1.87,
     "rev": 3.52,
     "shares": 0.1638
   },
@@ -12212,14 +12883,20 @@
     "shares": 0.7748
   },
   "VOD": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 7.325,
+      "on": "2026-12-22",
+      "rev": 42.88,
+      "shares": 23.1707
+    },
     "cur": "EUR",
-    "fcf": 7.341,
+    "fcf": 7.325,
     "fcf_from": "ratio",
     "growth_long": -0.0158,
     "growth_ttm": 0.1012,
     "mcap": 29.1,
-    "netdebt": 52.59,
+    "netdebt": 52.65,
     "rev": 42.88,
     "shares": 23.1707
   },
@@ -12278,14 +12955,20 @@
     "shares": 0.3851
   },
   "VRTX": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 3.336,
+      "on": "2026-12-22",
+      "rev": 12.87,
+      "shares": 0.2535
+    },
     "cur": "USD",
-    "fcf": 3.313,
+    "fcf": 3.336,
     "fcf_from": "ratio",
     "growth_long": 0.141,
     "growth_ttm": 0.1048,
     "mcap": 133.1,
-    "netdebt": -6.27,
+    "netdebt": -7.15,
     "rev": 12.87,
     "shares": 0.2535
   },
@@ -12461,14 +13144,20 @@
     "shares": 0.238
   },
   "WDC": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 5.125,
+      "on": "2026-12-22",
+      "rev": 14.12,
+      "shares": 0.3743
+    },
     "cur": "USD",
-    "fcf": 4.967,
+    "fcf": 5.125,
     "fcf_from": "ratio",
     "growth_long": -0.0526,
     "growth_ttm": 0.4302,
     "mcap": 136.67,
-    "netdebt": -19.17,
+    "netdebt": -22.83,
     "rev": 14.12,
     "shares": 0.3743
   },
@@ -12604,14 +13293,20 @@
     "shares": 0.526
   },
   "WMT": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 14.728,
+      "on": "2026-12-22",
+      "rev": 742.04,
+      "shares": 7.9185
+    },
     "cur": "USD",
-    "fcf": 14.67,
+    "fcf": 14.728,
     "fcf_from": "ratio",
     "growth_long": 0.0499,
     "growth_ttm": 0.0599,
     "mcap": 964.31,
-    "netdebt": 63.29,
+    "netdebt": 59.45,
     "rev": 742.04,
     "shares": 7.9185
   },
@@ -12831,14 +13526,19 @@
     "shares": 4.0792
   },
   "XPEV": {
-    "at": "2026-12-26",
+    "at": "2026-12-31",
+    "base": {
+      "fcf": 1.464,
+      "on": "2026-12-22",
+      "shares": 1.9189
+    },
     "cur": "CNY",
-    "fcf": 1.423,
+    "fcf": 1.464,
     "fcf_from": "ratio",
     "growth_long": 0.6735,
     "growth_ttm": 0.1238,
     "mcap": 9.73,
-    "netdebt": 81.77,
+    "netdebt": 79.84,
     "shares": 1.9189
   },
   "XPO": {
@@ -13003,5 +13703,5 @@
     "rev": 9.39,
     "shares": 0.4063
   },
-  "_fetched_at": "2026-12-30T02:31:25Z"
+  "_fetched_at": "2026-12-31T02:21:52Z"
 }
